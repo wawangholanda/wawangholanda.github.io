@@ -65,40 +65,60 @@ title: "Proposal AWS Auto Scaling Group dengan Zero-Downtime Blue/Green Deployme
 .proposal-page .pipeline-caption{color:#c5d5df;font-size:12px;text-align:center;margin-top:12px}
 /* Diagram infrastruktur: jalur akses, ALB, target group, ASG, layanan pendukung */
 .proposal-page .aws-diagram{background:#101c2b;border-radius:12px;padding:20px;color:#f2f7fa;overflow:hidden}
-.proposal-page .aws-clients,.proposal-page .aws-lb-grid,.proposal-page .aws-tg-grid,.proposal-page .aws-ec2-grid,.proposal-page .aws-support-grid{display:grid;gap:14px}
-.proposal-page .aws-clients{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:0 auto}
-.proposal-page .aws-lb-grid,.proposal-page .aws-tg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.proposal-page .aws-client,.proposal-page .aws-lb,.proposal-page .aws-tg,.proposal-page .aws-asg,.proposal-page .aws-ec2,.proposal-page .aws-support{border-radius:10px;padding:14px;text-align:center;min-width:0}
+.proposal-page .aws-diagram-legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:18px;color:#d9e7f0;font-size:11px}
+.proposal-page .aws-diagram-legend span{display:flex;align-items:center;gap:7px}
+.proposal-page .legend-solid{display:inline-block;width:24px;border-top:3px solid #a9f18a}
+.proposal-page .legend-dashed{display:inline-block;width:24px;border-top:2px dashed #85bde0}
+.proposal-page .aws-traffic-title{text-align:center;color:#a9f18a;font-size:12px;font-weight:800;letter-spacing:.05em;margin:18px 0 12px}
+.proposal-page .aws-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.proposal-page .aws-lane{border:1px solid #496276;border-radius:12px;padding:13px;min-width:0;background:#142638}
+.proposal-page .public-lane{border-top:3px solid #53b4dc}
+.proposal-page .private-lane{border-top:3px solid #b79be8}
+.proposal-page .aws-lane-heading{text-align:center;font-size:12px;font-weight:800;letter-spacing:.07em;margin-bottom:12px;color:#dce8ef}
+.proposal-page .aws-flow-node,.proposal-page .aws-tg-group{border-radius:9px;padding:12px;text-align:center;min-width:0}
 .proposal-page .aws-client{background:#1b3043;border:1px solid #526b80}
-.proposal-page .aws-client b,.proposal-page .aws-lb b,.proposal-page .aws-asg>b,.proposal-page .aws-ec2 b,.proposal-page .aws-support b{display:block;margin-bottom:6px}
-.proposal-page .aws-client span,.proposal-page .aws-lb span,.proposal-page .aws-tg span,.proposal-page .aws-ec2 span,.proposal-page .aws-support span{display:block;font-size:11px;line-height:1.45;color:#e0eaf0}
-.proposal-page .aws-lb{background:#173c51;border:2px solid #53b4dc}
+.proposal-page .aws-flow-node b,.proposal-page .aws-flow-node span{display:block}
+.proposal-page .aws-flow-node span,.proposal-page .aws-tg span{font-size:11px;line-height:1.45;color:#e0eaf0}
+.proposal-page .aws-lb{border:2px solid #53b4dc;background:#173c51}
 .proposal-page .aws-lb.public b{color:#80d8ff}
 .proposal-page .aws-lb.private{border-color:#b79be8;background:#302747}
 .proposal-page .aws-lb.private b{color:#d7c2ff}
-.proposal-page .aws-tg-group{border:1px solid #456173;border-radius:10px;padding:12px;background:#17283a}
-.proposal-page .aws-tg-group>strong{display:block;text-align:center;font-size:12px;margin-bottom:9px;color:#f2f7fa}
+.proposal-page .aws-connector{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;text-align:center;color:#a9f18a}
+.proposal-page .aws-connector b{font-size:25px;line-height:1.05}
+.proposal-page .aws-connector span{font-size:10px;line-height:1.35;color:#d8e5ed;max-width:280px}
+.proposal-page .aws-tg-group{border:1px solid #638094;background:#1b2d40}
+.proposal-page .aws-tg-group>strong{display:block;text-align:center;font-size:11px;margin-bottom:9px;color:#f2f7fa}
 .proposal-page .aws-tg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.proposal-page .aws-tg{background:#263c50;border:1px solid #638094;padding:11px 7px}
-.proposal-page .aws-tg b{display:block;color:#a9f18a;font-size:12px;margin-bottom:5px}
-.proposal-page .aws-flow-arrow{text-align:center;color:#a9f18a;font-size:22px;line-height:1.5}
-.proposal-page .aws-asg{border:2px solid #a9f18a;background:#1b3a35;padding:15px}
-.proposal-page .aws-asg>b{color:#a9f18a;font-size:16px}
-.proposal-page .aws-ec2-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
-.proposal-page .aws-ec2{background:#1b3043;border:1px solid #526b80}
-.proposal-page .aws-ec2 b{color:#a9f18a}
-.proposal-page .aws-slot{display:inline-block!important;margin:4px 2px 0;padding:5px 8px;border-radius:5px;background:#29465b;color:#fff!important;font-size:10px!important}
-.proposal-page .aws-support-title{text-align:center;color:#a9f18a;margin:18px 0 9px;font-size:13px;font-weight:700}
-.proposal-page .aws-support-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.proposal-page .aws-support{background:#202d3b;border:1px dashed #718494}
-.proposal-page .aws-support b{color:#d9e7f0;font-size:12px}
-.proposal-page .aws-support-note{text-align:center;color:#c5d5df;font-size:11px;margin-top:9px}
+.proposal-page .aws-tg{background:#263c50;border:1px solid #638094;border-radius:8px;padding:10px 6px}
+.proposal-page .aws-tg b{display:block;color:#a9f18a;font-size:11px;margin-bottom:5px}
+.proposal-page .connector-to-compute{min-height:62px}
+.proposal-page .aws-shared-target-note{max-width:780px;margin:16px auto 20px;padding:12px 16px;border:1px dashed #a9f18a;border-radius:9px;text-align:center;background:#1a302d}
+.proposal-page .aws-shared-target-note b,.proposal-page .aws-shared-target-note span{display:block}
+.proposal-page .aws-shared-target-note b{font-size:12px;color:#a9f18a;margin-bottom:5px}
+.proposal-page .aws-shared-target-note span{font-size:11px;line-height:1.5;color:#e0eaf0}
+.proposal-page .aws-asg{border:2px solid #a9f18a;background:#1b3a35;border-radius:12px;padding:15px}
+.proposal-page .aws-asg-heading{text-align:center;margin-bottom:12px}
+.proposal-page .aws-asg-heading b,.proposal-page .aws-asg-heading span{display:block}
+.proposal-page .aws-asg-heading b{color:#a9f18a;font-size:16px}
+.proposal-page .aws-asg-heading span{font-size:11px;color:#e0eaf0;margin-top:4px}
+.proposal-page .aws-ec2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.proposal-page .aws-ec2{border-radius:9px;padding:13px;text-align:center;min-width:0;background:#1b3043;border:1px solid #526b80}
+.proposal-page .aws-ec2 b{display:block;color:#a9f18a;margin-bottom:6px}
+.proposal-page .aws-ec2 span{display:block;font-size:11px;line-height:1.45;color:#e0eaf0}
+.proposal-page .aws-slot{display:inline-block!important;margin:5px 2px 0;padding:5px 8px;border-radius:5px;background:#29465b;color:#fff!important;font-size:10px!important}
+.proposal-page .aws-asg-footnote{text-align:center;border-top:1px solid #587465;padding-top:10px;margin-top:12px;color:#e0eaf0;font-size:11px;line-height:1.5}
+.proposal-page .aws-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.proposal-page .aws-support{border-radius:9px;padding:13px;text-align:left;min-width:0;background:#202d3b;border:1px dashed #85bde0}
+.proposal-page .aws-support b{display:block;color:#d9e7f0;font-size:12px;margin-bottom:6px}
+.proposal-page .aws-support span{display:block;color:#e0eaf0;font-size:11px;line-height:1.5}
+.proposal-page .aws-support em{font-style:normal;color:#9ed7ff;font-weight:700}
+.proposal-page .aws-support-note{text-align:center;color:#c5d5df;font-size:11px;line-height:1.5;margin-top:12px}
 @media(max-width:760px){
  .proposal-page .pipeline-flow{padding:12px;overflow:visible}
  .proposal-page .pipeline-track{min-width:0;display:flex;flex-direction:column;gap:5px}
  .proposal-page .pipeline-step{flex:none;width:100%;box-sizing:border-box}
  .proposal-page .pipeline-arrow{flex:none;min-height:19px;transform:rotate(90deg)}
- .proposal-page .aws-clients,.proposal-page .aws-lb-grid,.proposal-page .aws-tg-grid{grid-template-columns:1fr}
+ .proposal-page .aws-lanes{grid-template-columns:1fr}
  .proposal-page .aws-ec2-grid,.proposal-page .aws-support-grid{grid-template-columns:1fr}
 }
 @media print{
@@ -183,52 +203,69 @@ title: "Proposal AWS Auto Scaling Group dengan Zero-Downtime Blue/Green Deployme
   <p>Arsitektur berikut mengikuti model pada README <code>ec2-container-platform</code>: satu ASG, dua slot container Blue/Green di setiap EC2, dua ALB yang dipisahkan berdasarkan jalur akses, serta empat Target Group terpisah.</p>
 
   <div class="aws-diagram">
-    <div class="aws-clients">
-      <div class="aws-client"><b>Pengguna Internet</b><span>Jalur akses publik melalui HTTPS</span></div>
-      <div class="aws-client"><b>Klien Internal VPC</b><span>Jalur privat dari jaringan internal yang diizinkan</span></div>
+    <div class="aws-diagram-legend">
+      <span><i class="legend-solid"></i> Jalur trafik aplikasi</span>
+      <span><i class="legend-dashed"></i> Relasi pengelolaan infrastruktur</span>
     </div>
-    <div class="aws-flow-arrow">↓</div>
-    <div class="aws-lb-grid">
-      <div class="aws-lb public"><b>PUBLIC APPLICATION LOAD BALANCER</b><span>Internet-facing · subnet publik · listener HTTPS</span></div>
-      <div class="aws-lb private"><b>PRIVATE / INTERNAL APPLICATION LOAD BALANCER</b><span>Internal · private subnet · hanya dapat diakses dari jaringan VPC yang diizinkan</span></div>
-    </div>
-    <div class="aws-flow-arrow">↓</div>
-    <div class="aws-tg-grid">
-      <div class="aws-tg-group">
-        <strong>Target Group milik Public ALB</strong>
-        <div class="aws-tg-pair">
-          <div class="aws-tg"><b>PUBLIC · BLUE</b><span>Target Group Blue</span></div>
-          <div class="aws-tg"><b>PUBLIC · GREEN</b><span>Target Group Green</span></div>
+
+    <div class="aws-traffic-title">A. JALUR TRAFIK PENGGUNA · BACA DARI ATAS KE BAWAH</div>
+    <div class="aws-lanes">
+      <div class="aws-lane public-lane">
+        <div class="aws-lane-heading">JALUR PUBLIK</div>
+        <div class="aws-flow-node aws-client"><b>Pengguna Internet</b><span>HTTPS dari internet</span></div>
+        <div class="aws-connector"><b>↓</b><span>Permintaan HTTPS</span></div>
+        <div class="aws-flow-node aws-lb public"><b>PUBLIC APPLICATION LOAD BALANCER</b><span>Internet-facing · subnet publik</span></div>
+        <div class="aws-connector"><b>↓</b><span>Listener / rule memilih slot aktif</span></div>
+        <div class="aws-flow-node aws-tg-group">
+          <strong>PUBLIC TARGET GROUPS</strong>
+          <div class="aws-tg-pair">
+            <div class="aws-tg"><b>PUBLIC · BLUE</b><span>Port aplikasi Blue</span></div>
+            <div class="aws-tg"><b>PUBLIC · GREEN</b><span>Port aplikasi Green</span></div>
+          </div>
         </div>
+        <div class="aws-connector connector-to-compute"><b>↓</b><span>Forward trafik ke EC2 terdaftar pada Target Group terpilih</span></div>
       </div>
-      <div class="aws-tg-group">
-        <strong>Target Group milik Private ALB</strong>
-        <div class="aws-tg-pair">
-          <div class="aws-tg"><b>PRIVATE · BLUE</b><span>Target Group Blue</span></div>
-          <div class="aws-tg"><b>PRIVATE · GREEN</b><span>Target Group Green</span></div>
+
+      <div class="aws-lane private-lane">
+        <div class="aws-lane-heading">JALUR INTERNAL</div>
+        <div class="aws-flow-node aws-client"><b>Klien Internal VPC</b><span>Jaringan privat yang diizinkan</span></div>
+        <div class="aws-connector"><b>↓</b><span>Permintaan privat</span></div>
+        <div class="aws-flow-node aws-lb private"><b>PRIVATE / INTERNAL APPLICATION LOAD BALANCER</b><span>Internal · private subnet</span></div>
+        <div class="aws-connector"><b>↓</b><span>Listener / rule memilih slot aktif</span></div>
+        <div class="aws-flow-node aws-tg-group">
+          <strong>PRIVATE TARGET GROUPS</strong>
+          <div class="aws-tg-pair">
+            <div class="aws-tg"><b>PRIVATE · BLUE</b><span>Port aplikasi Blue</span></div>
+            <div class="aws-tg"><b>PRIVATE · GREEN</b><span>Port aplikasi Green</span></div>
+          </div>
         </div>
+        <div class="aws-connector connector-to-compute"><b>↓</b><span>Forward trafik ke EC2 terdaftar pada Target Group terpilih</span></div>
       </div>
     </div>
-    <div class="aws-flow-arrow">↓ Keempat Target Group terhubung ke ASG yang sama</div>
+
+    <div class="aws-shared-target-note"><b>EMPAT TARGET GROUP BERUJUNG KE FLEET EC2 YANG SAMA</b><span>Setiap EC2 yang sehat didaftarkan sebagai target pada keempat Target Group. Trafik hanya masuk melalui Target Group yang dipilih oleh listener/rule ALB masing-masing.</span></div>
+
+    <div class="aws-traffic-title">B. LAPISAN KOMPUTASI · DIKELOLA OLEH SATU ASG</div>
     <div class="aws-asg">
-      <b>EC2 AUTO SCALING GROUP · SATU ASG</b>
-      <span>Menjaga kapasitas instance sesuai minimum, desired, maksimum, dan kebijakan scaling</span>
+      <div class="aws-asg-heading"><b>AUTO SCALING GROUP · SATU ASG</b><span>ASG mengelola lifecycle dan jumlah EC2; ASG bukan hop/jalur trafik pengguna.</span></div>
       <div class="aws-ec2-grid">
-        <div class="aws-ec2"><b>EC2 Instance 1</b><span>Docker Engine</span><span class="aws-slot">Container Blue</span><span class="aws-slot">Container Green</span><span>SSM Agent · IAM Instance Profile</span></div>
-        <div class="aws-ec2"><b>EC2 Instance 2</b><span>Docker Engine</span><span class="aws-slot">Container Blue</span><span class="aws-slot">Container Green</span><span>SSM Agent · IAM Instance Profile</span></div>
-        <div class="aws-ec2"><b>EC2 Instance N</b><span>Instance tambahan saat scale-out atau pengganti instance tidak sehat</span><span class="aws-slot">Blue</span><span class="aws-slot">Green</span></div>
+        <div class="aws-ec2"><b>EC2 INSTANCE 1</b><span>Docker Engine</span><span class="aws-slot">Container Blue</span><span class="aws-slot">Container Green</span><span>SSM Agent · IAM Instance Profile</span></div>
+        <div class="aws-ec2"><b>EC2 INSTANCE 2</b><span>Docker Engine</span><span class="aws-slot">Container Blue</span><span class="aws-slot">Container Green</span><span>SSM Agent · IAM Instance Profile</span></div>
+        <div class="aws-ec2"><b>EC2 INSTANCE N</b><span>EC2 tambahan saat scale-out atau penggantian instance</span><span class="aws-slot">Container Blue</span><span class="aws-slot">Container Green</span></div>
       </div>
+      <div class="aws-asg-footnote">Relasi Target Group ↔ EC2: ASG mendaftarkan instance ke empat Target Group; ALB meneruskan request langsung ke target EC2 yang sehat pada Target Group terpilih.</div>
     </div>
-    <div class="aws-support-title">LAYANAN PENDUKUNG DAN PENGELOLAAN</div>
+
+    <div class="aws-traffic-title">C. LAYANAN PENDUKUNG · RELASI PENGELOLAAN, BUKAN JALUR TRAFIK</div>
     <div class="aws-support-grid">
-      <div class="aws-support"><b>Launch Template + AMI</b><span>Spesifikasi EC2, AMI runtime, instance type, IAM profile, dan user data</span></div>
-      <div class="aws-support"><b>SSM Parameter Store</b><span>Konfigurasi staging dan production sebagai SecureString</span></div>
-      <div class="aws-support"><b>Amazon CloudWatch</b><span>Metrik, alarm, dan sinyal kebijakan scaling</span></div>
-      <div class="aws-support"><b>GitLab Runner</b><span>AWS CLI, Packer, SSM Run Command, dan operasi ASG</span></div>
-      <div class="aws-support"><b>Terraform</b><span>Fondasi VPC, subnet, SG, IAM, ALB, Target Group, Launch Template, dan ASG</span></div>
-      <div class="aws-support"><b>Harbor Registry</b><span>Penyimpanan image container bertag dan berversi</span></div>
+      <div class="aws-support"><b>GitLab Runner</b><span><em>→ SSM Run Command</em><br/>Mengirim perintah deployment ke EC2; AWS CLI untuk operasi ALB dan ASG.</span></div>
+      <div class="aws-support"><b>SSM Parameter Store</b><span><em>→ dibaca oleh EC2</em><br/>Menyediakan konfigurasi staging dan production sebagai SecureString.</span></div>
+      <div class="aws-support"><b>Harbor Registry</b><span><em>→ image ditarik oleh EC2</em><br/>Menyimpan image container yang digunakan saat deployment.</span></div>
+      <div class="aws-support"><b>Launch Template + AMI</b><span><em>→ digunakan oleh ASG</em><br/>Menentukan konfigurasi peluncuran EC2 dan baseline runtime.</span></div>
+      <div class="aws-support"><b>Terraform</b><span><em>→ provisioning fondasi AWS</em><br/>VPC, subnet, SG, IAM, ALB, Target Group, Launch Template, dan ASG.</span></div>
+      <div class="aws-support"><b>Amazon CloudWatch</b><span><em>→ metrik dan alarm ke kebijakan scaling</em><br/>Menyediakan sinyal pemantauan dan scaling sesuai konfigurasi.</span></div>
     </div>
-    <div class="aws-support-note">Layanan pendukung mengelola atau memasok konfigurasi ke platform; bukan bagian dari jalur trafik pengguna.</div>
+    <div class="aws-support-note">Ringkasan relasi: Pengguna → ALB → Target Group → EC2/container. ASG mengelola EC2 dan registrasinya ke Target Group. Layanan pendukung memasok konfigurasi, image, provisioning, dan sinyal operasional.</div>
   </div>
   <h3>Perilaku slot Blue/Green untuk Zero-Downtime Deployment</h3>
   <ul>
