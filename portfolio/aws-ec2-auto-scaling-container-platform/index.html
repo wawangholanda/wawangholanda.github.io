@@ -1,288 +1,281 @@
 ---
 layout: portfolio-layout
-title: "AWS EC2 Auto Scaling & Container Deployment Platform"
+title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
 ---
 
 <style>
 .proposal-page{max-width:1120px;margin:24px auto 60px;color:#202b37}
-.proposal-page .hero{background:linear-gradient(135deg,#101b2c,#183b4d);color:#fff;border-radius:14px;padding:48px 42px;margin-bottom:22px}
-.proposal-page .eyebrow{color:#9df28b;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.proposal-page .hero{background:linear-gradient(135deg,#101b2c,#183b4d);color:#fff;border-radius:14px;padding:42px;margin-bottom:22px}
+.proposal-page .eyebrow{color:#9df28b;font-size:12px;font-weight:700;letter-spacing:2px}
 .proposal-page h1{font-size:34px;line-height:1.2;margin:12px 0;color:#fff}
-.proposal-page .lead{font-size:17px;line-height:1.7;max-width:850px;color:#e3edf4}
-.proposal-page .chips span{display:inline-block;background:#263c50;color:#e7f5ed;border:1px solid #486276;border-radius:20px;padding:6px 11px;margin:4px 4px 0 0;font-size:12px}
-.proposal-page .paper{background:#fff;border-radius:12px;padding:30px 34px;margin:18px 0;box-shadow:0 5px 22px rgba(0,0,0,.12)}
-.proposal-page h2{font-size:25px;color:#152c3c;border-bottom:2px solid #e5edf1;padding-bottom:12px;margin:0 0 18px}
-.proposal-page h3{font-size:18px;color:#1b4655;margin:20px 0 8px}
+.proposal-page .lead{font-size:16px;line-height:1.7;max-width:900px;color:#e3edf4}
+.proposal-page .chips span{display:inline-block;background:#263c50;color:#e7f5ed;border:1px solid #486276;border-radius:20px;padding:6px 11px;margin:4px;font-size:12px}
+.proposal-page .paper{background:#fff;border-radius:12px;padding:28px 32px;margin:18px 0;box-shadow:0 5px 22px rgba(0,0,0,.12)}
+.proposal-page h2{font-size:24px;color:#152c3c;border-bottom:2px solid #e5edf1;padding-bottom:11px;margin:0 0 17px}
+.proposal-page h3{font-size:17px;color:#1b4655;margin:19px 0 8px}
 .proposal-page p,.proposal-page li{line-height:1.7}
 .proposal-page .muted{color:#657786}
-.proposal-page .meta-grid,.proposal-page .deliver-grid,.proposal-page .repo-grid,.proposal-page .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.proposal-page .meta,.proposal-page .tile,.proposal-page .step{border:1px solid #dce6eb;border-radius:9px;padding:16px;background:#f8fbfc}
+.proposal-page .meta-grid,.proposal-page .grid2,.proposal-page .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.proposal-page .meta,.proposal-page .tile,.proposal-page .step{border:1px solid #dce6eb;border-radius:9px;padding:15px;background:#f8fbfc}
 .proposal-page .meta small,.proposal-page .step small{display:block;color:#637786;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:5px}
-.proposal-page .meta strong{font-size:15px}
-.proposal-page .fee{background:#102b3b;color:white;border-radius:12px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.proposal-page .fee strong{font-size:32px;color:#b4f58e}
-.proposal-page .architecture{background:#101c2b;border-radius:12px;padding:22px;color:#f2f7fa;overflow:hidden}
-.proposal-page .arch-row{display:flex;justify-content:center;align-items:stretch;gap:12px;flex-wrap:wrap}
-.proposal-page .arch-node{flex:1 1 170px;max-width:260px;border:1px solid #456173;border-radius:9px;padding:14px;text-align:center;background:#1a3042}
-.proposal-page .arch-node b{display:block;color:#a9f18a;margin-bottom:6px}
+.proposal-page .architecture{background:#101c2b;border-radius:12px;padding:18px;color:#f2f7fa;overflow:hidden}
+.proposal-page .arch-row{display:flex;justify-content:center;align-items:stretch;gap:10px;flex-wrap:wrap}
+.proposal-page .arch-node{flex:1 1 145px;max-width:280px;border:1px solid #456173;border-radius:8px;padding:12px;text-align:center;background:#1a3042}
+.proposal-page .arch-node b{display:block;color:#a9f18a;margin-bottom:5px}
 .proposal-page .arch-node span{font-size:12px;line-height:1.5;color:#e0eaf0;display:block}
-.proposal-page .arch-arrow{text-align:center;color:#a9f18a;font-size:22px;line-height:1.6}
-.proposal-page .arch-band{border:1px dashed #5a7b8b;border-radius:10px;padding:16px;margin:8px 0}
-.proposal-page .arch-band>strong{display:block;text-align:center;color:#a9f18a;margin-bottom:12px}
-.proposal-page .note{border-left:4px solid #2e9b69;background:#eef8f2;padding:14px 17px;margin:16px 0}
-.proposal-page .warning{border-left:4px solid #e3a72e;background:#fff8e8;padding:14px 17px;margin:16px 0}
-.proposal-page table{width:100%;border-collapse:collapse;margin:14px 0}
-.proposal-page th,.proposal-page td{border:1px solid #dce5e9;padding:10px;text-align:left;vertical-align:top;font-size:13px}
+.proposal-page .arch-arrow{text-align:center;color:#a9f18a;font-size:20px;line-height:1.5}
+.proposal-page .arch-band{border:1px dashed #5a7b8b;border-radius:10px;padding:13px;margin:8px 0}
+.proposal-page .arch-band>strong{display:block;text-align:center;color:#a9f18a;margin-bottom:10px}
+.proposal-page .note{border-left:4px solid #2e9b69;background:#eef8f2;padding:13px 16px;margin:15px 0}
+.proposal-page .warning{border-left:4px solid #e3a72e;background:#fff8e8;padding:13px 16px;margin:15px 0}
+.proposal-page table{width:100%;border-collapse:collapse;margin:13px 0}
+.proposal-page th,.proposal-page td{border:1px solid #dce5e9;padding:9px;text-align:left;vertical-align:top;font-size:13px}
 .proposal-page th{background:#edf3f6}
 .proposal-page .section-no{color:#249565;font-weight:800;font-size:12px;letter-spacing:1px}
 .proposal-page .actions{text-align:center;margin:24px 0}
 .proposal-page .print-btn{background:#caff35;color:#111;border:0;border-radius:7px;padding:12px 20px;font-weight:700;cursor:pointer}
 .proposal-page .small{font-size:12px}
 .proposal-page .scope-list li{margin:5px 0}
-@media(max-width:700px){.proposal-page{margin:12px auto 35px}.proposal-page .hero{padding:30px 22px}.proposal-page h1{font-size:27px}.proposal-page .paper{padding:22px 18px}.proposal-page .meta-grid,.proposal-page .deliver-grid,.proposal-page .repo-grid,.proposal-page .timeline{grid-template-columns:1fr}.proposal-page .fee{display:block}.proposal-page .fee strong{display:block;margin-top:8px}}
+@media(max-width:700px){.proposal-page{margin:12px auto 35px}.proposal-page .hero{padding:28px 20px}.proposal-page h1{font-size:27px}.proposal-page .paper{padding:21px 17px}.proposal-page .meta-grid,.proposal-page .grid2,.proposal-page .timeline{grid-template-columns:1fr}}
 @media print{
- @page{size:A4;margin:15mm}
+ @page{size:A4;margin:13mm}
  html,body{background:#fff!important}
- body{color:#17232c!important;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{color:#17232c!important;font-size:9.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .bg-photo-local{background:#fff!important;min-height:0!important}
  .btn-home-responsive,.btn-top-responsive,.actions,.w3-footer,.site-footer,footer{display:none!important}
  .proposal-page{max-width:none;margin:0;color:#17232c}
- .proposal-page .hero{border-radius:0;padding:24px 26px;margin:0 0 12px;break-inside:avoid}
- .proposal-page h1{font-size:25pt}
- .proposal-page .paper{box-shadow:none;border:1px solid #d8e0e5;border-radius:0;padding:18px 20px;margin:12px 0;break-inside:auto}
+ .proposal-page .hero{border-radius:0;padding:22px 24px;margin:0 0 10px;break-inside:avoid}
+ .proposal-page h1{font-size:24pt}
+ .proposal-page .paper{box-shadow:none;border:1px solid #d8e0e5;border-radius:0;padding:16px 18px;margin:10px 0;break-inside:auto}
  .proposal-page h2,.proposal-page h3{break-after:avoid}
- .proposal-page .tile,.proposal-page .meta,.proposal-page .arch-node,.proposal-page .fee,.proposal-page .note,.proposal-page .warning{break-inside:avoid}
+ .proposal-page .tile,.proposal-page .meta,.proposal-page .arch-node,.proposal-page .note,.proposal-page .warning{break-inside:avoid}
  .proposal-page .architecture{break-inside:avoid}
  .proposal-page a{color:inherit;text-decoration:none}
- .proposal-page table{font-size:9pt}
  .proposal-page tr{break-inside:avoid}
  .proposal-page .page-break{break-before:page}
 }
 </style>
 
 <div class="proposal-page">
-  <header class="hero">
-    <div class="eyebrow">Technical Proposal · Cloud Infrastructure</div>
-    <h1>AWS EC2 Auto Scaling &amp;<br>Container Deployment Platform</h1>
-    <p class="lead">Proposal for modernizing an existing EC2 application environment into an automated, scalable, and repeatable deployment platform using Application Load Balancer, EC2 Auto Scaling Group, Launch Template, AMI, Terraform, and GitLab CI/CD.</p>
-    <div class="chips">
-      <span>AWS EC2</span><span>Auto Scaling Group</span><span>Application Load Balancer</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>AWS Systems Manager</span>
-    </div>
-  </header>
+<header class="hero">
+  <div class="eyebrow">PROPOSAL TEKNIS · INFRASTRUKTUR CLOUD</div>
+  <h1>Migrasi AWS EC2 ke Auto Scaling Group &amp; Platform Deployment Container</h1>
+  <p class="lead">Rancangan migrasi dari pengelolaan EC2 secara individual menuju platform deployment container yang terstandarisasi, dapat diskalakan, dan dikelola melalui Terraform serta GitLab CI/CD.</p>
+  <div class="chips"><span>AWS EC2</span><span>Auto Scaling Group</span><span>ALB</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Harbor</span><span>SSM</span></div>
+</header>
 
-  <section class="paper">
-    <div class="section-no">01 · PROJECT SUMMARY</div>
-    <h2>Proposal Overview</h2>
-    <p>This engagement covers the assessment and migration of an existing AWS EC2 application environment to an Auto Scaling Group-based operating model. The target is to standardize instance provisioning, automate application releases, and provide controlled capacity management without requiring routine manual server configuration.</p>
-    <div class="meta-grid">
-      <div class="meta"><small>Prepared for</small><strong>Prospective Client</strong></div>
-      <div class="meta"><small>Prepared by</small><strong>Wawang Holanda · DevOps &amp; Platform Engineering</strong></div>
-      <div class="meta"><small>Estimated duration</small><strong>14 working days</strong></div>
-      <div class="meta"><small>Project investment</small><strong>Fixed project fee · IDR 15,000,000</strong></div>
-    </div>
-    <div class="note"><strong>Engagement objective:</strong> move from manually managed EC2 instances toward a repeatable operating model where the Auto Scaling Group maintains capacity, the Launch Template defines instance configuration, and GitLab CI/CD coordinates application deployment and controlled infrastructure updates.</div>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">02 · TARGET ARCHITECTURE</div>
-    <h2>Proposed High-Level Architecture</h2>
-    <p class="muted">Conceptual target design. Final topology, network boundaries, instance sizing, and service dependencies will be confirmed during infrastructure assessment.</p>
-    <div class="architecture">
-      <div class="arch-row">
-        <div class="arch-node"><b>Application Users</b><span>Web / API clients</span></div>
-      </div>
-      <div class="arch-arrow">↓ HTTPS</div>
-      <div class="arch-row">
-        <div class="arch-node"><b>Application Load Balancer</b><span>Listeners · TLS · Target Groups · Health Checks</span></div>
-      </div>
-      <div class="arch-arrow">↓ Forward traffic to healthy targets</div>
-      <div class="arch-band">
-        <strong>EC2 Auto Scaling Group · across selected Availability Zones</strong>
-        <div class="arch-row">
-          <div class="arch-node"><b>EC2 Instance A</b><span>Docker Engine<br>Application Container<br>SSM Agent</span></div>
-          <div class="arch-node"><b>EC2 Instance B</b><span>Docker Engine<br>Application Container<br>SSM Agent</span></div>
-          <div class="arch-node"><b>Additional EC2</b><span>Created or terminated<br>according to capacity policy</span></div>
-        </div>
-      </div>
-      <div class="arch-arrow">↑ instance configuration / runtime configuration</div>
-      <div class="arch-row">
-        <div class="arch-node"><b>Launch Template + AMI</b><span>Versioned machine definition · bootstrap · instance profile</span></div>
-        <div class="arch-node"><b>SSM Parameter Store</b><span>Secure runtime environment · shared deployment references</span></div>
-        <div class="arch-node"><b>CloudWatch</b><span>Metrics · alarms · scaling signals</span></div>
-      </div>
-      <div class="arch-arrow">↑ managed by deployment and infrastructure workflows</div>
-      <div class="arch-row">
-        <div class="arch-node"><b>GitLab CI/CD</b><span>Build · test · publish image · deploy via SSM · validate release</span></div>
-        <div class="arch-node"><b>Terraform</b><span>Provision and manage foundational AWS resources</span></div>
-        <div class="arch-node"><b>Container Registry</b><span>Versioned application images</span></div>
-      </div>
-    </div>
-    <h3>Architecture principles</h3>
-    <ul>
-      <li><strong>Load balancing:</strong> ALB forwards requests only to registered healthy targets.</li>
-      <li><strong>Elastic capacity:</strong> ASG maintains configured minimum, desired, and maximum capacity and replaces unhealthy instances.</li>
-      <li><strong>Consistent provisioning:</strong> Launch Template versions and AMIs provide repeatable instance configuration.</li>
-      <li><strong>Runtime configuration:</strong> application environment values are retrieved securely from SSM Parameter Store using the EC2 instance role.</li>
-      <li><strong>Infrastructure as Code:</strong> Terraform owns foundational infrastructure; operational release actions are handled by the pipeline using AWS CLI and SSM.</li>
-    </ul>
-    <div class="warning"><strong>Design boundary:</strong> this diagram is a proposed target architecture, not a claim that the client's current environment already has these components. Final service placement and stateful dependencies must be validated before implementation.</div>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">03 · DELIVERY APPROACH</div>
-    <h2>Implementation Workflow</h2>
-    <div class="architecture">
-      <div class="arch-row">
-        <div class="arch-node"><b>1. Source Change</b><span>Application code and Dockerfile</span></div>
-        <div class="arch-node"><b>2. Validate &amp; Build</b><span>Tests, quality checks, Docker build</span></div>
-        <div class="arch-node"><b>3. Publish Image</b><span>Push versioned image to registry</span></div>
-      </div>
-      <div class="arch-arrow">↓</div>
-      <div class="arch-row">
-        <div class="arch-node"><b>4. Deploy via SSM</b><span>Run deployment commands on eligible EC2 instances</span></div>
-        <div class="arch-node"><b>5. Health Validation</b><span>Verify container and application readiness</span></div>
-        <div class="arch-node"><b>6. AMI &amp; Launch Template</b><span>Capture validated release baseline for future scale-out</span></div>
-      </div>
-      <div class="arch-arrow">↓</div>
-      <div class="arch-row">
-        <div class="arch-node"><b>7. ASG Update</b><span>Publish new Launch Template version and apply approved capacity / refresh operations</span></div>
-        <div class="arch-node"><b>8. Traffic Validation</b><span>Confirm healthy targets and application availability</span></div>
-      </div>
-    </div>
-    <p><strong>Deployment strategy:</strong> direct SSM-based deployment to existing instances is the primary release path, subject to the agreed rollout method. A validated AMI and Launch Template update provide a consistent baseline for newly launched or replaced EC2 instances. Blue/green or rolling traffic switching will be applied where the existing application and ALB topology support it.</p>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">04 · SCOPE OF WORK</div>
-    <h2>Detailed Scope of Work</h2>
-    <h3>1. Infrastructure Assessment &amp; Discovery</h3>
-    <ul class="scope-list"><li>Review existing EC2 instances, operating systems, instance families, CPU, memory, storage, and network requirements.</li><li>Review VPC, subnet, Availability Zone, routing, Security Group, IAM role, and connectivity dependencies.</li><li>Inspect ALB listeners, Target Groups, health checks, certificates, and traffic flow.</li><li>Identify application runtime, containerization, environment variables, persistent data, and service dependencies.</li><li>Document current-state architecture, migration risks, prerequisites, and recommendations.</li></ul>
-    <h3>2. Target Architecture &amp; Migration Design</h3>
-    <ul class="scope-list"><li>Design the target EC2, ALB, ASG, Launch Template, AMI, and deployment workflow.</li><li>Define capacity boundaries and scaling approach based on workload requirements.</li><li>Define Availability Zone placement and instance health/replacement behavior.</li><li>Define application configuration and secret delivery through SSM Parameter Store.</li><li>Review migration sequence, rollback considerations, and acceptance criteria.</li></ul>
-    <h3>3. AMI &amp; Launch Template Configuration</h3>
-    <ul class="scope-list"><li>Prepare or adapt a hardened base AMI / application-ready AMI approach.</li><li>Configure required operating-system packages, Docker Engine, SSM Agent, and bootstrap behavior.</li><li>Configure instance profile and least-privilege access required by the workload.</li><li>Create and validate Launch Template configuration and versioning.</li><li>Validate that a newly launched instance can bootstrap, retrieve runtime configuration, and start the application.</li></ul>
-    <h3>4. Auto Scaling Group Implementation</h3>
-    <ul class="scope-list"><li>Create or migrate the target Auto Scaling Group and associate the Launch Template.</li><li>Configure minimum, desired, and maximum capacity based on the agreed baseline.</li><li>Attach the required ALB Target Group and configure health-check grace period.</li><li>Configure unhealthy instance replacement and instance refresh behavior.</li><li>Validate scale-out, scale-in, and replacement workflows.</li></ul>
-    <h3>5. Application Load Balancer Integration</h3>
-    <ul class="scope-list"><li>Configure or adapt ALB listener and Target Group integration.</li><li>Validate application health-check path, protocol, port, and expected response.</li><li>Configure deregistration delay / connection draining where applicable.</li><li>Verify that unhealthy or deregistered targets stop receiving new traffic.</li><li>Validate traffic distribution after instance launch, replacement, and deployment.</li></ul>
-    <h3>6. Auto Scaling Policy Configuration</h3>
-    <ul class="scope-list"><li>Configure CloudWatch metrics and alarms required by the selected scaling strategy.</li><li>Implement an agreed target-tracking or other suitable scaling policy.</li><li>Set scaling thresholds, cooldown / instance warm-up, and scale-in safeguards.</li><li>Validate scale-out and scale-in behavior under representative test conditions.</li><li>Document policy parameters and operational adjustment guidance.</li></ul>
-    <h3>7. GitLab CI/CD &amp; Deployment Automation</h3>
-    <ul class="scope-list"><li>Adapt the existing GitLab pipeline to build, test, tag, and publish application container images.</li><li>Integrate AWS CLI and Systems Manager for controlled deployment to EC2 instances.</li><li>Retrieve application runtime configuration securely from SSM Parameter Store.</li><li>Automate release validation and failure reporting.</li><li>Automate AMI creation and Launch Template version updates as part of the agreed release workflow.</li><li>Automate approved ASG operations, such as Launch Template version adoption and desired-capacity changes.</li><li>Implement blue/green or rolling deployment steps where supported by the existing application and traffic design.</li></ul>
-    <h3>8. Testing &amp; Migration Validation</h3>
-    <ul class="scope-list"><li>Test instance launch, bootstrap, SSM connectivity, and application readiness.</li><li>Test ALB registration, health checks, traffic routing, and connection draining.</li><li>Test scale-out, scale-in, and unhealthy instance replacement.</li><li>Test CI/CD deployment, release validation, and agreed rollback procedure.</li><li>Resolve implementation defects within the agreed scope and record test results.</li></ul>
-    <h3>9. Documentation &amp; Knowledge Transfer</h3>
-    <ul class="scope-list"><li>Deliver final architecture diagram and infrastructure configuration summary.</li><li>Document ASG, Launch Template, AMI, scaling policy, and ALB operations.</li><li>Document deployment workflow, environment configuration, and operational procedures.</li><li>Provide a handover session for the client's technical team.</li></ul>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">05 · REPOSITORY &amp; OWNERSHIP MODEL</div>
-    <h2>Infrastructure and Pipeline Responsibilities</h2>
-    <div class="repo-grid">
-      <div class="tile"><h3>Reusable Platform Repository</h3><strong>ec2-container-platform</strong><p>Reusable GitLab CI/CD templates, Terraform modules, helper scripts, instance-profile discovery logic, and shared deployment conventions.</p></div>
-      <div class="tile"><h3>Application Repository</h3><strong>Application / exapp repository</strong><p>Application source code, Dockerfile, tests, service-specific variables, and the pipeline entry point that includes reusable templates.</p></div>
-      <div class="tile"><h3>Application Infrastructure Repository</h3><strong>Application / exinfra repository</strong><p>Environment-specific Terraform root configuration and application infrastructure inputs, kept separate from reusable platform logic.</p></div>
-      <div class="tile"><h3>Shared Configuration</h3><strong>AWS SSM Parameter Store</strong><p>Shared references and protected runtime configuration used by Terraform and CI/CD, with IAM permissions scoped to required paths.</p></div>
-    </div>
-    <table>
-      <thead><tr><th>Responsibility</th><th>Primary owner</th></tr></thead>
-      <tbody>
-        <tr><td>Foundational AWS resources, networking, IAM, ALB, ASG baseline, scaling policy</td><td>Terraform</td></tr>
-        <tr><td>Application build, image publication, deployment and release validation</td><td>GitLab CI/CD</td></tr>
-        <tr><td>SSM commands on running EC2 instances</td><td>GitLab CI/CD via AWS Systems Manager</td></tr>
-        <tr><td>AMI capture and Launch Template version adoption for releases</td><td>GitLab CI/CD via AWS CLI</td></tr>
-        <tr><td>Operational capacity changes explicitly delegated to pipeline</td><td>GitLab CI/CD via AWS CLI</td></tr>
-      </tbody>
-    </table>
-    <div class="note">Terraform and CI/CD ownership boundaries will be documented to prevent configuration drift. Attributes intentionally managed by CI/CD will be excluded from Terraform change reconciliation only where explicitly agreed.</div>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">06 · INSTANCE SIZING</div>
-    <h2>Resource-Based Instance Selection</h2>
-    <p>The deployment interface will use workload resource profiles rather than requiring application owners to select AWS-specific instance type names. A discovery helper will map the selected profile to compatible instance families available in the selected AWS Region and Availability Zones.</p>
-    <table>
-      <thead><tr><th>Profile</th><th>Input criteria</th><th>Selection behavior</th></tr></thead>
-      <tbody>
-        <tr><td>General Purpose</td><td>vCPU, RAM (GiB), minimum network (Gbps)</td><td>Find compatible general-purpose instances</td></tr>
-        <tr><td>Compute Optimized</td><td>vCPU, RAM (GiB), minimum network (Gbps)</td><td>Find compatible compute-focused instances</td></tr>
-        <tr><td>Memory Optimized</td><td>vCPU, RAM (GiB), minimum network (Gbps)</td><td>Find compatible memory-focused instances</td></tr>
-        <tr><td>Storage Optimized</td><td>vCPU, RAM (GiB), minimum network (Gbps)</td><td>Find compatible storage-focused instances</td></tr>
-        <tr><td>Accelerated Computing</td><td>Accelerator requirements plus vCPU, RAM, and network</td><td>Find compatible accelerated instances when supported</td></tr>
-      </tbody>
-    </table>
-    <p class="muted small">Final supported profiles and fallback behavior depend on AWS regional availability, AMI architecture, purchase options, and application compatibility. No instance type is guaranteed to exist in every Region or Availability Zone.</p>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">07 · PROJECT PLAN</div>
-    <h2>Timeline &amp; Milestones</h2>
-    <p>Estimated duration: <strong>14 working days</strong> after access, prerequisites, and project kickoff are available.</p>
-    <div class="timeline">
-      <div class="step"><small>Days 1–2</small><strong>Assessment &amp; Design</strong><p>Current-state review, dependency discovery, target architecture, migration plan.</p></div>
-      <div class="step"><small>Days 3–4</small><strong>AMI &amp; Launch Template</strong><p>Base image, bootstrap, instance profile, initial launch validation.</p></div>
-      <div class="step"><small>Days 5–7</small><strong>ASG &amp; ALB</strong><p>ASG implementation, target registration, health checks, replacement behavior.</p></div>
-      <div class="step"><small>Days 8–9</small><strong>Scaling Policy</strong><p>CloudWatch metrics, scaling policy, warm-up and capacity tests.</p></div>
-      <div class="step"><small>Days 10–11</small><strong>CI/CD Automation</strong><p>Image build/publish, SSM deployment, AMI and Launch Template workflow.</p></div>
-      <div class="step"><small>Days 12–13</small><strong>Testing &amp; Validation</strong><p>End-to-end tests, traffic validation, issue resolution.</p></div>
-      <div class="step"><small>Day 14</small><strong>Documentation &amp; Handover</strong><p>As-built design, runbook, technical handover.</p></div>
-    </div>
-    <div class="warning">Timeline is an estimate and may be adjusted if assessment identifies undocumented dependencies, application changes, access delays, or infrastructure constraints outside the agreed scope.</div>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">08 · DELIVERABLES &amp; ACCEPTANCE</div>
-    <h2>Deliverables and Acceptance Criteria</h2>
-    <ul>
-      <li>Assessment report and current-state / target-state architecture diagrams.</li>
-      <li>Configured AMI strategy, Launch Template, and Auto Scaling Group.</li>
-      <li>ALB / Target Group integration with validated health checks.</li>
-      <li>Configured and tested scaling policy.</li>
-      <li>GitLab CI/CD updates for container publication and SSM-based deployment.</li>
-      <li>AMI and Launch Template release workflow for future instance provisioning.</li>
-      <li>Test report, operational runbook, and knowledge-transfer session.</li>
-    </ul>
-    <h3>Acceptance criteria</h3>
-    <ul>
-      <li>A new EC2 instance can be launched through the ASG and complete the agreed bootstrap process.</li>
-      <li>The instance can retrieve required runtime configuration and start the application.</li>
-      <li>ALB health checks correctly identify healthy application targets.</li>
-      <li>Agreed scale-out, scale-in, and unhealthy-instance replacement tests complete successfully.</li>
-      <li>The agreed CI/CD deployment path completes and reports application health status.</li>
-      <li>Documentation and handover materials are delivered.</li>
-    </ul>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">09 · INVESTMENT</div>
-    <h2>Project Investment</h2>
-    <div class="fee"><div><div class="eyebrow">Fixed Project Fee</div><span>Infrastructure migration and automation implementation</span></div><strong>Rp15.000.000</strong></div>
-    <p class="muted small">The fee covers the scope and deliverables described in this proposal. Any additional requirements or material changes identified after assessment will be discussed and approved separately before execution.</p>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">10 · ASSUMPTIONS &amp; EXCLUSIONS</div>
-    <h2>Prerequisites, Assumptions &amp; Out of Scope</h2>
-    <h3>Client prerequisites</h3>
-    <ul><li>Provide required AWS access with permissions agreed for assessment and implementation.</li><li>Provide GitLab project access, runner availability, and container registry access.</li><li>Provide application deployment instructions, environment configuration, and technical contacts.</li><li>Provide maintenance window and approval for production migration activities.</li><li>Ensure application data and persistent storage dependencies are identified before migration.</li></ul>
-    <h3>Out of scope</h3>
-    <ul><li>AWS consumption charges, third-party licenses, and container registry subscription fees.</li><li>Application feature development, source-code refactoring, and unrelated bug fixing.</li><li>Database engine migration, database redesign, or data migration unless separately agreed.</li><li>Major network redesign, account restructuring, or cross-region disaster recovery implementation.</li><li>New monitoring platform development beyond integration with existing monitoring capabilities.</li><li>Ongoing managed operations or 24×7 support after handover.</li></ul>
-    <h3>Warranty and change control</h3>
-    <p>A 14-calendar-day implementation warranty is proposed after handover for correction of configuration defects directly caused by the delivered work. New requirements, application defects, third-party service incidents, and changes to client infrastructure are handled through a separate change request.</p>
-  </section>
-
-  <section class="paper">
-    <div class="section-no">11 · NEXT STEPS</div>
-    <h2>Approval &amp; Project Commencement</h2>
-    <ol><li>Review and approve the proposal, scope, assumptions, and project fee.</li><li>Confirm technical contacts, AWS/GitLab access, and project prerequisites.</li><li>Schedule kickoff and begin infrastructure assessment.</li><li>Review and approve the detailed target architecture before implementation.</li></ol>
-    <div class="meta-grid">
-      <div class="meta"><small>Prepared by</small><strong>Wawang Holanda</strong><p class="small muted">DevOps &amp; Platform Engineering</p></div>
-      <div class="meta"><small>Client approval</small><strong>Name / Signature / Date</strong><p class="small muted">To be completed upon acceptance</p></div>
-    </div>
-  </section>
-
-  <div class="actions">
-    <button class="print-btn" onclick="window.print()"><i class="fa fa-file-pdf-o"></i> Print / Save as PDF</button>
-    <p class="w3-text-white small">Choose “Save as PDF” as the destination in your browser's print dialog.</p>
+<section class="paper">
+  <div class="section-no">01 · RINGKASAN PROYEK</div><h2>Gambaran Umum Proposal</h2>
+  <p>Lingkup pekerjaan ini mencakup asesmen infrastruktur AWS yang sedang berjalan, perancangan arsitektur target, migrasi kapasitas komputasi EC2 ke Auto Scaling Group (ASG), integrasi Application Load Balancer (ALB), serta otomatisasi deployment aplikasi berbasis container.</p>
+  <div class="meta-grid">
+    <div class="meta"><small>Disiapkan untuk</small><strong>Calon Klien</strong></div>
+    <div class="meta"><small>Disiapkan oleh</small><strong>Wawang Holanda · DevOps &amp; Platform Engineering</strong></div>
+    <div class="meta"><small>Estimasi durasi</small><strong>14 hari kerja</strong></div>
+    <div class="meta"><small>Jenis dokumen</small><strong>Proposal teknis dan ruang lingkup pekerjaan</strong></div>
   </div>
+  <div class="note"><strong>Tujuan:</strong> membangun pola operasional yang konsisten. Terraform mengelola fondasi infrastruktur, sedangkan GitLab CI/CD menjalankan alur rilis aplikasi dan operasi ASG yang memang dialihkan ke pipeline.</div>
+</section>
+
+<section class="paper">
+  <div class="section-no">02 · DESAIN ARSITEKTUR PIPELINE</div><h2>Alur GitLab CI/CD</h2>
+  <p>Pipeline menggunakan urutan stage berikut. Deployment aplikasi dilakukan terlebih dahulu ke EC2 yang sedang berjalan. Setelah rilis produksi berhasil, pipeline membuat AMI baru dan memperbarui konfigurasi ASG agar instance pengganti menggunakan baseline terbaru.</p>
+  <div class="architecture">
+    <div class="arch-row">
+      <div class="arch-node"><b>TEST</b><span>Pengujian aplikasi dari repository aplikasi</span></div>
+      <div class="arch-node"><b>BUILD</b><span>Build image satu kali dan push image ke Harbor</span></div>
+    </div><div class="arch-arrow">↓</div>
+    <div class="arch-row">
+      <div class="arch-node"><b>STAGING</b><span>Deploy image ke slot Blue/Green yang tidak sedang melayani produksi; gunakan konfigurasi staging</span></div>
+      <div class="arch-node"><b>PRODUCTION</b><span>Persetujuan manual untuk tag rilis; promosikan IMAGE_REF yang sama tanpa build ulang</span></div>
+    </div><div class="arch-arrow">↓ Setelah deployment produksi berhasil</div>
+    <div class="arch-row">
+      <div class="arch-node"><b>CREATE_AMI_VALIDATE</b><span>Packer membuat AMI runtime Ubuntu ARM64 dan memvalidasi AMI serta kompatibilitas arsitektur/instance</span></div>
+      <div class="arch-node"><b>CONFIGURE_ASG</b><span>Buat versi Launch Template baru, perbarui ASG, jalankan Instance Refresh dengan health gate dan rollback</span></div>
+    </div><div class="arch-arrow">↓ Operasi manual terkontrol (opsional)</div>
+    <div class="arch-row">
+      <div class="arch-node"><b>CHANGE_I_TYPE</b><span>Pilih profil kebutuhan resource; pipeline mencari tipe EC2 yang sesuai lalu memperbarui Launch Template dan refresh</span></div>
+      <div class="arch-node"><b>CHANGE_DESIRED</b><span>Ubah desired capacity ASG melalui pipeline; perubahan kapasitas harus memperhatikan keamanan scale-in</span></div>
+    </div>
+  </div>
+  <table>
+    <thead><tr><th>Stage</th><th>Fungsi</th><th>Pelaksanaan</th></tr></thead>
+    <tbody>
+      <tr><td><code>test</code></td><td>Menjalankan pengujian aplikasi</td><td>Ditentukan oleh repository aplikasi</td></tr>
+      <tr><td><code>build</code></td><td>Membangun image dan mengirimkannya ke Harbor</td><td>Otomatis sesuai branch/tag</td></tr>
+      <tr><td><code>staging</code></td><td>Deploy kandidat ke slot non-produksi dan validasi kesehatan target</td><td>Otomatis setelah build</td></tr>
+      <tr><td><code>production</code></td><td>Mempromosikan image yang sama setelah persetujuan</td><td>Manual untuk tag <code>release-v*</code></td></tr>
+      <tr><td><code>create_ami_validate</code></td><td>Membuat AMI runtime bersih dengan Packer dan validasi kompatibilitas</td><td>Wajib setelah production pada alur rilis</td></tr>
+      <tr><td><code>configure_asg</code></td><td>Versi Launch Template baru, update ASG, dan rolling Instance Refresh</td><td>Wajib setelah AMI berhasil dibuat</td></tr>
+      <tr><td><code>change_i_type</code></td><td>Mengubah tipe instance melalui profil resource dan Launch Template baru</td><td>Job manual pilihan</td></tr>
+      <tr><td><code>change_desired</code></td><td>Mengubah jumlah EC2 yang diinginkan pada ASG</td><td>Job manual opsional; perlu penyelesaian pengamanan scale-in</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Pemisahan tanggung jawab:</strong> pipeline aplikasi tidak menjalankan Terraform. Terraform dijalankan melalui workflow infrastruktur terpisah pada repository konfigurasi infrastruktur aplikasi. Operasi rilis seperti AMI, adopsi versi Launch Template, Instance Refresh, dan perubahan kapasitas yang didelegasikan dilakukan dengan AWS CLI dari GitLab CI/CD.</div>
+  <h3>Alur rilis aplikasi dan AMI</h3>
+  <ol>
+    <li>Jalankan pengujian, build image satu kali, lalu simpan referensi image yang immutable.</li>
+    <li>Deploy image ke slot kandidat menggunakan parameter konfigurasi staging dari SSM Parameter Store.</li>
+    <li>Setelah staging disetujui, promosikan referensi image yang sama ke konfigurasi produksi tanpa membangun ulang.</li>
+    <li>Setelah deployment produksi berhasil, buat dan validasi AMI runtime baru.</li>
+    <li>Buat versi Launch Template yang menunjuk ke AMI baru, perbarui ASG, lalu jalankan Instance Refresh dengan pemeriksaan kesehatan dan rollback.</li>
+  </ol>
+  <div class="warning"><strong>Catatan implementasi:</strong> AMI merupakan optimasi untuk mempercepat peluncuran instance, bukan sumber kebenaran versi aplikasi. Pipeline deployment ke EC2 aktif tidak menunggu pembuatan AMI. Instance baru tetap harus dapat menyesuaikan diri dengan status deployment terkini.</div>
+</section>
+
+<section class="paper">
+  <div class="section-no">03 · DESAIN ARSITEKTUR INFRASTRUKTUR</div><h2>Arsitektur Komponen AWS dan Relasi Antar-Resource</h2>
+  <p>Arsitektur berikut mengikuti model pada README <code>ec2-container-platform</code>: satu ASG, dua slot container Blue/Green di setiap EC2, dua ALB yang dipisahkan berdasarkan jalur akses, serta empat Target Group terpisah.</p>
+  <div class="architecture">
+    <div class="arch-row"><div class="arch-node"><b>Pengguna Internet</b><span>Akses aplikasi publik melalui HTTPS</span></div><div class="arch-node"><b>Klien Internal VPC</b><span>Akses internal dari jaringan privat yang diizinkan</span></div></div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-row"><div class="arch-node"><b>Public Application Load Balancer</b><span>Internet-facing · listener staging dan production</span></div><div class="arch-node"><b>Internal Application Load Balancer</b><span>Internal · private subnet · aturan production dan bobot Blue/Green</span></div></div>
+    <div class="arch-arrow">↓ Target Group terpisah untuk setiap ALB dan slot</div>
+    <div class="arch-band">
+      <strong>Empat Target Group — semuanya terhubung ke satu ASG</strong>
+      <div class="arch-row">
+        <div class="arch-node"><b>Public TG Blue</b><span>Slot Blue pada ALB publik</span></div>
+        <div class="arch-node"><b>Public TG Green</b><span>Slot Green pada ALB publik</span></div>
+        <div class="arch-node"><b>Internal TG Blue</b><span>Slot Blue pada ALB internal</span></div>
+        <div class="arch-node"><b>Internal TG Green</b><span>Slot Green pada ALB internal</span></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓ Registrasi target dan health check per slot</div>
+    <div class="arch-band">
+      <strong>Satu EC2 Auto Scaling Group · kapasitas 1 sampai N instance</strong>
+      <div class="arch-row">
+        <div class="arch-node"><b>EC2 Instance 1</b><span>Docker Engine<br>Container Blue · port host terkonfigurasi<br>Container Green · port host terkonfigurasi<br>SSM Agent · Instance Profile</span></div>
+        <div class="arch-node"><b>EC2 Instance 2</b><span>Docker Engine<br>Container Blue · port host terkonfigurasi<br>Container Green · port host terkonfigurasi<br>SSM Agent · Instance Profile</span></div>
+        <div class="arch-node"><b>EC2 Instance N</b><span>Instance tambahan saat scale-out atau pengganti instance tidak sehat</span></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↑ konfigurasi dan pengelolaan dari layanan pendukung</div>
+    <div class="arch-row">
+      <div class="arch-node"><b>Launch Template + AMI</b><span>Spesifikasi EC2, AMI runtime, instance type, IAM instance profile, user data</span></div>
+      <div class="arch-node"><b>SSM Parameter Store</b><span>File environment staging dan production sebagai SecureString</span></div>
+      <div class="arch-node"><b>CloudWatch</b><span>Metrik, alarm, sinyal scaling dan pemantauan ASG</span></div>
+    </div>
+    <div class="arch-arrow">↑ kontrol deployment dan provisioning</div>
+    <div class="arch-row">
+      <div class="arch-node"><b>GitLab Runner</b><span>AWS CLI · Packer · SSM Run Command · operasi ASG</span></div>
+      <div class="arch-node"><b>Terraform</b><span>Fondasi VPC, subnet, security group, IAM, ALB, target group, Launch Template dan ASG</span></div>
+      <div class="arch-node"><b>Harbor Registry</b><span>Penyimpanan image container bertag/berversi</span></div>
+    </div>
+  </div>
+  <h3>Perilaku slot Blue/Green</h3>
+  <ul>
+    <li>Setiap EC2 menjalankan dua slot aplikasi secara bersamaan: Blue dan Green.</li>
+    <li>Slot tidak terikat permanen ke staging atau production. Satu slot melayani produksi, sedangkan slot lain dapat menjadi kandidat staging.</li>
+    <li>Setelah persetujuan, image yang sama dipromosikan ke produksi dengan mengganti konfigurasi staging menjadi konfigurasi produksi pada slot kandidat.</li>
+    <li>Health check pada masing-masing Target Group menentukan apakah slot siap menerima trafik.</li>
+    <li>Target Group publik dan internal merupakan resource terpisah. EC2 yang sama dapat terdaftar pada Target Group dari kedua ALB.</li>
+    <li>Slot produksi sebelumnya perlu dipertahankan sampai promosi dinyatakan aman dan mekanisme rollback memungkinkan.</li>
+  </ul>
+  <h3>Peran AWS Systems Manager</h3>
+  <ul>
+    <li><strong>SSM Run Command:</strong> GitLab Runner mengirim instruksi deployment ke EC2 yang terdaftar dan terjangkau melalui Systems Manager.</li>
+    <li><strong>SSM Parameter Store:</strong> EC2 membaca satu nilai file environment lengkap untuk masing-masing service dan environment menggunakan instance profile. Nilai disimpan sebagai SecureString dan didekripsi melalui KMS sesuai izin.</li>
+    <li>File environment tidak disimpan sebagai variabel GitLab CI/CD dan tidak dibake ke dalam AMI.</li>
+  </ul>
+  <div class="warning"><strong>Batasan yang perlu diselesaikan sebelum produksi:</strong> README menyatakan integrasi rekonsiliasi deployment saat boot, lifecycle hook/readiness gate ASG, serta draining dan pembersihan container lama yang benar-benar aman masih memerlukan implementasi dan pengujian. Karena itu, instance baru belum boleh diasumsikan otomatis selalu mengikuti status deployment terbaru hanya karena diluncurkan oleh ASG.</div>
+</section>
+
+<section class="paper">
+  <div class="section-no">04 · RUANG LINGKUP PEKERJAAN</div><h2>Rincian Scope of Work</h2>
+  <h3>1. Asesmen dan inventarisasi infrastruktur</h3>
+  <ul class="scope-list"><li>Inventarisasi EC2, sistem operasi, arsitektur CPU, vCPU, RAM, storage, dan kebutuhan bandwidth jaringan.</li><li>Review VPC, subnet publik/privat, Availability Zone, routing, Security Group, IAM role, serta konektivitas.</li><li>Review ALB, listener, sertifikat, Target Group, health check, dan alur trafik.</li><li>Identifikasi container, port aplikasi, konfigurasi environment, penyimpanan persisten, dan dependensi aplikasi.</li><li>Dokumentasikan kondisi awal, risiko migrasi, prasyarat, dan rekomendasi.</li></ul>
+  <h3>2. Perancangan arsitektur target dan strategi migrasi</h3>
+  <ul class="scope-list"><li>Menyusun desain satu ASG dengan dua slot aplikasi Blue/Green per EC2.</li><li>Menyusun desain Public ALB dan Internal ALB beserta empat Target Group terpisah.</li><li>Menentukan strategi kapasitas minimum, desired, maksimum, dan kebijakan scaling.</li><li>Menentukan alur konfigurasi aplikasi melalui SSM Parameter Store dan akses IAM.</li><li>Menyusun tahapan migrasi, rencana validasi, rollback, serta kriteria penerimaan.</li></ul>
+  <h3>3. Persiapan AMI dan Launch Template</h3>
+  <ul class="scope-list"><li>Menyiapkan AMI runtime berbasis Ubuntu yang sesuai arsitektur workload.</li><li>Menyiapkan Docker Engine, Docker Compose, AWS CLI, SSM Agent, dan komponen bootstrap yang diperlukan.</li><li>Mengonfigurasi IAM instance profile dengan prinsip hak akses minimum.</li><li>Membuat dan memvalidasi Launch Template serta mekanisme versioning.</li><li>Memastikan AMI tidak memuat file rahasia, file environment, atau container aplikasi yang sedang berjalan.</li></ul>
+  <h3>4. Implementasi Auto Scaling Group</h3>
+  <ul class="scope-list"><li>Membuat atau mengadaptasi ASG menggunakan Launch Template.</li><li>Menentukan minimum, desired, dan maximum capacity berdasarkan kebutuhan yang disepakati.</li><li>Menghubungkan empat Target Group yang diperlukan ke ASG.</li><li>Mengatur health check, grace period, warm-up, dan perilaku penggantian instance.</li><li>Menguji peluncuran, scale-out, scale-in, dan penggantian EC2 yang tidak sehat.</li></ul>
+  <h3>5. Integrasi Load Balancer dan trafik</h3>
+  <ul class="scope-list"><li>Mengonfigurasi listener publik untuk kebutuhan staging dan production.</li><li>Mengonfigurasi ALB internal pada subnet privat untuk klien VPC yang diizinkan.</li><li>Memvalidasi routing Blue/Green dan bobot trafik sesuai aturan yang disepakati.</li><li>Memvalidasi port, protokol, endpoint health check, dan status target.</li><li>Menerapkan deregistration delay dan connection draining sesuai karakteristik aplikasi.</li></ul>
+  <h3>6. Konfigurasi kebijakan Auto Scaling</h3>
+  <ul class="scope-list"><li>Menentukan metrik CloudWatch yang relevan dengan pola beban aplikasi.</li><li>Mengonfigurasi kebijakan scaling yang disepakati, misalnya target tracking.</li><li>Menentukan target metric, instance warm-up, cooldown, dan perlindungan scale-in.</li><li>Menguji penambahan dan pengurangan kapasitas dengan skenario representatif.</li><li>Mendokumentasikan parameter dan prosedur penyesuaian kebijakan.</li></ul>
+  <h3>7. Otomatisasi GitLab CI/CD</h3>
+  <ul class="scope-list"><li>Mengintegrasikan template pipeline reusable dari repository platform.</li><li>Mengonfigurasi pengujian, build image satu kali, tagging, dan push ke Harbor.</li><li>Mengimplementasikan deployment staging dan promosi produksi menggunakan image reference yang sama.</li><li>Mengintegrasikan AWS CLI dan SSM Run Command untuk deployment ke EC2.</li><li>Mengambil konfigurasi environment dari SSM Parameter Store secara aman.</li><li>Mengotomatisasi pembuatan dan validasi AMI menggunakan Packer.</li><li>Mengotomatisasi versi Launch Template, pembaruan ASG, dan Instance Refresh.</li><li>Menyediakan job manual untuk perubahan profil instance dan desired capacity sesuai batasan implementasi.</li></ul>
+  <h3>8. Pengujian dan validasi migrasi</h3>
+  <ul class="scope-list"><li>Menguji provisioning EC2, bootstrap, koneksi SSM, dan kesiapan container.</li><li>Menguji registrasi Target Group, health check, routing, serta pergantian slot.</li><li>Menguji deployment, promosi image, dan prosedur rollback yang disepakati.</li><li>Menguji Instance Refresh, penggantian instance, serta perilaku scaling.</li><li>Mencatat hasil pengujian dan menyelesaikan temuan yang termasuk lingkup pekerjaan.</li></ul>
+  <h3>9. Dokumentasi dan serah terima</h3>
+  <ul class="scope-list"><li>Menyerahkan diagram arsitektur pipeline dan infrastruktur final.</li><li>Mendokumentasikan ASG, Launch Template, AMI, Target Group, dan kebijakan scaling.</li><li>Mendokumentasikan prosedur deployment, rollback, dan operasi kapasitas.</li><li>Melakukan sesi transfer pengetahuan kepada tim teknis klien.</li></ul>
+</section>
+
+<section class="paper">
+  <div class="section-no">05 · PEMBAGIAN REPOSITORY DAN TANGGUNG JAWAB</div><h2>Pemisahan Komponen dan Kepemilikan</h2>
+  <div class="grid2">
+    <div class="tile"><h3>Repository Platform</h3><strong>ec2-container-platform</strong><p>Template GitLab CI/CD reusable, modul Terraform, skrip deployment, definisi Docker Compose generik, dan konvensi platform bersama.</p></div>
+    <div class="tile"><h3>Repository Aplikasi</h3><strong>Repository aplikasi / exapp</strong><p>Source code, Dockerfile, pengujian aplikasi, SERVICE_NAME, variabel khusus aplikasi, dan pemanggilan template pipeline reusable.</p></div>
+    <div class="tile"><h3>Repository Infrastruktur Aplikasi</h3><strong>Repository exinfra</strong><p>Root module Terraform dan input khusus lingkungan/aplikasi. Workflow provisioning dijalankan terpisah dari pipeline deployment aplikasi.</p></div>
+    <div class="tile"><h3>Konfigurasi Bersama</h3><strong>AWS SSM Parameter Store</strong><p>Nilai konfigurasi environment dan referensi operasional yang dibagikan secara terkontrol kepada Terraform/CI/CD.</p></div>
+  </div>
+  <table><thead><tr><th>Tanggung jawab</th><th>Pengelola utama</th></tr></thead><tbody>
+    <tr><td>Fondasi AWS, jaringan, IAM, ALB, ASG baseline dan scaling policy</td><td>Terraform melalui workflow infrastruktur</td></tr>
+    <tr><td>Build, publikasi image, deployment aplikasi, dan validasi rilis</td><td>GitLab CI/CD</td></tr>
+    <tr><td>Perintah deployment ke EC2 aktif</td><td>GitLab CI/CD melalui SSM Run Command</td></tr>
+    <tr><td>Pembuatan AMI dan pembaruan versi Launch Template untuk rilis</td><td>GitLab CI/CD melalui Packer dan AWS CLI</td></tr>
+    <tr><td>Instance Refresh dan operasi kapasitas yang dialihkan ke pipeline</td><td>GitLab CI/CD melalui AWS CLI</td></tr>
+  </tbody></table>
+  <div class="note">Batas kepemilikan Terraform dan CI/CD ditetapkan agar tidak terjadi configuration drift. Atribut yang secara eksplisit dikelola pipeline perlu dikecualikan dari rekonsiliasi Terraform hanya jika disepakati.</div>
+</section>
+
+<section class="paper">
+  <div class="section-no">06 · PEMILIHAN KAPASITAS EC2</div><h2>Pemilihan Instance Berdasarkan Kebutuhan Resource</h2>
+  <p>Pengguna pipeline memilih kategori kebutuhan komputasi dan persyaratan resource, bukan nama instance AWS tertentu. Mekanisme discovery akan mencari tipe instance yang memenuhi kriteria dan tersedia di region serta Availability Zone yang digunakan.</p>
+  <table><thead><tr><th>Kategori</th><th>Parameter kebutuhan</th><th>Tujuan pemilihan</th></tr></thead><tbody>
+    <tr><td>General Purpose</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Komputasi seimbang</td></tr>
+    <tr><td>Compute Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Beban dominan CPU</td></tr>
+    <tr><td>Memory Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Beban dengan kebutuhan memori besar</td></tr>
+    <tr><td>Storage Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Beban dengan kebutuhan I/O storage tinggi</td></tr>
+    <tr><td>Accelerated Computing</td><td>Kebutuhan akselerator, vCPU, RAM, dan jaringan</td><td>Beban yang memerlukan akselerator dan kompatibilitas khusus</td></tr>
+  </tbody></table>
+  <p class="muted small">Ketersediaan tipe instance bergantung pada region, Availability Zone, arsitektur AMI, kuota akun, dan kompatibilitas aplikasi.</p>
+</section>
+
+<section class="paper">
+  <div class="section-no">07 · RENCANA PELAKSANAAN</div><h2>Tahapan dan Estimasi Waktu</h2>
+  <p>Estimasi pelaksanaan adalah <strong>14 hari kerja</strong> setelah akses, prasyarat, dan kickoff proyek tersedia.</p>
+  <div class="timeline">
+    <div class="step"><small>Hari 1–2</small><strong>Asesmen dan Desain</strong><p>Inventarisasi kondisi awal, dependensi, arsitektur target, dan rencana migrasi.</p></div>
+    <div class="step"><small>Hari 3–4</small><strong>AMI dan Launch Template</strong><p>Persiapan image runtime, bootstrap, instance profile, dan validasi awal.</p></div>
+    <div class="step"><small>Hari 5–7</small><strong>ASG dan ALB</strong><p>Implementasi ASG, empat Target Group, listener, health check, dan integrasi trafik.</p></div>
+    <div class="step"><small>Hari 8–9</small><strong>Kebijakan Scaling</strong><p>CloudWatch, scaling policy, warm-up, dan pengujian kapasitas.</p></div>
+    <div class="step"><small>Hari 10–11</small><strong>Otomatisasi CI/CD</strong><p>Build/publish, deployment SSM, AMI, Launch Template, dan operasi ASG.</p></div>
+    <div class="step"><small>Hari 12–13</small><strong>Pengujian dan Validasi</strong><p>Uji end-to-end, validasi trafik, penggantian instance, dan perbaikan temuan.</p></div>
+    <div class="step"><small>Hari 14</small><strong>Dokumentasi dan Serah Terima</strong><p>Dokumen as-built, runbook, dan transfer pengetahuan.</p></div>
+  </div>
+  <div class="warning">Jadwal merupakan estimasi dan dapat disesuaikan apabila ditemukan dependensi yang belum terdokumentasi, perubahan aplikasi, keterlambatan akses, atau kendala infrastruktur di luar lingkup.</div>
+</section>
+
+<section class="paper">
+  <div class="section-no">08 · HASIL PEKERJAAN DAN KRITERIA PENERIMAAN</div><h2>Deliverables dan Acceptance Criteria</h2>
+  <h3>Hasil pekerjaan</h3>
+  <ul><li>Dokumen asesmen dan diagram arsitektur kondisi awal serta target.</li><li>Konfigurasi AMI, Launch Template, dan Auto Scaling Group.</li><li>Integrasi Public/Internal ALB dan empat Target Group sesuai desain.</li><li>Kebijakan scaling dan konfigurasi CloudWatch yang disepakati.</li><li>Pipeline GitLab CI/CD untuk build, publikasi, deployment, AMI, dan operasi ASG.</li><li>Dokumentasi pengoperasian, hasil pengujian, serta sesi serah terima.</li></ul>
+  <h3>Kriteria penerimaan</h3>
+  <ul><li>EC2 dapat diluncurkan melalui ASG menggunakan Launch Template yang telah disetujui.</li><li>Instance dapat terhubung ke SSM dan mengambil konfigurasi runtime sesuai izin.</li><li>Container Blue dan Green dapat dijalankan dan diperiksa kesehatannya.</li><li>ALB meneruskan trafik ke Target Group yang sehat sesuai aturan listener.</li><li>Alur rilis aplikasi, pembuatan AMI, pembaruan Launch Template, dan Instance Refresh berhasil diuji sesuai ruang lingkup.</li><li>Pengujian scaling yang disepakati dan dokumentasi serah terima diselesaikan.</li></ul>
+</section>
+
+<section class="paper">
+  <div class="section-no">09 · ASUMSI, PRASYARAT, DAN PENGECUALIAN</div><h2>Ketentuan Pelaksanaan</h2>
+  <h3>Prasyarat dari klien</h3>
+  <ul><li>Menyediakan akses AWS dengan izin yang disepakati untuk asesmen dan implementasi.</li><li>Menyediakan akses GitLab, runner, Harbor/container registry, dan repository terkait.</li><li>Menyediakan informasi deployment aplikasi, konfigurasi environment, dan kontak teknis.</li><li>Menyediakan jadwal pemeliharaan serta persetujuan untuk aktivitas migrasi produksi.</li><li>Mengidentifikasi dependensi data dan storage persisten sebelum migrasi.</li></ul>
+  <h3>Pengecualian lingkup</h3>
+  <ul><li>Biaya pemakaian AWS, lisensi pihak ketiga, dan biaya layanan registry.</li><li>Pengembangan fitur aplikasi, refactoring source code, dan perbaikan bug aplikasi yang tidak terkait.</li><li>Migrasi atau redesign database dan pemindahan data, kecuali disepakati terpisah.</li><li>Perombakan besar jaringan, restrukturisasi akun, atau disaster recovery lintas region.</li><li>Pengembangan platform monitoring baru di luar integrasi yang telah tersedia.</li><li>Operasional terkelola dan dukungan 24×7 setelah serah terima.</li></ul>
+  <h3>Garansi dan perubahan lingkup</h3>
+  <p>Diusulkan masa garansi implementasi selama 14 hari kalender setelah serah terima untuk memperbaiki cacat konfigurasi yang secara langsung disebabkan oleh pekerjaan ini. Kebutuhan baru, bug aplikasi, gangguan layanan pihak ketiga, dan perubahan infrastruktur klien ditangani melalui persetujuan perubahan lingkup.</p>
+</section>
+
+<section class="paper">
+  <div class="section-no">10 · LANGKAH SELANJUTNYA</div><h2>Persetujuan dan Dimulainya Proyek</h2>
+  <ol><li>Meninjau dan menyetujui proposal, ruang lingkup, asumsi, serta kriteria penerimaan.</li><li>Mengonfirmasi kontak teknis, akses AWS/GitLab, dan prasyarat pelaksanaan.</li><li>Menjadwalkan kickoff dan memulai asesmen infrastruktur.</li><li>Meninjau serta menyetujui desain arsitektur rinci sebelum implementasi.</li></ol>
+  <div class="meta-grid">
+    <div class="meta"><small>Disiapkan oleh</small><strong>Wawang Holanda</strong><p class="small muted">DevOps &amp; Platform Engineering</p></div>
+    <div class="meta"><small>Persetujuan klien</small><strong>Nama / Tanda tangan / Tanggal</strong><p class="small muted">Diisi setelah persetujuan</p></div>
+  </div>
+</section>
+
+<div class="actions">
+  <button class="print-btn" onclick="window.print()">Cetak / Simpan sebagai PDF</button>
+  <p class="w3-text-white small">Pilih “Save as PDF” pada dialog cetak browser.</p>
+</div>
 </div>
