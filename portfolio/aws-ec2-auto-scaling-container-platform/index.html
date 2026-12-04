@@ -1,6 +1,6 @@
 ---
 layout: portfolio-layout
-title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
+title: "Proposal AWS Auto Scaling Group dengan Zero-Downtime Blue/Green Deployment"
 ---
 
 <style>
@@ -110,26 +110,26 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
 <div class="proposal-page">
 <header class="hero">
   <div class="eyebrow">PROPOSAL TEKNIS · INFRASTRUKTUR CLOUD</div>
-  <h1>Migrasi AWS EC2 ke Auto Scaling Group &amp; Platform Deployment Container</h1>
-  <p class="lead">Rancangan migrasi dari pengelolaan EC2 secara individual menuju platform deployment container yang terstandarisasi, dapat diskalakan, dan dikelola melalui Terraform serta GitLab CI/CD.</p>
-  <div class="chips"><span>AWS EC2</span><span>Auto Scaling Group</span><span>ALB</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Harbor</span><span>SSM</span></div>
+  <h1>Migrasi AWS EC2 ke Auto Scaling Group dengan Zero-Downtime Blue/Green Deployment</h1>
+  <p class="lead">Rancangan migrasi dari pengelolaan EC2 secara individual menuju platform deployment container yang terstandarisasi dan dapat diskalakan, dengan strategi Zero-Downtime Blue/Green Deployment melalui ALB, health check, graceful draining, dan rollback terkontrol.</p>
+  <div class="chips"><span>AWS EC2</span><span>Auto Scaling Group</span><span>ALB</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Harbor</span><span>SSM</span><span>Zero-Downtime Deployment</span></div>
 </header>
 
 <section class="paper">
   <div class="section-no">01 · RINGKASAN PROYEK</div><h2>Gambaran Umum Proposal</h2>
-  <p>Lingkup pekerjaan ini mencakup asesmen infrastruktur AWS yang sedang berjalan, perancangan arsitektur target, migrasi kapasitas komputasi EC2 ke Auto Scaling Group (ASG), integrasi Application Load Balancer (ALB), serta otomatisasi deployment aplikasi berbasis container.</p>
+  <p>Lingkup pekerjaan ini mencakup asesmen infrastruktur AWS yang sedang berjalan, perancangan arsitektur target, migrasi kapasitas komputasi EC2 ke Auto Scaling Group (ASG), integrasi Application Load Balancer (ALB), serta otomatisasi deployment aplikasi berbasis container dengan strategi Zero-Downtime Blue/Green Deployment.</p>
   <div class="meta-grid">
     <div class="meta"><small>Disiapkan untuk</small><strong>Calon Klien</strong></div>
     <div class="meta"><small>Disiapkan oleh</small><strong>Wawang Holanda · DevOps &amp; Platform Engineering</strong></div>
     <div class="meta"><small>Estimasi durasi</small><strong>14 hari kerja</strong></div>
     <div class="meta"><small>Jenis dokumen</small><strong>Proposal teknis dan ruang lingkup pekerjaan</strong></div>
   </div>
-  <div class="note"><strong>Tujuan:</strong> membangun pola operasional yang konsisten. Terraform mengelola fondasi infrastruktur, sedangkan GitLab CI/CD menjalankan alur rilis aplikasi dan operasi ASG yang memang dialihkan ke pipeline.</div>
+  <div class="note"><strong>Tujuan:</strong> membangun pola operasional yang konsisten dan meminimalkan gangguan saat rilis. Terraform mengelola fondasi infrastruktur, sedangkan GitLab CI/CD menjalankan deployment Blue/Green, validasi kesehatan, pengalihan trafik ALB, rollback, dan operasi ASG yang memang dialihkan ke pipeline.</div>
 </section>
 
 <section class="paper">
   <div class="section-no">02 · DESAIN ARSITEKTUR PIPELINE</div><h2>Alur GitLab CI/CD</h2>
-  <p>Pipeline menggunakan urutan stage berikut. Deployment aplikasi dilakukan terlebih dahulu ke EC2 yang sedang berjalan. Setelah rilis produksi berhasil, pipeline membuat AMI baru dan memperbarui konfigurasi ASG agar instance pengganti menggunakan baseline terbaru.</p>
+  <p>Pipeline menggunakan urutan stage berikut. Untuk deployment produksi, image baru dijalankan pada slot Blue/Green yang tidak sedang melayani trafik, divalidasi melalui health check, lalu trafik ALB dialihkan ke slot baru. Slot sebelumnya dipertahankan sementara untuk rollback dan baru dihentikan setelah koneksi aktif selesai di-drain. Setelah rilis produksi berhasil, pipeline membuat AMI baru dan memperbarui konfigurasi ASG agar instance pengganti menggunakan baseline terbaru.</p>
 
   <div class="pipeline-flow">
     <div class="pipeline-track">
@@ -165,15 +165,17 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
     </tbody>
   </table>
   <div class="note"><strong>Pemisahan tanggung jawab:</strong> pipeline aplikasi tidak menjalankan Terraform. Terraform dijalankan melalui workflow infrastruktur terpisah pada repository konfigurasi infrastruktur aplikasi. Operasi rilis seperti AMI, adopsi versi Launch Template, Instance Refresh, dan perubahan kapasitas yang didelegasikan dilakukan dengan AWS CLI dari GitLab CI/CD.</div>
-  <h3>Alur rilis aplikasi dan AMI</h3>
+  <h3>Alur Zero-Downtime Blue/Green, rollback, dan AMI</h3>
   <ol>
     <li>Jalankan pengujian, build image satu kali, lalu simpan referensi image yang immutable.</li>
     <li>Deploy image ke slot kandidat menggunakan parameter konfigurasi staging dari SSM Parameter Store.</li>
-    <li>Setelah staging disetujui, promosikan referensi image yang sama ke konfigurasi produksi tanpa membangun ulang.</li>
+    <li>Setelah staging disetujui, promosikan referensi image yang sama ke slot produksi kandidat tanpa membangun ulang; slot aktif tetap melayani trafik selama validasi.</li>
+    <li>Alihkan trafik ALB ke slot kandidat hanya setelah health check lulus. Pertahankan slot sebelumnya untuk rollback, lakukan connection draining/graceful shutdown, lalu hentikan container lama setelah aman.</li>
     <li>Setelah deployment produksi berhasil, buat dan validasi AMI runtime baru.</li>
     <li>Buat versi Launch Template yang menunjuk ke AMI baru, perbarui ASG, lalu jalankan Instance Refresh dengan pemeriksaan kesehatan dan rollback.</li>
   </ol>
   <div class="warning"><strong>Catatan implementasi:</strong> AMI merupakan optimasi untuk mempercepat peluncuran instance, bukan sumber kebenaran versi aplikasi. Pipeline deployment ke EC2 aktif tidak menunggu pembuatan AMI. Instance baru tetap harus dapat menyesuaikan diri dengan status deployment terkini.</div>
+  <div class="note"><strong>Target zero downtime:</strong> pergantian slot dirancang tanpa memutus layanan dengan menjaga slot aktif tetap sehat sampai slot kandidat siap dan trafik berhasil dialihkan. Hasil aktual bergantung pada kesiapan aplikasi, kompatibilitas database/API, sesi pengguna, koneksi panjang, kapasitas sementara, health check, serta konfigurasi ALB dan draining. Klaim zero downtime diterima setelah dibuktikan melalui pengujian beban dan skenario rilis yang disepakati.</div>
 </section>
 
 <section class="paper">
@@ -228,12 +230,14 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
     </div>
     <div class="aws-support-note">Layanan pendukung mengelola atau memasok konfigurasi ke platform; bukan bagian dari jalur trafik pengguna.</div>
   </div>
-  <h3>Perilaku slot Blue/Green</h3>
+  <h3>Perilaku slot Blue/Green untuk Zero-Downtime Deployment</h3>
   <ul>
     <li>Setiap EC2 menjalankan dua slot aplikasi secara bersamaan: Blue dan Green.</li>
     <li>Slot tidak terikat permanen ke staging atau production. Satu slot melayani produksi, sedangkan slot lain dapat menjadi kandidat staging.</li>
     <li>Setelah persetujuan, image yang sama dipromosikan ke produksi dengan mengganti konfigurasi staging menjadi konfigurasi produksi pada slot kandidat.</li>
-    <li>Health check pada masing-masing Target Group menentukan apakah slot siap menerima trafik.</li>
+    <li>Health check pada masing-masing Target Group menentukan apakah slot siap menerima trafik; listener/rule ALB hanya dialihkan setelah seluruh pemeriksaan kesiapan yang disepakati lulus.</li>
+    <li>Selama perpindahan, slot lama tetap berjalan. ALB melakukan deregistration dan connection draining sebelum container lama dihentikan.</li>
+    <li>Jika validasi pasca-switch gagal, pipeline mengembalikan listener/routing ke slot sebelumnya selama slot tersebut masih dipertahankan.</li>
     <li>Target Group publik dan internal merupakan resource terpisah. EC2 yang sama dapat terdaftar pada Target Group dari kedua ALB.</li>
     <li>Slot produksi sebelumnya perlu dipertahankan sampai promosi dinyatakan aman dan mekanisme rollback memungkinkan.</li>
   </ul>
@@ -256,14 +260,14 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
   <ul class="scope-list"><li>Menyiapkan AMI runtime berbasis Ubuntu yang sesuai arsitektur workload.</li><li>Menyiapkan Docker Engine, Docker Compose, AWS CLI, SSM Agent, dan komponen bootstrap yang diperlukan.</li><li>Mengonfigurasi IAM instance profile dengan prinsip hak akses minimum.</li><li>Membuat dan memvalidasi Launch Template serta mekanisme versioning.</li><li>Memastikan AMI tidak memuat file rahasia, file environment, atau container aplikasi yang sedang berjalan.</li></ul>
   <h3>4. Implementasi Auto Scaling Group</h3>
   <ul class="scope-list"><li>Membuat atau mengadaptasi ASG menggunakan Launch Template.</li><li>Menentukan minimum, desired, dan maximum capacity berdasarkan kebutuhan yang disepakati.</li><li>Menghubungkan empat Target Group yang diperlukan ke ASG.</li><li>Mengatur health check, grace period, warm-up, dan perilaku penggantian instance.</li><li>Menguji peluncuran, scale-out, scale-in, dan penggantian EC2 yang tidak sehat.</li></ul>
-  <h3>5. Integrasi Load Balancer dan trafik</h3>
-  <ul class="scope-list"><li>Mengonfigurasi listener publik untuk kebutuhan staging dan production.</li><li>Mengonfigurasi ALB internal pada subnet privat untuk klien VPC yang diizinkan.</li><li>Memvalidasi routing Blue/Green dan bobot trafik sesuai aturan yang disepakati.</li><li>Memvalidasi port, protokol, endpoint health check, dan status target.</li><li>Menerapkan deregistration delay dan connection draining sesuai karakteristik aplikasi.</li></ul>
+  <h3>5. Integrasi Load Balancer dan trafik untuk Zero-Downtime</h3>
+  <ul class="scope-list"><li>Mengonfigurasi listener publik untuk kebutuhan staging dan production.</li><li>Mengonfigurasi ALB internal pada subnet privat untuk klien VPC yang diizinkan.</li><li>Memvalidasi routing Blue/Green dan bobot trafik sesuai aturan yang disepakati.</li><li>Memvalidasi port, protokol, endpoint health check, dan status target.</li><li>Menerapkan deregistration delay, connection draining, graceful shutdown, dan masa retensi slot lama sesuai karakteristik aplikasi.</li><li>Menguji perpindahan listener/rule ALB ke slot kandidat serta rollback ke slot sebelumnya.</li></ul>
   <h3>6. Konfigurasi kebijakan Auto Scaling</h3>
   <ul class="scope-list"><li>Menentukan metrik CloudWatch yang relevan dengan pola beban aplikasi.</li><li>Mengonfigurasi kebijakan scaling yang disepakati, misalnya target tracking.</li><li>Menentukan target metric, instance warm-up, cooldown, dan perlindungan scale-in.</li><li>Menguji penambahan dan pengurangan kapasitas dengan skenario representatif.</li><li>Mendokumentasikan parameter dan prosedur penyesuaian kebijakan.</li></ul>
   <h3>7. Otomatisasi GitLab CI/CD</h3>
   <ul class="scope-list"><li>Mengintegrasikan template pipeline reusable dari repository platform.</li><li>Mengonfigurasi pengujian, build image satu kali, tagging, dan push ke Harbor.</li><li>Mengimplementasikan deployment staging dan promosi produksi menggunakan image reference yang sama.</li><li>Mengintegrasikan AWS CLI dan SSM Run Command untuk deployment ke EC2.</li><li>Mengambil konfigurasi environment dari SSM Parameter Store secara aman.</li><li>Mengotomatisasi pembuatan dan validasi AMI menggunakan Packer.</li><li>Mengotomatisasi versi Launch Template, pembaruan ASG, dan Instance Refresh.</li><li>Menyediakan job manual untuk perubahan profil instance dan desired capacity sesuai batasan implementasi.</li></ul>
-  <h3>8. Pengujian dan validasi migrasi</h3>
-  <ul class="scope-list"><li>Menguji provisioning EC2, bootstrap, koneksi SSM, dan kesiapan container.</li><li>Menguji registrasi Target Group, health check, routing, serta pergantian slot.</li><li>Menguji deployment, promosi image, dan prosedur rollback yang disepakati.</li><li>Menguji Instance Refresh, penggantian instance, serta perilaku scaling.</li><li>Mencatat hasil pengujian dan menyelesaikan temuan yang termasuk lingkup pekerjaan.</li></ul>
+  <h3>8. Pengujian Zero-Downtime dan validasi migrasi</h3>
+  <ul class="scope-list"><li>Menguji provisioning EC2, bootstrap, koneksi SSM, dan kesiapan container.</li><li>Menguji registrasi Target Group, health check, routing, serta pergantian slot.</li><li>Menguji deployment Blue/Green, health check sebelum switch, pengalihan trafik ALB, connection draining, dan prosedur rollback.</li><li>Melakukan pengujian request berkelanjutan selama deployment untuk mengukur error, kegagalan koneksi, dan jeda layanan.</li><li>Menguji Instance Refresh, penggantian instance, serta perilaku scaling.</li><li>Mencatat hasil pengujian dan menyelesaikan temuan yang termasuk lingkup pekerjaan.</li></ul>
   <h3>9. Dokumentasi dan serah terima</h3>
   <ul class="scope-list"><li>Menyerahkan diagram arsitektur pipeline dan infrastruktur final.</li><li>Mendokumentasikan ASG, Launch Template, AMI, Target Group, dan kebijakan scaling.</li><li>Mendokumentasikan prosedur deployment, rollback, dan operasi kapasitas.</li><li>Melakukan sesi transfer pengetahuan kepada tim teknis klien.</li></ul>
 </section>
@@ -319,7 +323,7 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
   <h3>Hasil pekerjaan</h3>
   <ul><li>Dokumen asesmen dan diagram arsitektur kondisi awal serta target.</li><li>Konfigurasi AMI, Launch Template, dan Auto Scaling Group.</li><li>Integrasi Public/Internal ALB dan empat Target Group sesuai desain.</li><li>Kebijakan scaling dan konfigurasi CloudWatch yang disepakati.</li><li>Pipeline GitLab CI/CD untuk build, publikasi, deployment, AMI, dan operasi ASG.</li><li>Dokumentasi pengoperasian, hasil pengujian, serta sesi serah terima.</li></ul>
   <h3>Kriteria penerimaan</h3>
-  <ul><li>EC2 dapat diluncurkan melalui ASG menggunakan Launch Template yang telah disetujui.</li><li>Instance dapat terhubung ke SSM dan mengambil konfigurasi runtime sesuai izin.</li><li>Container Blue dan Green dapat dijalankan dan diperiksa kesehatannya.</li><li>ALB meneruskan trafik ke Target Group yang sehat sesuai aturan listener.</li><li>Alur rilis aplikasi, pembuatan AMI, pembaruan Launch Template, dan Instance Refresh berhasil diuji sesuai ruang lingkup.</li><li>Pengujian scaling yang disepakati dan dokumentasi serah terima diselesaikan.</li></ul>
+  <ul><li>EC2 dapat diluncurkan melalui ASG menggunakan Launch Template yang telah disetujui.</li><li>Instance dapat terhubung ke SSM dan mengambil konfigurasi runtime sesuai izin.</li><li>Container Blue dan Green dapat dijalankan dan diperiksa kesehatannya.</li><li>ALB meneruskan trafik ke Target Group yang sehat sesuai aturan listener dan slot kandidat tidak menerima trafik produksi sebelum health check lulus.</li><li>Pengujian deployment berkelanjutan memenuhi kriteria tanpa downtime yang terukur atau ambang gangguan yang disepakati, termasuk validasi rollback.</li><li>Alur rilis aplikasi, pembuatan AMI, pembaruan Launch Template, dan Instance Refresh berhasil diuji sesuai ruang lingkup.</li><li>Pengujian scaling yang disepakati dan dokumentasi serah terima diselesaikan.</li></ul>
 </section>
 
 <section class="paper">
