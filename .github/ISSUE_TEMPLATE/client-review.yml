@@ -1,0 +1,16 @@
+name: Client Review
+description: Share your experience working together.
+title: "Client Review"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking a moment to share your feedback. Your review will be public and associated with your GitHub account.
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Your feedback
+      description: A few sentences about your experience are enough.
+      placeholder: What was it like working together?
+    validations:
+      required: true
