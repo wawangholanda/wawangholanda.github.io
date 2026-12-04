@@ -216,6 +216,35 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 </section>
 
 <section class="paper">
+  <div class="section-no">02A · SHARED RUNTIME CONFIGURATION</div><h2>SSM Parameter Store as the Port Configuration Source of Truth</h2>
+  <p>Application ports are not hardcoded in the GitLab pipeline or Docker Compose definition. Terraform owns the non-secret runtime settings in SSM Parameter Store, and the same values are consumed by the four application Target Groups, the EC2 deployment script, Docker Compose, and the dedicated Health Agent.</p>
+  <table>
+    <thead><tr><th>SSM parameter suffix</th><th>Purpose</th><th>Example only</th></tr></thead>
+    <tbody>
+      <tr><td><code>runtime/blue-port</code></td><td>Blue host port used by Public Blue and Internal Blue Target Groups</td><td>6060</td></tr>
+      <tr><td><code>runtime/green-port</code></td><td>Green host port used by Public Green and Internal Green Target Groups</td><td>6061</td></tr>
+      <tr><td><code>runtime/container-port</code></td><td>Application listening port inside the container</td><td>6060</td></tr>
+      <tr><td><code>runtime/health-check-path</code></td><td>Application readiness endpoint probed by the Health Agent</td><td><code>/healthz</code></td></tr>
+      <tr><td><code>runtime/health-agent-port</code></td><td>Dedicated Health Agent listener port</td><td>9000</td></tr>
+      <tr><td><code>runtime/health-agent-path</code></td><td>Health Target Group readiness endpoint</td><td><code>/health/ready</code></td></tr>
+    </tbody>
+  </table>
+  <div class="architecture">
+    <div class="arch-row">
+      <div class="arch-node"><b>Terraform</b><span>Creates Target Groups, security-group rules, and runtime SSM parameters from the same inputs</span></div>
+      <div class="arch-node"><b>SSM Parameter Store</b><span>Stores service-specific ports and health paths as non-secret String parameters</span></div>
+      <div class="arch-node"><b>EC2 deployment</b><span>Reads SSM before starting the candidate container and renders the Health Agent environment</span></div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-row">
+      <div class="arch-node"><b>Docker Compose</b><span>Maps the selected host port to the configured container port using environment interpolation</span></div>
+      <div class="arch-node"><b>Health Agent</b><span>Checks only the active Blue/Green slot using the same SSM configuration</span></div>
+    </div>
+  </div>
+  <div class="note"><strong>Ownership:</strong> Terraform is the source of truth for these runtime parameters. Update Terraform inputs and apply the Target Group/security-group changes before deploying with new port values. GitLab CI does not define application-specific ports; the EC2 instance profile reads the service's <code>runtime/*</code> parameters.</div>
+</section>
+
+<section class="paper">
   <div class="section-no">03 · AWS INFRASTRUCTURE ARCHITECTURE</div><h2>AWS Components and Resource Relationships</h2>
   <p>The architecture below follows the model in the README <code>ec2-container-platform</code>: one ASG, two Blue/Green container slots on each EC2 instance, two ALBs separated by access path, and four distinct Target Groups.</p>
 
