@@ -567,3 +567,91 @@ a.w3-button.portfolio-kofi-button:hover {
   background-color: #b8e600 !important;
   color: #000000 !important;
 }
+
+
+/* =========================================
+   AWS Architecture - Dedicated Health Check
+   ========================================= */
+.aws-health-path {
+  margin: 24px 0;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(10, 25, 45, .98), rgba(20, 45, 70, .98));
+  border: 1px solid rgba(57, 255, 20, .55);
+  border-radius: 10px;
+  color: #fff;
+}
+.aws-health-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(57, 255, 20, .35);
+}
+.aws-health-heading b {
+  color: #39ff14;
+  letter-spacing: .5px;
+}
+.aws-health-heading span {
+  color: #c7d3df;
+  font-size: 13px;
+}
+.aws-health-flow {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 14px;
+}
+.aws-health-node {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 18px 14px;
+  background: rgba(5, 13, 25, .9);
+  border: 1px solid #39ff14;
+  border-top: 3px solid #39ff14;
+  border-radius: 8px;
+}
+.aws-health-node b {
+  display: block;
+  margin-bottom: 8px;
+  color: #39ff14;
+  font-size: 14px;
+}
+.aws-health-node span {
+  color: #e5edf5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.aws-health-node code {
+  color: #fff;
+  background: rgba(255,255,255,.12);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.aws-health-arrow {
+  display: flex;
+  align-items: center;
+  color: #39ff14;
+  font-size: 28px;
+  font-weight: bold;
+}
+@media (max-width: 768px) {
+  .aws-health-flow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .aws-health-node {
+    width: auto;
+  }
+  .aws-health-arrow {
+    justify-content: center;
+    transform: rotate(90deg);
+    min-height: 22px;
+  }
+}
