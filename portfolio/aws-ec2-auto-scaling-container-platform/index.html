@@ -122,7 +122,15 @@ title: "Proposal AWS Auto Scaling Group dengan Zero-Downtime Blue/Green Deployme
  .proposal-page .aws-ec2-grid,.proposal-page .aws-support-grid{grid-template-columns:1fr}
 }
 @media print{
- .proposal-page .pipeline-flow,.proposal-page .aws-diagram{break-inside:avoid}
+ .proposal-page .pipeline-flow{break-inside:avoid}
+ /* Khusus PDF: susun diagram AWS satu kolom agar alur relasi terbaca dari atas ke bawah */
+ .proposal-page .aws-diagram{break-inside:auto;overflow:visible}
+ .proposal-page .aws-lanes,
+ .proposal-page .aws-ec2-grid,
+ .proposal-page .aws-support-grid{grid-template-columns:1fr}
+ .proposal-page .aws-lane,
+ .proposal-page .aws-asg,
+ .proposal-page .aws-support{break-inside:avoid}
 }
 
 </style>
