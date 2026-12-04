@@ -213,7 +213,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <div class="aws-diagram">
     <div class="aws-diagram-legend">
       <span><i class="legend-solid"></i> Jalur trafik aplikasi</span>
-      <span><i class="legend-dashed"></i> Relasi pengelolaan infrastruktur</span>
+      <span><i class="legend-dashed"></i> Infrastructure management relationship</span>
     </div>
 
     <div class="aws-traffic-title">A. USER TRAFFIC FLOW · READ FROM TOP TO BOTTOM</div>
@@ -222,8 +222,8 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
         <div class="aws-lane-heading">PUBLIC ACCESS PATH</div>
         <div class="aws-flow-node aws-client"><b>Internet Users</b><span>HTTPS dari internet</span></div>
         <div class="aws-connector"><b>↓</b><span>Permintaan HTTPS</span></div>
-        <div class="aws-flow-node aws-lb public"><b>PUBLIC APPLICATION LOAD BALANCER</b><span>Internet-facing · subnet publik</span></div>
-        <div class="aws-connector"><b>↓</b><span>Listener / rule memilih slot aktif</span></div>
+        <div class="aws-flow-node aws-lb public"><b>PUBLIC APPLICATION LOAD BALANCER</b><span>Internet-facing · public subnet</span></div>
+        <div class="aws-connector"><b>↓</b><span>Listener/rule selects the active slot</span></div>
         <div class="aws-flow-node aws-tg-group">
           <strong>PUBLIC TARGET GROUPS</strong>
           <div class="aws-tg-pair">
@@ -236,10 +236,10 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 
       <div class="aws-lane private-lane">
         <div class="aws-lane-heading">INTERNAL ACCESS PATH</div>
-        <div class="aws-flow-node aws-client"><b>Klien Internal VPC</b><span>Jaringan privat yang diizinkan</span></div>
-        <div class="aws-connector"><b>↓</b><span>Permintaan privat</span></div>
+        <div class="aws-flow-node aws-client"><b>Internal VPC Clients</b><span>Authorized private network</span></div>
+        <div class="aws-connector"><b>↓</b><span>Private request</span></div>
         <div class="aws-flow-node aws-lb private"><b>PRIVATE / INTERNAL APPLICATION LOAD BALANCER</b><span>Internal · private subnet</span></div>
-        <div class="aws-connector"><b>↓</b><span>Listener / rule memilih slot aktif</span></div>
+        <div class="aws-connector"><b>↓</b><span>Listener/rule selects the active slot</span></div>
         <div class="aws-flow-node aws-tg-group">
           <strong>PRIVATE TARGET GROUPS</strong>
           <div class="aws-tg-pair">
@@ -343,7 +343,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
     <tr><td>Compute Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>CPU-intensive workloads</td></tr>
     <tr><td>Memory Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Memory-intensive workloads</td></tr>
     <tr><td>Storage Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Workloads with high storage I/O requirements</td></tr>
-    <tr><td>Accelerated Computing</td><td>Kebutuhan akselerator, vCPU, RAM, dan jaringan</td><td>Workloads requiring accelerators and specialized compatibility</td></tr>
+    <tr><td>Accelerated Computing</td><td>Accelerator, vCPU, RAM, and network requirements</td><td>Workloads requiring accelerators and specialized compatibility</td></tr>
   </tbody></table>
   <p class="muted small">Instance type availability depends on the region, Availability Zone, AMI architecture, account quotas, and application compatibility.</p>
 </section>
