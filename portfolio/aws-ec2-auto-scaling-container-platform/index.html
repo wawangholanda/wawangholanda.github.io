@@ -54,6 +54,63 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
  .proposal-page tr{break-inside:avoid}
  .proposal-page .page-break{break-before:page}
 }
+
+/* Diagram pipeline mendatar dengan pola ular */
+.proposal-page .pipeline-flow{background:#101c2b;border-radius:12px;padding:20px;color:#f2f7fa;overflow:hidden}
+.proposal-page .pipeline-row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:stretch}
+.proposal-page .pipeline-step{grid-column:span 1;min-width:0;background:#1a3042;border:1px solid #456173;border-radius:9px;padding:13px 9px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.proposal-page .pipeline-step b{display:block;color:#a9f18a;font-size:13px;overflow-wrap:anywhere;margin-bottom:7px}
+.proposal-page .pipeline-step span{display:block;color:#e0eaf0;font-size:11px;line-height:1.45}
+.proposal-page .pipeline-arrow{display:flex;align-items:center;justify-content:center;color:#a9f18a;font-size:22px;font-weight:800}
+.proposal-page .pipeline-row.top .pipeline-step{grid-column:span 1}
+.proposal-page .pipeline-row.bottom{margin-top:8px}
+.proposal-page .pipeline-row.bottom .pipeline-step{grid-column:span 1}
+.proposal-page .pipeline-turn{display:flex;justify-content:flex-end;align-items:center;gap:8px;color:#a9f18a;font-size:12px;padding:8px 5px}
+.proposal-page .pipeline-turn span{border-right:2px solid #a9f18a;border-bottom:2px solid #a9f18a;padding:5px 10px;border-radius:0 0 8px 0}
+.proposal-page .pipeline-caption{color:#c5d5df;font-size:12px;text-align:center;margin-top:12px}
+/* Diagram infrastruktur: jalur akses, ALB, target group, ASG, layanan pendukung */
+.proposal-page .aws-diagram{background:#101c2b;border-radius:12px;padding:20px;color:#f2f7fa;overflow:hidden}
+.proposal-page .aws-clients,.proposal-page .aws-lb-grid,.proposal-page .aws-tg-grid,.proposal-page .aws-ec2-grid,.proposal-page .aws-support-grid{display:grid;gap:14px}
+.proposal-page .aws-clients{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin:0 auto}
+.proposal-page .aws-lb-grid,.proposal-page .aws-tg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proposal-page .aws-client,.proposal-page .aws-lb,.proposal-page .aws-tg,.proposal-page .aws-asg,.proposal-page .aws-ec2,.proposal-page .aws-support{border-radius:10px;padding:14px;text-align:center;min-width:0}
+.proposal-page .aws-client{background:#1b3043;border:1px solid #526b80}
+.proposal-page .aws-client b,.proposal-page .aws-lb b,.proposal-page .aws-asg>b,.proposal-page .aws-ec2 b,.proposal-page .aws-support b{display:block;margin-bottom:6px}
+.proposal-page .aws-client span,.proposal-page .aws-lb span,.proposal-page .aws-tg span,.proposal-page .aws-ec2 span,.proposal-page .aws-support span{display:block;font-size:11px;line-height:1.45;color:#e0eaf0}
+.proposal-page .aws-lb{background:#173c51;border:2px solid #53b4dc}
+.proposal-page .aws-lb.public b{color:#80d8ff}
+.proposal-page .aws-lb.private{border-color:#b79be8;background:#302747}
+.proposal-page .aws-lb.private b{color:#d7c2ff}
+.proposal-page .aws-tg-group{border:1px solid #456173;border-radius:10px;padding:12px;background:#17283a}
+.proposal-page .aws-tg-group>strong{display:block;text-align:center;font-size:12px;margin-bottom:9px;color:#f2f7fa}
+.proposal-page .aws-tg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.proposal-page .aws-tg{background:#263c50;border:1px solid #638094;padding:11px 7px}
+.proposal-page .aws-tg b{display:block;color:#a9f18a;font-size:12px;margin-bottom:5px}
+.proposal-page .aws-flow-arrow{text-align:center;color:#a9f18a;font-size:22px;line-height:1.5}
+.proposal-page .aws-asg{border:2px solid #a9f18a;background:#1b3a35;padding:15px}
+.proposal-page .aws-asg>b{color:#a9f18a;font-size:16px}
+.proposal-page .aws-ec2-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.proposal-page .aws-ec2{background:#1b3043;border:1px solid #526b80}
+.proposal-page .aws-ec2 b{color:#a9f18a}
+.proposal-page .aws-slot{display:inline-block!important;margin:4px 2px 0;padding:5px 8px;border-radius:5px;background:#29465b;color:#fff!important;font-size:10px!important}
+.proposal-page .aws-support-title{text-align:center;color:#a9f18a;margin:18px 0 9px;font-size:13px;font-weight:700}
+.proposal-page .aws-support-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.proposal-page .aws-support{background:#202d3b;border:1px dashed #718494}
+.proposal-page .aws-support b{color:#d9e7f0;font-size:12px}
+.proposal-page .aws-support-note{text-align:center;color:#c5d5df;font-size:11px;margin-top:9px}
+@media(max-width:760px){
+ .proposal-page .pipeline-flow{padding:12px}
+ .proposal-page .pipeline-row{grid-template-columns:1fr;gap:6px}
+ .proposal-page .pipeline-row .pipeline-step{grid-column:1!important}
+ .proposal-page .pipeline-arrow{transform:rotate(90deg);min-height:18px}
+ .proposal-page .pipeline-turn{display:none}
+ .proposal-page .aws-clients,.proposal-page .aws-lb-grid,.proposal-page .aws-tg-grid{grid-template-columns:1fr}
+ .proposal-page .aws-ec2-grid,.proposal-page .aws-support-grid{grid-template-columns:1fr}
+}
+@media print{
+ .proposal-page .pipeline-flow,.proposal-page .aws-diagram{break-inside:avoid}
+}
+
 </style>
 
 <div class="proposal-page">
@@ -79,23 +136,28 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
 <section class="paper">
   <div class="section-no">02 · DESAIN ARSITEKTUR PIPELINE</div><h2>Alur GitLab CI/CD</h2>
   <p>Pipeline menggunakan urutan stage berikut. Deployment aplikasi dilakukan terlebih dahulu ke EC2 yang sedang berjalan. Setelah rilis produksi berhasil, pipeline membuat AMI baru dan memperbarui konfigurasi ASG agar instance pengganti menggunakan baseline terbaru.</p>
-  <div class="architecture">
-    <div class="arch-row">
-      <div class="arch-node"><b>TEST</b><span>Pengujian aplikasi dari repository aplikasi</span></div>
-      <div class="arch-node"><b>BUILD</b><span>Build image satu kali dan push image ke Harbor</span></div>
-    </div><div class="arch-arrow">↓</div>
-    <div class="arch-row">
-      <div class="arch-node"><b>STAGING</b><span>Deploy image ke slot Blue/Green yang tidak sedang melayani produksi; gunakan konfigurasi staging</span></div>
-      <div class="arch-node"><b>PRODUCTION</b><span>Persetujuan manual untuk tag rilis; promosikan IMAGE_REF yang sama tanpa build ulang</span></div>
-    </div><div class="arch-arrow">↓ Setelah deployment produksi berhasil</div>
-    <div class="arch-row">
-      <div class="arch-node"><b>CREATE_AMI_VALIDATE</b><span>Packer membuat AMI runtime Ubuntu ARM64 dan memvalidasi AMI serta kompatibilitas arsitektur/instance</span></div>
-      <div class="arch-node"><b>CONFIGURE_ASG</b><span>Buat versi Launch Template baru, perbarui ASG, jalankan Instance Refresh dengan health gate dan rollback</span></div>
-    </div><div class="arch-arrow">↓ Operasi manual terkontrol (opsional)</div>
-    <div class="arch-row">
-      <div class="arch-node"><b>CHANGE_I_TYPE</b><span>Pilih profil kebutuhan resource; pipeline mencari tipe EC2 yang sesuai lalu memperbarui Launch Template dan refresh</span></div>
-      <div class="arch-node"><b>CHANGE_DESIRED</b><span>Ubah desired capacity ASG melalui pipeline; perubahan kapasitas harus memperhatikan keamanan scale-in</span></div>
+
+  <div class="pipeline-flow">
+    <div class="pipeline-row top">
+      <div class="pipeline-step"><b>01 · TEST</b><span>Pengujian aplikasi dari repository aplikasi</span></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><b>02 · BUILD</b><span>Build image satu kali, beri tag versi, lalu push ke Harbor</span></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><b>03 · STAGING</b><span>Deploy ke slot kandidat dan validasi konfigurasi staging</span></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><b>04 · PRODUCTION</b><span>Persetujuan manual; promosikan IMAGE_REF yang sama tanpa build ulang</span></div>
     </div>
+    <div class="pipeline-turn"><span>Turun ke baris berikutnya, lalu lanjut dari kanan ke kiri</span></div>
+    <div class="pipeline-row bottom">
+      <div class="pipeline-step"><b>08 · CHANGE_DESIRED</b><span>Ubah desired capacity ASG melalui job manual opsional</span></div>
+      <div class="pipeline-arrow">←</div>
+      <div class="pipeline-step"><b>07 · CHANGE_I_TYPE</b><span>Pilih profil resource; temukan tipe EC2 yang sesuai dan perbarui Launch Template</span></div>
+      <div class="pipeline-arrow">←</div>
+      <div class="pipeline-step"><b>06 · CONFIGURE_ASG</b><span>Versi Launch Template baru, update ASG, lalu Instance Refresh</span></div>
+      <div class="pipeline-arrow">←</div>
+      <div class="pipeline-step"><b>05 · CREATE_AMI_VALIDATE</b><span>Packer membuat AMI runtime Ubuntu dan memvalidasi hasilnya</span></div>
+    </div>
+    <div class="pipeline-caption">Urutan proses: TEST → BUILD → STAGING → PRODUCTION → CREATE_AMI_VALIDATE → CONFIGURE_ASG. Dua job terakhir untuk operasi kapasitas merupakan job manual opsional.</div>
   </div>
   <table>
     <thead><tr><th>Stage</th><th>Fungsi</th><th>Pelaksanaan</th></tr></thead>
@@ -125,41 +187,54 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
 <section class="paper">
   <div class="section-no">03 · DESAIN ARSITEKTUR INFRASTRUKTUR</div><h2>Arsitektur Komponen AWS dan Relasi Antar-Resource</h2>
   <p>Arsitektur berikut mengikuti model pada README <code>ec2-container-platform</code>: satu ASG, dua slot container Blue/Green di setiap EC2, dua ALB yang dipisahkan berdasarkan jalur akses, serta empat Target Group terpisah.</p>
-  <div class="architecture">
-    <div class="arch-row"><div class="arch-node"><b>Pengguna Internet</b><span>Akses aplikasi publik melalui HTTPS</span></div><div class="arch-node"><b>Klien Internal VPC</b><span>Akses internal dari jaringan privat yang diizinkan</span></div></div>
-    <div class="arch-arrow">↓</div>
-    <div class="arch-row"><div class="arch-node"><b>Public Application Load Balancer</b><span>Internet-facing · listener staging dan production</span></div><div class="arch-node"><b>Internal Application Load Balancer</b><span>Internal · private subnet · aturan production dan bobot Blue/Green</span></div></div>
-    <div class="arch-arrow">↓ Target Group terpisah untuk setiap ALB dan slot</div>
-    <div class="arch-band">
-      <strong>Empat Target Group — semuanya terhubung ke satu ASG</strong>
-      <div class="arch-row">
-        <div class="arch-node"><b>Public TG Blue</b><span>Slot Blue pada ALB publik</span></div>
-        <div class="arch-node"><b>Public TG Green</b><span>Slot Green pada ALB publik</span></div>
-        <div class="arch-node"><b>Internal TG Blue</b><span>Slot Blue pada ALB internal</span></div>
-        <div class="arch-node"><b>Internal TG Green</b><span>Slot Green pada ALB internal</span></div>
+
+  <div class="aws-diagram">
+    <div class="aws-clients">
+      <div class="aws-client"><b>Pengguna Internet</b><span>Jalur akses publik melalui HTTPS</span></div>
+      <div class="aws-client"><b>Klien Internal VPC</b><span>Jalur privat dari jaringan internal yang diizinkan</span></div>
+    </div>
+    <div class="aws-flow-arrow">↓</div>
+    <div class="aws-lb-grid">
+      <div class="aws-lb public"><b>PUBLIC APPLICATION LOAD BALANCER</b><span>Internet-facing · subnet publik · listener HTTPS</span></div>
+      <div class="aws-lb private"><b>PRIVATE / INTERNAL APPLICATION LOAD BALANCER</b><span>Internal · private subnet · hanya dapat diakses dari jaringan VPC yang diizinkan</span></div>
+    </div>
+    <div class="aws-flow-arrow">↓</div>
+    <div class="aws-tg-grid">
+      <div class="aws-tg-group">
+        <strong>Target Group milik Public ALB</strong>
+        <div class="aws-tg-pair">
+          <div class="aws-tg"><b>PUBLIC · BLUE</b><span>Target Group Blue</span></div>
+          <div class="aws-tg"><b>PUBLIC · GREEN</b><span>Target Group Green</span></div>
+        </div>
+      </div>
+      <div class="aws-tg-group">
+        <strong>Target Group milik Private ALB</strong>
+        <div class="aws-tg-pair">
+          <div class="aws-tg"><b>PRIVATE · BLUE</b><span>Target Group Blue</span></div>
+          <div class="aws-tg"><b>PRIVATE · GREEN</b><span>Target Group Green</span></div>
+        </div>
       </div>
     </div>
-    <div class="arch-arrow">↓ Registrasi target dan health check per slot</div>
-    <div class="arch-band">
-      <strong>Satu EC2 Auto Scaling Group · kapasitas 1 sampai N instance</strong>
-      <div class="arch-row">
-        <div class="arch-node"><b>EC2 Instance 1</b><span>Docker Engine<br>Container Blue · port host terkonfigurasi<br>Container Green · port host terkonfigurasi<br>SSM Agent · Instance Profile</span></div>
-        <div class="arch-node"><b>EC2 Instance 2</b><span>Docker Engine<br>Container Blue · port host terkonfigurasi<br>Container Green · port host terkonfigurasi<br>SSM Agent · Instance Profile</span></div>
-        <div class="arch-node"><b>EC2 Instance N</b><span>Instance tambahan saat scale-out atau pengganti instance tidak sehat</span></div>
+    <div class="aws-flow-arrow">↓ Keempat Target Group terhubung ke ASG yang sama</div>
+    <div class="aws-asg">
+      <b>EC2 AUTO SCALING GROUP · SATU ASG</b>
+      <span>Menjaga kapasitas instance sesuai minimum, desired, maksimum, dan kebijakan scaling</span>
+      <div class="aws-ec2-grid">
+        <div class="aws-ec2"><b>EC2 Instance 1</b><span>Docker Engine</span><span class="aws-slot">Container Blue</span><span class="aws-slot">Container Green</span><span>SSM Agent · IAM Instance Profile</span></div>
+        <div class="aws-ec2"><b>EC2 Instance 2</b><span>Docker Engine</span><span class="aws-slot">Container Blue</span><span class="aws-slot">Container Green</span><span>SSM Agent · IAM Instance Profile</span></div>
+        <div class="aws-ec2"><b>EC2 Instance N</b><span>Instance tambahan saat scale-out atau pengganti instance tidak sehat</span><span class="aws-slot">Blue</span><span class="aws-slot">Green</span></div>
       </div>
     </div>
-    <div class="arch-arrow">↑ konfigurasi dan pengelolaan dari layanan pendukung</div>
-    <div class="arch-row">
-      <div class="arch-node"><b>Launch Template + AMI</b><span>Spesifikasi EC2, AMI runtime, instance type, IAM instance profile, user data</span></div>
-      <div class="arch-node"><b>SSM Parameter Store</b><span>File environment staging dan production sebagai SecureString</span></div>
-      <div class="arch-node"><b>CloudWatch</b><span>Metrik, alarm, sinyal scaling dan pemantauan ASG</span></div>
+    <div class="aws-support-title">LAYANAN PENDUKUNG DAN PENGELOLAAN</div>
+    <div class="aws-support-grid">
+      <div class="aws-support"><b>Launch Template + AMI</b><span>Spesifikasi EC2, AMI runtime, instance type, IAM profile, dan user data</span></div>
+      <div class="aws-support"><b>SSM Parameter Store</b><span>Konfigurasi staging dan production sebagai SecureString</span></div>
+      <div class="aws-support"><b>Amazon CloudWatch</b><span>Metrik, alarm, dan sinyal kebijakan scaling</span></div>
+      <div class="aws-support"><b>GitLab Runner</b><span>AWS CLI, Packer, SSM Run Command, dan operasi ASG</span></div>
+      <div class="aws-support"><b>Terraform</b><span>Fondasi VPC, subnet, SG, IAM, ALB, Target Group, Launch Template, dan ASG</span></div>
+      <div class="aws-support"><b>Harbor Registry</b><span>Penyimpanan image container bertag dan berversi</span></div>
     </div>
-    <div class="arch-arrow">↑ kontrol deployment dan provisioning</div>
-    <div class="arch-row">
-      <div class="arch-node"><b>GitLab Runner</b><span>AWS CLI · Packer · SSM Run Command · operasi ASG</span></div>
-      <div class="arch-node"><b>Terraform</b><span>Fondasi VPC, subnet, security group, IAM, ALB, target group, Launch Template dan ASG</span></div>
-      <div class="arch-node"><b>Harbor Registry</b><span>Penyimpanan image container bertag/berversi</span></div>
-    </div>
+    <div class="aws-support-note">Layanan pendukung mengelola atau memasok konfigurasi ke platform; bukan bagian dari jalur trafik pengguna.</div>
   </div>
   <h3>Perilaku slot Blue/Green</h3>
   <ul>
