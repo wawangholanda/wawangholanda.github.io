@@ -55,7 +55,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
  .proposal-page .page-break{break-before:page}
 }
 
-/* Alur pipeline linear: setiap stage dihubungkan panah yang terlihat jelas */
+/* Linear pipeline: each stage is connected by a clearly visible arrow */
 .proposal-page .pipeline-flow{background:#101c2b;border-radius:12px;padding:18px;color:#f2f7fa;overflow-x:auto}
 .proposal-page .pipeline-track{display:flex;align-items:stretch;gap:7px;min-width:980px}
 .proposal-page .pipeline-step{flex:1 0 105px;min-width:0;background:#1a3042;border:1px solid #456173;border-radius:9px;padding:13px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center}
@@ -63,7 +63,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 .proposal-page .pipeline-step span{display:block;color:#e0eaf0;font-size:11px;line-height:1.45}
 .proposal-page .pipeline-arrow{flex:0 0 20px;display:flex;align-items:center;justify-content:center;color:#a9f18a;font-size:25px;font-weight:800}
 .proposal-page .pipeline-caption{color:#c5d5df;font-size:12px;text-align:center;margin-top:12px}
-/* Diagram infrastruktur: jalur akses, ALB, target group, ASG, layanan pendukung */
+/* Infrastructure diagram: access paths, ALBs, Target Groups, ASG, and supporting services */
 .proposal-page .aws-diagram{background:#101c2b;border-radius:12px;padding:20px;color:#f2f7fa;overflow:hidden}
 .proposal-page .aws-diagram-legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:18px;color:#d9e7f0;font-size:11px}
 .proposal-page .aws-diagram-legend span{display:flex;align-items:center;gap:7px}
@@ -123,7 +123,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 }
 @media print{
  .proposal-page .pipeline-flow{break-inside:avoid}
- /* Pertahankan komposisi desktop pada PDF; jangan ubah diagram menjadi satu kolom. */
+ /* Preserve the desktop composition in PDF; do not collapse the diagram into one column. */
  .proposal-page .aws-diagram{break-inside:auto;overflow:visible}
  .proposal-page .aws-lanes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
  .proposal-page .aws-ec2-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -142,6 +142,15 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <p class="lead">A migration plan from individually managed EC2 instances to a standardized, scalable container deployment platform, using Zero-Downtime Blue/Green Deployment through ALB, health checks, graceful connection draining, and controlled rollback.</p>
   <div class="chips"><span>AWS EC2</span><span>Auto Scaling Group</span><span>ALB</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Harbor</span><span>SSM</span><span>Zero-Downtime Deployment</span></div>
 </header>
+
+<section class="paper">
+  <div class="section-no">PROJECT INVESTMENT</div><h2>Project Fee</h2>
+  <div class="meta-grid">
+    <div class="meta"><small>Total fixed project fee</small><strong style="font-size:26px;color:#1b4655">USD 815</strong></div>
+    <div class="meta"><small>Estimated duration</small><strong>14 business days</strong></div>
+  </div>
+  <p class="muted small">This fixed fee covers the scope and deliverables described in this proposal. AWS usage, third-party licenses, and other external service charges are excluded. Any work outside the agreed scope will be discussed and quoted separately before implementation.</p>
+</section>
 
 <section class="paper">
   <div class="section-no">01 · PROJECT OVERVIEW</div><h2>Project Overview</h2>
@@ -182,7 +191,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <table>
     <thead><tr><th>Stage</th><th>Purpose</th><th>Execution</th></tr></thead>
     <tbody>
-      <tr><td><code>test</code></td><td>Run application tests</td><td>Ditentukan oleh repository aplikasi</td></tr>
+      <tr><td><code>test</code></td><td>Run application tests</td><td>Defined by the application repository</td></tr>
       <tr><td><code>build</code></td><td>Build the image and push it to Harbor</td><td>Automatic based on branch/tag</td></tr>
       <tr><td><code>staging</code></td><td>Deploy the candidate to a non-production slot and validate target health</td><td>Automatic after build</td></tr>
       <tr><td><code>production</code></td><td>Promote the same image after approval</td><td>Manual for tags <code>stable-v*</code></td></tr>
@@ -212,7 +221,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 
   <div class="aws-diagram">
     <div class="aws-diagram-legend">
-      <span><i class="legend-solid"></i> Jalur trafik aplikasi</span>
+      <span><i class="legend-solid"></i> Application traffic flow</span>
       <span><i class="legend-dashed"></i> Infrastructure management relationship</span>
     </div>
 
@@ -220,8 +229,8 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
     <div class="aws-lanes">
       <div class="aws-lane public-lane">
         <div class="aws-lane-heading">PUBLIC ACCESS PATH</div>
-        <div class="aws-flow-node aws-client"><b>Internet Users</b><span>HTTPS dari internet</span></div>
-        <div class="aws-connector"><b>↓</b><span>Permintaan HTTPS</span></div>
+        <div class="aws-flow-node aws-client"><b>Internet Users</b><span>HTTPS from the internet</span></div>
+        <div class="aws-connector"><b>↓</b><span>HTTPS request</span></div>
         <div class="aws-flow-node aws-lb public"><b>PUBLIC APPLICATION LOAD BALANCER</b><span>Internet-facing · public subnet</span></div>
         <div class="aws-connector"><b>↓</b><span>Listener/rule selects the active slot</span></div>
         <div class="aws-flow-node aws-tg-group">
@@ -231,7 +240,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
             <div class="aws-tg"><b>PUBLIC · GREEN</b><span>Port aplikasi Green</span></div>
           </div>
         </div>
-        <div class="aws-connector connector-to-compute"><b>↓</b><span>Forward trafik ke EC2 terdaftar pada Target Group terpilih</span></div>
+        <div class="aws-connector connector-to-compute"><b>↓</b><span>Forward traffic to EC2 instances registered in the selected Target Group</span></div>
       </div>
 
       <div class="aws-lane private-lane">
@@ -247,7 +256,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
             <div class="aws-tg"><b>PRIVATE · GREEN</b><span>Port aplikasi Green</span></div>
           </div>
         </div>
-        <div class="aws-connector connector-to-compute"><b>↓</b><span>Forward trafik ke EC2 terdaftar pada Target Group terpilih</span></div>
+        <div class="aws-connector connector-to-compute"><b>↓</b><span>Forward traffic to EC2 instances registered in the selected Target Group</span></div>
       </div>
     </div>
 
@@ -326,11 +335,11 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
     <div class="tile"><h3>Shared Configuration</h3><strong>AWS SSM Parameter Store</strong><p>Environment configuration values and operational references securely shared with Terraform/CI/CD.</p></div>
   </div>
   <table><thead><tr><th>Responsibility</th><th>Primary owner</th></tr></thead><tbody>
-    <tr><td>AWS foundation, networking, IAM, ALB, ASG baseline, and scaling policies</td><td>Terraform melalui workflow infrastruktur</td></tr>
+    <tr><td>AWS foundation, networking, IAM, ALB, ASG baseline, and scaling policies</td><td>Terraform through the infrastructure workflow</td></tr>
     <tr><td>Image build and publishing, application deployment, and release validation</td><td>GitLab CI/CD</td></tr>
-    <tr><td>Deployment commands to active EC2 instances</td><td>GitLab CI/CD melalui SSM Run Command</td></tr>
-    <tr><td>AMI creation and Launch Template version updates for releases</td><td>GitLab CI/CD melalui Packer dan AWS CLI</td></tr>
-    <tr><td>Instance Refresh and capacity operations delegated to the pipeline</td><td>GitLab CI/CD melalui AWS CLI</td></tr>
+    <tr><td>Deployment commands to active EC2 instances</td><td>GitLab CI/CD through SSM Run Command</td></tr>
+    <tr><td>AMI creation and Launch Template version updates for releases</td><td>GitLab CI/CD through Packer and AWS CLI</td></tr>
+    <tr><td>Instance Refresh and capacity operations delegated to the pipeline</td><td>GitLab CI/CD through AWS CLI</td></tr>
   </tbody></table>
   <div class="note">Terraform and CI/CD ownership boundaries are defined to prevent configuration drift. Attributes explicitly managed by the pipeline should be excluded from Terraform reconciliation only when agreed.</div>
 </section>
@@ -339,10 +348,10 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <div class="section-no">06 · EC2 CAPACITY SELECTION</div><h2>Instance Selection Based on Resource Requirements</h2>
   <p>Pipeline users select a compute category and resource requirements rather than a specific AWS instance type. The discovery mechanism finds instance types that meet the criteria and are available in the selected region and Availability Zones.</p>
   <table><thead><tr><th>Category</th><th>Required parameters</th><th>Selection objective</th></tr></thead><tbody>
-    <tr><td>General Purpose</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Balanced compute</td></tr>
-    <tr><td>Compute Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>CPU-intensive workloads</td></tr>
-    <tr><td>Memory Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Memory-intensive workloads</td></tr>
-    <tr><td>Storage Optimized</td><td>vCPU, RAM (GiB), minimum jaringan (Gbps)</td><td>Workloads with high storage I/O requirements</td></tr>
+    <tr><td>General Purpose</td><td>vCPU, RAM (GiB), minimum network bandwidth (Gbps)</td><td>Balanced compute</td></tr>
+    <tr><td>Compute Optimized</td><td>vCPU, RAM (GiB), minimum network bandwidth (Gbps)</td><td>CPU-intensive workloads</td></tr>
+    <tr><td>Memory Optimized</td><td>vCPU, RAM (GiB), minimum network bandwidth (Gbps)</td><td>Memory-intensive workloads</td></tr>
+    <tr><td>Storage Optimized</td><td>vCPU, RAM (GiB), minimum network bandwidth (Gbps)</td><td>Workloads with high storage I/O requirements</td></tr>
     <tr><td>Accelerated Computing</td><td>Accelerator, vCPU, RAM, and network requirements</td><td>Workloads requiring accelerators and specialized compatibility</td></tr>
   </tbody></table>
   <p class="muted small">Instance type availability depends on the region, Availability Zone, AMI architecture, account quotas, and application compatibility.</p>
@@ -368,20 +377,11 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <h3>Deliverables</h3>
   <ul><li>Assessment document and current-state/target architecture diagrams.</li><li>AMI, Launch Template, and Auto Scaling Group configurations.</li><li>Public/Internal ALB integration and four Target Groups as designed.</li><li>Agreed scaling policies and CloudWatch configuration.</li><li>GitLab CI/CD pipeline for build, publishing, deployment, AMI creation, and ASG operations.</li><li>Operations documentation, test results, and handover session.</li></ul>
   <h3>Acceptance criteria</h3>
-  <ul><li>EC2 instances can be launched through the ASG using the approved Launch Template.</li><li>Instances can connect to SSM and retrieve runtime configuration according to their permissions.</li><li>Blue Container dan Green dapat dijalankan dan diperiksa kesehatannya.</li><li>The ALB routes traffic to healthy Target Groups according to listener rules, and the candidate slot receives no production traffic before passing health checks.</li><li>Continuous deployment testing meets the agreed threshold for no measurable downtime or service disruption, including rollback validation.</li><li>The application release workflow, AMI creation, Launch Template update, and Instance Refresh are successfully tested within scope.</li><li>Agreed scaling tests and handover documentation are completed.</li></ul>
+  <ul><li>EC2 instances can be launched through the ASG using the approved Launch Template.</li><li>Instances can connect to SSM and retrieve runtime configuration according to their permissions.</li><li>Both Blue and Green containers can be started and pass health checks.</li><li>The ALB routes traffic to healthy Target Groups according to listener rules, and the candidate slot receives no production traffic before passing health checks.</li><li>Continuous deployment testing meets the agreed threshold for no measurable downtime or service disruption, including rollback validation.</li><li>The application release workflow, AMI creation, Launch Template update, and Instance Refresh are successfully tested within scope.</li><li>Agreed scaling tests and handover documentation are completed.</li></ul>
 </section>
 
 <section class="paper">
-  <div class="section-no">09 · PROJECT INVESTMENT</div><h2>Project Fee</h2>
-  <div class="meta-grid">
-    <div class="meta"><small>Total project fee</small><strong style="font-size:26px;color:#1b4655">USD 815</strong></div>
-    <div class="meta"><small>Estimated duration</small><strong>14 business days</strong></div>
-  </div>
-  <p class="muted small">The fee is a rounded USD quotation based on the previously agreed project budget of IDR 15,000,000 and the reference USD/IDR exchange rate on 4 December 2026. AWS usage, third-party licenses, and other service charges are excluded.</p>
-</section>
-
-<section class="paper">
-  <div class="section-no">10 · ASSUMPTIONS, PREREQUISITES, AND EXCLUSIONS</div><h2>Ketentuan Execution</h2>
+  <div class="section-no">09 · ASSUMPTIONS, PREREQUISITES, AND EXCLUSIONS</div><h2>Execution Terms</h2>
   <h3>Client Prerequisites</h3>
   <ul><li>Provide AWS access with agreed permissions for assessment and implementation.</li><li>Provide access to GitLab, runners, Harbor/container registry, and related repositories.</li><li>Provide application deployment information, environment configuration, and technical contacts.</li><li>Provide a maintenance schedule and approval for production migration activities.</li><li>Identify data dependencies and persistent storage before migration.</li></ul>
   <h3>Out of Scope</h3>
@@ -391,16 +391,16 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 </section>
 
 <section class="paper">
-  <div class="section-no">11 · NEXT STEPS</div><h2>Approval and Project Kickoff</h2>
+  <div class="section-no">10 · NEXT STEPS</div><h2>Approval and Project Kickoff</h2>
   <ol><li>Review and approve the proposal, scope, assumptions, and acceptance criteria.</li><li>Confirm technical contacts, AWS/GitLab access, and implementation prerequisites.</li><li>Schedule the kickoff and begin the infrastructure assessment.</li><li>Review and approve the detailed architecture design before implementation.</li></ol>
   <div class="meta-grid">
     <div class="meta"><small>Prepared by</small><strong>Wawang Holanda</strong><p class="small muted">DevOps &amp; Platform Engineering</p></div>
-    <div class="meta"><small>Persetujuan klien</small><strong>Name / Signature / Date</strong><p class="small muted">To be completed upon approval</p></div>
+    <div class="meta"><small>Client Approval</small><strong>Name / Signature / Date</strong><p class="small muted">To be completed upon approval</p></div>
   </div>
 </section>
 
 <section class="paper">
-  <div class="section-no">12 · CLIENT FEEDBACK</div><h2>Client Reviews &amp; Testimonials</h2>
+  <div class="section-no">11 · CLIENT FEEDBACK</div><h2>Client Reviews &amp; Testimonials</h2>
   <p>Have we worked together? Share your experience and feedback. It only takes a few sentences.</p>
   <p><a href="https://github.com/wawangholanda/wawangholanda.github.io/issues/new?template=client-review.yml" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#1b4655;color:#fff;text-decoration:none;padding:11px 18px;border-radius:6px;font-weight:700">Submit a Review on GitHub</a></p>
   <p class="muted small">Reviews are submitted through GitHub and publicly associated with the reviewer's GitHub account. Feedback is provided by the reviewer, not edited or written by the portfolio owner.</p>
