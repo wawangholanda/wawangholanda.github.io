@@ -157,7 +157,7 @@ title: "Proposal AWS Auto Scaling Group dengan Zero-Downtime Blue/Green Deployme
       <tr><td><code>test</code></td><td>Menjalankan pengujian aplikasi</td><td>Ditentukan oleh repository aplikasi</td></tr>
       <tr><td><code>build</code></td><td>Membangun image dan mengirimkannya ke Harbor</td><td>Otomatis sesuai branch/tag</td></tr>
       <tr><td><code>staging</code></td><td>Deploy kandidat ke slot non-produksi dan validasi kesehatan target</td><td>Otomatis setelah build</td></tr>
-      <tr><td><code>production</code></td><td>Mempromosikan image yang sama setelah persetujuan</td><td>Manual untuk tag <code>release-v*</code></td></tr>
+      <tr><td><code>production</code></td><td>Mempromosikan image yang sama setelah persetujuan</td><td>Manual untuk tag <code>stable-v*</code></td></tr>
       <tr><td><code>create_ami_validate</code></td><td>Membuat AMI runtime bersih dengan Packer dan validasi kompatibilitas</td><td>Wajib setelah production pada alur rilis</td></tr>
       <tr><td><code>configure_asg</code></td><td>Versi Launch Template baru, update ASG, dan rolling Instance Refresh</td><td>Wajib setelah AMI berhasil dibuat</td></tr>
       <tr><td><code>change_i_type</code></td><td>Mengubah tipe instance melalui profil resource dan Launch Template baru</td><td>Job manual pilihan</td></tr>
