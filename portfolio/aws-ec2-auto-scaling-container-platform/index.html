@@ -246,7 +246,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 
 <section class="paper">
   <div class="section-no">03 · AWS INFRASTRUCTURE ARCHITECTURE</div><h2>AWS Components and Resource Relationships</h2>
-  <p>The architecture below follows the model in the README <code>ec2-container-platform</code>: one ASG, two Blue/Green container slots on each EC2 instance, two ALBs separated by access path, and four distinct Target Groups.</p>
+  <p>The architecture below follows the model in the README <code>ec2-container-platform</code>: one ASG, two Blue/Green container slots on each EC2 instance, two ALBs separated by access path, four application Target Groups (Public Blue/Green and Internal Blue/Green), plus one dedicated Health Target Group for the active-slot Health Agent.</p>
 
   <div class="aws-diagram">
     <div class="aws-diagram-legend">
@@ -289,7 +289,18 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
       </div>
     </div>
 
-    <div class="aws-shared-target-note"><b>ALL FOUR TARGET GROUPS POINT TO THE SAME EC2 FLEET</b><span>Each healthy EC2 instance is registered as a target in all four Target Groups. Traffic flows only through the Target Group selected by each ALB listener/rule.</span></div>
+    <div class="aws-health-path">
+      <div class="aws-health-heading"><b>DEDICATED HEALTH-CHECK PATH · FIFTH TARGET GROUP</b><span>Not used for application/user traffic</span></div>
+      <div class="aws-health-flow">
+        <div class="aws-health-node"><b>INTERNAL ALB HEALTH CHECKER</b><span>Periodically probes target health</span></div>
+        <div class="aws-health-arrow">→</div>
+        <div class="aws-health-node"><b>HEALTH TARGET GROUP</b><span>Dedicated target port · example 9000</span></div>
+        <div class="aws-health-arrow">→</div>
+        <div class="aws-health-node"><b>EC2 HEALTH AGENT</b><span><code>/health/ready</code> checks only the active Blue/Green application slot</span></div>
+      </div>
+    </div>
+
+    <div class="aws-shared-target-note"><b>ALL FIVE TARGET GROUPS ARE ATTACHED TO THE SAME EC2 FLEET</b><span>Each ASG instance is registered in four application Target Groups and one dedicated Health Target Group. User traffic flows only through the four application Target Groups; the fifth Target Group is reserved for ALB health monitoring of the active-slot Health Agent.</span></div>
 
     <div class="aws-traffic-title">B. COMPUTE LAYER · MANAGED BY A SINGLE ASG</div>
     <div class="aws-asg">
@@ -299,7 +310,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
         <div class="aws-ec2"><b>EC2 INSTANCE 2</b><span>Docker Engine</span><span class="aws-slot">Blue Container</span><span class="aws-slot">Green Container</span><span>SSM Agent · IAM Instance Profile</span></div>
         <div class="aws-ec2"><b>EC2 INSTANCE N</b><span>Additional EC2 instances during scale-out or instance replacement</span><span class="aws-slot">Blue Container</span><span class="aws-slot">Green Container</span></div>
       </div>
-      <div class="aws-asg-footnote">Target Group ↔ EC2 relationship: the ASG registers instances with all four Target Groups; the ALB forwards requests directly to healthy EC2 targets in the selected Target Group.</div>
+      <div class="aws-asg-footnote">Target Group ↔ EC2 relationship: the ASG registers instances with all four application Target Groups plus the dedicated Health Target Group; the ALB forwards user requests only to healthy application targets in the selected application Target Group.</div>
     </div>
 
     <div class="aws-traffic-title">C. SUPPORTING SERVICES · MANAGEMENT RELATIONSHIPS, NOT TRAFFIC PATHS</div>
@@ -338,11 +349,11 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <h3>1. Infrastructure Assessment and Inventory</h3>
   <ul class="scope-list"><li>Inventory EC2 instances, operating systems, CPU architecture, vCPU, RAM, storage, and network bandwidth requirements.</li><li>Review VPCs, public/private subnets, Availability Zones, routing, security groups, IAM roles, and connectivity.</li><li>Review ALBs, listeners, certificates, Target Groups, health checks, and traffic flows.</li><li>Identify containers, application ports, environment configuration, persistent storage, and application dependencies.</li><li>Document the current state, migration risks, prerequisites, and recommendations.</li></ul>
   <h3>2. Target Architecture and Migration Strategy</h3>
-  <ul class="scope-list"><li>Design a single ASG with two Blue/Green application slots per EC2 instance.</li><li>Design the Public ALB and Internal ALB with four separate Target Groups.</li><li>Define minimum, desired, and maximum capacity strategies and scaling policies.</li><li>Define application configuration delivery through SSM Parameter Store and IAM access.</li><li>Prepare migration phases, validation and rollback plans, and acceptance criteria.</li></ul>
+  <ul class="scope-list"><li>Design a single ASG with two Blue/Green application slots per EC2 instance.</li><li>Design the Public ALB and Internal ALB with four separate application Target Groups plus one dedicated Health Target Group.</li><li>Define minimum, desired, and maximum capacity strategies and scaling policies.</li><li>Define application configuration delivery through SSM Parameter Store and IAM access.</li><li>Prepare migration phases, validation and rollback plans, and acceptance criteria.</li></ul>
   <h3>3. AMI and Launch Template Preparation</h3>
   <ul class="scope-list"><li>Prepare an Ubuntu-based runtime AMI compatible with the workload architecture.</li><li>Install Docker Engine, Docker Compose, AWS CLI, SSM Agent, and required bootstrap components.</li><li>Configure the IAM instance profile using the principle of least privilege.</li><li>Create and validate the Launch Template and its versioning process.</li><li>Ensure the AMI does not contain secrets, environment files, or running application containers.</li></ul>
   <h3>4. Auto Scaling Group Implementation</h3>
-  <ul class="scope-list"><li>Create or adapt the ASG using the Launch Template.</li><li>Set minimum, desired, and maximum capacity based on agreed requirements.</li><li>Attach the four required Target Groups to the ASG.</li><li>Configure health checks, grace periods, warm-up, and instance replacement behavior.</li><li>Test instance launch, scale-out, scale-in, and replacement of unhealthy EC2 instances.</li></ul>
+  <ul class="scope-list"><li>Create or adapt the ASG using the Launch Template.</li><li>Set minimum, desired, and maximum capacity based on agreed requirements.</li><li>Attach the four application Target Groups and the dedicated Health Target Group to the ASG.</li><li>Configure health checks, grace periods, warm-up, and instance replacement behavior.</li><li>Test instance launch, scale-out, scale-in, and replacement of unhealthy EC2 instances.</li></ul>
   <h3>5. Load Balancer and Traffic Integration for Zero Downtime</h3>
   <ul class="scope-list"><li>Configure public listeners for staging and production.</li><li>Configure the internal ALB in private subnets for authorized VPC clients.</li><li>Validate Blue/Green routing and traffic weights according to agreed rules.</li><li>Validate ports, protocols, health check endpoints, and target health status.</li><li>Implement deregistration delay, connection draining, graceful shutdown, and old-slot retention based on application characteristics.</li><li>Test ALB listener/rule switching to the candidate slot and rollback to the previous slot.</li></ul>
   <h3>6. Auto Scaling Policy Configuration</h3>
@@ -392,7 +403,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <div class="timeline">
     <div class="step"><small>Days 1–2</small><strong>Assessment and Design</strong><p>Inventory the current state and dependencies, define the target architecture, and prepare the migration plan.</p></div>
     <div class="step"><small>Days 3–4</small><strong>AMI and Launch Template</strong><p>Prepare the runtime image, bootstrap, instance profile, and initial validation.</p></div>
-    <div class="step"><small>Days 5–7</small><strong>ASG and ALB</strong><p>Implement the ASG, four Target Groups, listeners, health checks, and traffic integration.</p></div>
+    <div class="step"><small>Days 5–7</small><strong>ASG and ALB</strong><p>Implement the ASG, four application Target Groups, the dedicated Health Target Group, listeners, health checks, and traffic integration.</p></div>
     <div class="step"><small>Days 8–9</small><strong>Scaling Policies</strong><p>Configure CloudWatch, scaling policies, warm-up, and capacity testing.</p></div>
     <div class="step"><small>Days 10–11</small><strong>CI/CD Automation</strong><p>Build and publish images, deploy through SSM, create AMIs, update Launch Templates, and operate the ASG.</p></div>
     <div class="step"><small>Days 12–13</small><strong>Testing and Validation</strong><p>Run end-to-end tests, validate traffic, test instance replacement, and resolve findings.</p></div>
