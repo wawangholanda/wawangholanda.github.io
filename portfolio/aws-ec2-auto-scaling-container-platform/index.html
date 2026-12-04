@@ -180,7 +180,7 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
 </section>
 
 <section class="paper">
-  <div class="section-no">04 · RUANG LINGKUP PEKERJAAN</div><h2>Rincian Scope of Work</h2>
+  <div class="section-no">04 · RUANG LINGKUP PEKERJAAN</div><h2>Rincian Ruang Lingkup Pekerjaan</h2>
   <h3>1. Asesmen dan inventarisasi infrastruktur</h3>
   <ul class="scope-list"><li>Inventarisasi EC2, sistem operasi, arsitektur CPU, vCPU, RAM, storage, dan kebutuhan bandwidth jaringan.</li><li>Review VPC, subnet publik/privat, Availability Zone, routing, Security Group, IAM role, serta konektivitas.</li><li>Review ALB, listener, sertifikat, Target Group, health check, dan alur trafik.</li><li>Identifikasi container, port aplikasi, konfigurasi environment, penyimpanan persisten, dan dependensi aplikasi.</li><li>Dokumentasikan kondisi awal, risiko migrasi, prasyarat, dan rekomendasi.</li></ul>
   <h3>2. Perancangan arsitektur target dan strategi migrasi</h3>
@@ -260,7 +260,7 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
   <h3>Prasyarat dari klien</h3>
   <ul><li>Menyediakan akses AWS dengan izin yang disepakati untuk asesmen dan implementasi.</li><li>Menyediakan akses GitLab, runner, Harbor/container registry, dan repository terkait.</li><li>Menyediakan informasi deployment aplikasi, konfigurasi environment, dan kontak teknis.</li><li>Menyediakan jadwal pemeliharaan serta persetujuan untuk aktivitas migrasi produksi.</li><li>Mengidentifikasi dependensi data dan storage persisten sebelum migrasi.</li></ul>
   <h3>Pengecualian lingkup</h3>
-  <ul><li>Biaya pemakaian AWS, lisensi pihak ketiga, dan biaya layanan registry.</li><li>Pengembangan fitur aplikasi, refactoring source code, dan perbaikan bug aplikasi yang tidak terkait.</li><li>Migrasi atau redesign database dan pemindahan data, kecuali disepakati terpisah.</li><li>Perombakan besar jaringan, restrukturisasi akun, atau disaster recovery lintas region.</li><li>Pengembangan platform monitoring baru di luar integrasi yang telah tersedia.</li><li>Operasional terkelola dan dukungan 24×7 setelah serah terima.</li></ul>
+  <ul><li>Layanan AWS, lisensi pihak ketiga, dan layanan registry tidak termasuk dalam pekerjaan implementasi ini.</li><li>Pengembangan fitur aplikasi, refactoring source code, dan perbaikan bug aplikasi yang tidak terkait.</li><li>Migrasi atau redesign database dan pemindahan data, kecuali disepakati terpisah.</li><li>Perombakan besar jaringan, restrukturisasi akun, atau disaster recovery lintas region.</li><li>Pengembangan platform monitoring baru di luar integrasi yang telah tersedia.</li><li>Operasional terkelola dan dukungan 24×7 setelah serah terima.</li></ul>
   <h3>Garansi dan perubahan lingkup</h3>
   <p>Diusulkan masa garansi implementasi selama 14 hari kalender setelah serah terima untuk memperbaiki cacat konfigurasi yang secara langsung disebabkan oleh pekerjaan ini. Kebutuhan baru, bug aplikasi, gangguan layanan pihak ketiga, dan perubahan infrastruktur klien ditangani melalui persetujuan perubahan lingkup.</p>
 </section>
