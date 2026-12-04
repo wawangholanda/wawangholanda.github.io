@@ -63,7 +63,7 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
 .proposal-page .pipeline-step span{display:block;color:#e0eaf0;font-size:11px;line-height:1.45}
 .proposal-page .pipeline-arrow{display:flex;align-items:center;justify-content:center;color:#a9f18a;font-size:22px;font-weight:800}
 .proposal-page .pipeline-row.top .pipeline-step{grid-column:span 1}
-.proposal-page .pipeline-row.bottom{margin-top:8px}
+.proposal-page .pipeline-row.bottom{margin-top:8px;direction:rtl}
 .proposal-page .pipeline-row.bottom .pipeline-step{grid-column:span 1}
 .proposal-page .pipeline-turn{display:flex;justify-content:flex-end;align-items:center;gap:8px;color:#a9f18a;font-size:12px;padding:8px 5px}
 .proposal-page .pipeline-turn span{border-right:2px solid #a9f18a;border-bottom:2px solid #a9f18a;padding:5px 10px;border-radius:0 0 8px 0}
@@ -102,7 +102,9 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
  .proposal-page .pipeline-flow{padding:12px}
  .proposal-page .pipeline-row{grid-template-columns:1fr;gap:6px}
  .proposal-page .pipeline-row .pipeline-step{grid-column:1!important}
+ .proposal-page .pipeline-row.bottom{direction:ltr}
  .proposal-page .pipeline-arrow{transform:rotate(90deg);min-height:18px}
+ .proposal-page .pipeline-row.bottom .pipeline-arrow{transform:rotate(-90deg)}
  .proposal-page .pipeline-turn{display:none}
  .proposal-page .aws-clients,.proposal-page .aws-lb-grid,.proposal-page .aws-tg-grid{grid-template-columns:1fr}
  .proposal-page .aws-ec2-grid,.proposal-page .aws-support-grid{grid-template-columns:1fr}
@@ -147,15 +149,15 @@ title: "Proposal Migrasi AWS EC2 ke Auto Scaling Group"
       <div class="pipeline-arrow">→</div>
       <div class="pipeline-step"><b>04 · PRODUCTION</b><span>Persetujuan manual; promosikan IMAGE_REF yang sama tanpa build ulang</span></div>
     </div>
-    <div class="pipeline-turn"><span>Turun ke baris berikutnya, lalu lanjut dari kanan ke kiri</span></div>
+    <div class="pipeline-turn"><span>↓ Turun di sisi kanan, lalu lanjut dari kanan ke kiri</span></div>
     <div class="pipeline-row bottom">
-      <div class="pipeline-step"><b>08 · CHANGE_DESIRED</b><span>Ubah desired capacity ASG melalui job manual opsional</span></div>
-      <div class="pipeline-arrow">←</div>
-      <div class="pipeline-step"><b>07 · CHANGE_I_TYPE</b><span>Pilih profil resource; temukan tipe EC2 yang sesuai dan perbarui Launch Template</span></div>
+      <div class="pipeline-step"><b>05 · CREATE_AMI_VALIDATE</b><span>Packer membuat AMI runtime Ubuntu dan memvalidasi hasilnya</span></div>
       <div class="pipeline-arrow">←</div>
       <div class="pipeline-step"><b>06 · CONFIGURE_ASG</b><span>Versi Launch Template baru, update ASG, lalu Instance Refresh</span></div>
       <div class="pipeline-arrow">←</div>
-      <div class="pipeline-step"><b>05 · CREATE_AMI_VALIDATE</b><span>Packer membuat AMI runtime Ubuntu dan memvalidasi hasilnya</span></div>
+      <div class="pipeline-step"><b>07 · CHANGE_I_TYPE</b><span>Pilih profil resource; temukan tipe EC2 yang sesuai dan perbarui Launch Template</span></div>
+      <div class="pipeline-arrow">←</div>
+      <div class="pipeline-step"><b>08 · CHANGE_DESIRED</b><span>Ubah desired capacity ASG melalui job manual opsional</span></div>
     </div>
     <div class="pipeline-caption">Urutan proses: TEST → BUILD → STAGING → PRODUCTION → CREATE_AMI_VALIDATE → CONFIGURE_ASG. Dua job terakhir untuk operasi kapasitas merupakan job manual opsional.</div>
   </div>
