@@ -144,15 +144,6 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 </header>
 
 <section class="paper">
-  <div class="section-no">PROJECT INVESTMENT</div><h2>Project Fee</h2>
-  <div class="meta-grid">
-    <div class="meta"><small>Total fixed project fee</small><strong style="font-size:26px;color:#1b4655">USD 815</strong></div>
-    <div class="meta"><small>Estimated duration</small><strong>14 business days</strong></div>
-  </div>
-  <p class="muted small">This fixed fee covers the scope and deliverables described in this proposal. AWS usage, third-party licenses, and other external service charges are excluded. Any work outside the agreed scope will be discussed and quoted separately before implementation.</p>
-</section>
-
-<section class="paper">
   <div class="section-no">01 · PROJECT OVERVIEW</div><h2>Project Overview</h2>
   <p>This engagement covers an assessment of the existing AWS infrastructure, target architecture design, migration of EC2 compute capacity into an Auto Scaling Group (ASG), Application Load Balancer (ALB) integration, and automation of container-based application deployments using a Zero-Downtime Blue/Green Deployment strategy.</p>
   <div class="meta-grid">
@@ -166,7 +157,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 
 <section class="paper">
   <div class="section-no">02 · CI/CD PIPELINE ARCHITECTURE</div><h2>GitLab CI/CD Workflow</h2>
-  <p>The pipeline follows the stages below. For production deployment, the new image runs in the inactive Blue/Green slot and is validated through health checks before ALB traffic is switched to it. The previous slot is retained temporarily for rollback and stopped only after active connections have drained. Once the production release succeeds, the pipeline creates a new AMI and updates the ASG configuration so replacement instances use the latest baseline.</p>
+  <p>The pipeline follows the stages below. Database migration is an optional gate between image build and each environment deployment: services without migrations skip it, while services that enable it execute the application-provided migration once and block deployment if it fails. For production deployment, the new image runs in the inactive Blue/Green slot and is validated through health checks before ALB traffic is switched to it. The previous slot is retained temporarily for rollback and stopped only after active connections have drained. Once the production release succeeds, the pipeline creates a new AMI and updates the ASG configuration so replacement instances use the latest baseline.</p>
 
   <div class="pipeline-flow">
     <div class="pipeline-track">
@@ -174,25 +165,28 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
       <div class="pipeline-arrow">→</div>
       <div class="pipeline-step"><b>02 · BUILD</b><span>Build the image once, tag the version, and push it to Harbor</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>03 · STAGING</b><span>Deploy to the candidate slot and validate staging configuration</span></div>
+      <div class="pipeline-step"><b>03 · OPTIONAL MIGRATION</b><span>Read the SSM switch; run once when enabled, otherwise skip</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>04 · PRODUCTION</b><span>Manual approval; promote the same IMAGE_REF without rebuilding</span></div>
+      <div class="pipeline-step"><b>04 · STAGING</b><span>Deploy to the candidate slot and validate staging configuration</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>05 · CREATE_AMI_VALIDATE</b><span>Packer builds and validates the Ubuntu runtime AMI</span></div>
+      <div class="pipeline-step"><b>05 · PRODUCTION</b><span>Manual approval; promote the same IMAGE_REF without rebuilding</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>06 · CONFIGURE_ASG</b><span>Create a new Launch Template version, update the ASG, then run Instance Refresh</span></div>
+      <div class="pipeline-step"><b>06 · CREATE_AMI_VALIDATE</b><span>Packer builds and validates the Ubuntu runtime AMI</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>07 · CHANGE_I_TYPE</b><span>Select a resource profile and update the Launch Template</span></div>
+      <div class="pipeline-step"><b>07 · CONFIGURE_ASG</b><span>Create a new Launch Template version, update the ASG, then run Instance Refresh</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>08 · CHANGE_DESIRED</b><span>Change ASG desired capacity through an optional manual job</span></div>
+      <div class="pipeline-step"><b>08 · CHANGE_I_TYPE</b><span>Select a resource profile and update the Launch Template</span></div>
+      <div class="pipeline-arrow">→</div>
+      <div class="pipeline-step"><b>09 · CHANGE_DESIRED</b><span>Change ASG desired capacity through an optional manual job</span></div>
     </div>
-    <div class="pipeline-caption">Read the sequence from left to right: TEST → BUILD → STAGING → PRODUCTION → CREATE_AMI_VALIDATE → CONFIGURE_ASG → CHANGE_I_TYPE → CHANGE_DESIRED. CHANGE_I_TYPE and CHANGE_DESIRED are optional manual jobs.</div>
+    <div class="pipeline-caption">Read the sequence from left to right: TEST → BUILD → OPTIONAL MIGRATION → STAGING → PRODUCTION → CREATE_AMI_VALIDATE → CONFIGURE_ASG → CHANGE_I_TYPE → CHANGE_DESIRED. CHANGE_I_TYPE and CHANGE_DESIRED are optional manual jobs.</div>
   </div>
   <table>
     <thead><tr><th>Stage</th><th>Purpose</th><th>Execution</th></tr></thead>
     <tbody>
       <tr><td><code>test</code></td><td>Run application tests</td><td>Defined by the application repository</td></tr>
       <tr><td><code>build</code></td><td>Build the image and push it to Harbor</td><td>Automatic based on branch/tag</td></tr>
+      <tr><td><code>database_migration</code></td><td>Optionally execute the application-provided migration once using the same image digest; skip when the service/environment switch is false</td><td>Conditional; failure blocks the corresponding environment deployment</td></tr>
       <tr><td><code>staging</code></td><td>Deploy the candidate to a non-production slot and validate target health</td><td>Automatic after build</td></tr>
       <tr><td><code>production</code></td><td>Promote the same image after approval</td><td>Manual for tags <code>stable-v*</code></td></tr>
       <tr><td><code>create_ami_validate</code></td><td>Build a clean runtime AMI with Packer and validate compatibility</td><td>Required after production in the release workflow</td></tr>
@@ -359,7 +353,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <h3>6. Auto Scaling Policy Configuration</h3>
   <ul class="scope-list"><li>Select CloudWatch metrics relevant to the application's workload pattern.</li><li>Configure the agreed scaling policy, such as target tracking.</li><li>Define target metrics, instance warm-up, cooldown, and scale-in protection.</li><li>Test capacity scale-out and scale-in using representative scenarios.</li><li>Document policy parameters and adjustment procedures.</li></ul>
   <h3>7. GitLab CI/CD Automation</h3>
-  <ul class="scope-list"><li>Integrate the reusable pipeline template from the platform repository.</li><li>Configure testing, one-time image build, tagging, and push to Harbor.</li><li>Implement staging deployment and production promotion using the same image reference.</li><li>Integrate AWS CLI and SSM Run Command for EC2 deployment.</li><li>Securely retrieve environment configuration from SSM Parameter Store.</li><li>Automate AMI creation and validation using Packer.</li><li>Automate Launch Template versioning, ASG updates, and Instance Refresh.</li><li>Provide manual jobs for instance profile and desired capacity changes, subject to implementation constraints.</li></ul>
+  <ul class="scope-list"><li>Integrate the reusable pipeline template from the platform repository.</li><li>Configure testing, one-time image build, tagging, and push to Harbor.</li><li>Implement staging deployment and production promotion using the same image reference.</li><li>Integrate AWS CLI and SSM Run Command for EC2 deployment.</li><li>Provide optional, per-service/per-environment database migration orchestration through SSM configuration, single execution, concurrency protection, and fail-closed deployment gating.</li><li>Securely retrieve environment configuration from SSM Parameter Store.</li><li>Keep database migration disabled by default; when enabled, execute once before the relevant environment deployment and block deployment on failure.</li><li>Automate AMI creation and validation using Packer.</li><li>Automate Launch Template versioning, ASG updates, and Instance Refresh.</li><li>Provide manual jobs for instance profile and desired capacity changes, subject to implementation constraints.</li></ul>
   <h3>8. Zero-Downtime Testing and Migration Validation</h3>
   <ul class="scope-list"><li>Test EC2 provisioning, bootstrap, SSM connectivity, and container readiness.</li><li>Test Target Group registration, health checks, routing, and slot switching.</li><li>Test Blue/Green deployment, pre-switch health checks, ALB traffic switching, connection draining, and rollback procedures.</li><li>Run continuous request tests during deployment to measure errors, connection failures, and service interruption.</li><li>Test Instance Refresh, instance replacement, and scaling behavior.</li><li>Record test results and resolve findings within the agreed scope.</li></ul>
   <h3>9. Documentation and Handover</h3>
@@ -425,7 +419,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <h3>Client Prerequisites</h3>
   <ul><li>Provide AWS access with agreed permissions for assessment and implementation.</li><li>Provide access to GitLab, runners, Harbor/container registry, and related repositories.</li><li>Provide application deployment information, environment configuration, and technical contacts.</li><li>Provide a maintenance schedule and approval for production migration activities.</li><li>Identify data dependencies and persistent storage before migration.</li></ul>
   <h3>Out of Scope</h3>
-  <ul><li>AWS services, third-party licenses, and registry services are not included in this implementation engagement.</li><li>Application feature development, source-code refactoring, and unrelated application bug fixes.</li><li>Database migration/redesign and data transfer, unless separately agreed.</li><li>Major network redesign, account restructuring, or cross-region disaster recovery.</li><li>Development of a new monitoring platform beyond the integrations already available.</li><li>Managed operations and 24×7 support after handover.</li></ul>
+  <ul><li>AWS services, third-party licenses, and registry services are not included in this implementation engagement.</li><li>Application feature development, source-code refactoring, and unrelated application bug fixes.</li><li>Database schema design/redesign, data migration or transfer, and destructive schema changes remain excluded unless separately agreed. Optional execution orchestration covers only migration commands supplied and maintained by the application team.</li><li>Major network redesign, account restructuring, or cross-region disaster recovery.</li><li>Development of a new monitoring platform beyond the integrations already available.</li><li>Managed operations and 24×7 support after handover.</li></ul>
   <h3>Warranty and Change Requests</h3>
   <p>A 14-calendar-day implementation warranty is proposed after handover to correct configuration defects directly caused by this engagement. New requirements, application bugs, third-party service outages, and client infrastructure changes will be handled through an approved change request.</p>
 </section>
