@@ -36,6 +36,8 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 .proposal-page .print-btn{background:#caff35;color:#111;border:0;border-radius:7px;padding:12px 20px;font-weight:700;cursor:pointer}
 .proposal-page .small{font-size:12px}
 .proposal-page .scope-list li{margin:5px 0}
+.proposal-page .k8s-proposal-link{display:inline-block;background:#caff35;color:#14202b!important;font-weight:800;text-decoration:none;padding:7px 11px;border-radius:6px;border:1px solid #a9d91f;box-shadow:0 2px 0 rgba(0,0,0,.12);transition:transform .15s ease,box-shadow .15s ease}
+.proposal-page .k8s-proposal-link:hover{background:#baff00;transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.16)}
 @media(max-width:700px){.proposal-page{margin:12px auto 35px}.proposal-page .hero{padding:28px 20px}.proposal-page h1{font-size:27px}.proposal-page .paper{padding:21px 17px}.proposal-page .meta-grid,.proposal-page .grid2,.proposal-page .timeline{grid-template-columns:1fr}}
 @media print{
  @page{size:A4;margin:13mm}
@@ -162,7 +164,8 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
       <tr><td>2 services</td><td><strong>USD 965</strong></td><td>USD 815 + USD 150 for the second service</td></tr>
       <tr><td>3 services</td><td><strong>USD 1,115</strong></td><td>USD 815 + USD 150 for each additional service</td></tr>
       <tr><td>4 services</td><td><strong>USD 1,265</strong></td><td>USD 815 + USD 150 for each additional service</td></tr>
-      <tr><td>5 or more services</td><td><strong>Separate proposal</strong></td><td><a href="{{ '/portfolio/kubernetes-amazon-eks-migration-proposal/' | relative_url }}">Kubernetes &amp; Amazon EKS Migration Proposal</a></td></tr>
+      <tr><td>5 or more services<br><span class="muted">Continue with EC2 / ASG</span></td><td><strong>USD 1,415+</strong></td><td>USD 815 + USD 150 for each additional service after the first. Example: 5 services = USD 1,415.</td></tr>
+      <tr><td>5 or more services<br><span class="muted">Kubernetes / Amazon EKS option</span></td><td><strong>Custom quotation</strong></td><td>Consider a Kubernetes-based platform instead. <a class="k8s-proposal-link" href="{{ '/portfolio/kubernetes-amazon-eks-migration-proposal/' | relative_url }}">Explore the Kubernetes &amp; Amazon EKS Proposal</a></td></tr>
     </tbody>
   </table>
   <h3>Additional Service Conditions</h3>
@@ -171,10 +174,11 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
     <li>Services requiring specialized integrations, additional infrastructure, complex networking, or other substantial deployment work will be assessed and quoted separately.</li>
     <li>Database/schema migration implementation and application source-code changes are not included unless explicitly agreed in writing.</li>
     <li>Migration of supporting platforms such as Harbor Container Registry or GitLab itself is excluded and requires a separate assessment and quotation.</li>
-    <li>Projects involving five or more application services will undergo an architecture assessment to determine whether Kubernetes self-managed or Amazon EKS is appropriate. Kubernetes/EKS implementation is not included in this proposal and will be covered by a separate proposal.</li>
+    <li>For five or more services, the client may continue with the EC2/ASG architecture at an additional USD 150 per service after the first (for example, five services total USD 1,415), provided the services have comparable deployment complexity.</li>
+    <li>Alternatively, the client may consider migrating to self-managed Kubernetes or Amazon EKS. The Kubernetes platform option is assessed and quoted separately under the <a class="k8s-proposal-link" href="{{ '/portfolio/kubernetes-amazon-eks-migration-proposal/' | relative_url }}">Kubernetes &amp; Amazon EKS Migration Proposal</a>.</li>
     <li>Any work outside the agreed scope requires prior approval and may incur additional charges.</li>
   </ul>
-  <div class="note"><strong>Architecture guidance:</strong> The five-service threshold is a proposal and assessment trigger, not a technical Kubernetes limit. The final platform recommendation depends on scaling requirements, high availability, independent deployments, operational maturity, and budget.</div>
+  <div class="note"><strong>Architecture guidance:</strong> Reaching five services does not force a Kubernetes migration. The client can retain EC2/ASG and use the per-service pricing above, or request an assessment for Kubernetes/EKS. The recommendation depends on scaling requirements, high availability, independent deployments, operational maturity, and budget.</div>
 </section>
 
 <section class="paper">
