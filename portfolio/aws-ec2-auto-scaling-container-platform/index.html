@@ -463,6 +463,41 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 </section>
 
 <section class="paper">
+  <div class="section-no">OPTIONAL · POST-WARRANTY SUPPORT</div>
+  <h2>Monthly Support &amp; Incident Response</h2>
+  <p>After the complimentary 7-day post-acceptance warranty expires, the client may engage an optional monthly support retainer. The retainer covers routine operational assistance within the included monthly hours. Major incident recovery and emergency work are classified and billed separately as described below.</p>
+  <table><thead><tr><th>Support service</th><th>Fee</th><th>Coverage</th></tr></thead><tbody>
+    <tr><td><strong>Monthly Support Retainer</strong></td><td><strong>USD 300/month</strong></td><td>Up to 20 hours per month for routine support during agreed business hours.</td></tr>
+    <tr><td>Additional Routine Support</td><td>USD 35/hour</td><td>Routine support beyond the 20-hour monthly allowance, subject to prior approval.</td></tr>
+    <tr><td><strong>Major Incident Recovery</strong></td><td><strong>USD 50/hour</strong></td><td>Critical incident investigation and recovery, billed separately from the monthly retainer.</td></tr>
+    <tr><td>Emergency Support Outside Business Hours</td><td>USD 75/hour</td><td>Urgent work requested outside the agreed support window, subject to availability and approval.</td></tr>
+    <tr><td>24/7 Managed Operations / On-Call</td><td>Custom quotation</td><td>Requires a separate agreement defining coverage, response targets, escalation, and on-call arrangements.</td></tr>
+  </tbody></table>
+  <h3>Work Classification Examples</h3>
+  <p>The severity and actual recovery effort determine the billing category. A service outage does not automatically qualify as a major incident; a brief, routine fix remains covered by the monthly retainer.</p>
+  <table><thead><tr><th>Example situation</th><th>Classification</th><th>Billing</th></tr></thead><tbody>
+    <tr><td>A single container restarts after a transient error and only needs a routine check.</td><td>Routine support</td><td>Included in the monthly retainer; time counts toward the 20-hour allowance.</td></tr>
+    <tr><td>One application deployment fails and can be restored with a straightforward rollback.</td><td>Routine support</td><td>Included in the monthly retainer; time counts toward the allowance.</td></tr>
+    <tr><td>All application services become unavailable and require coordinated investigation across the load balancer, compute, network, and application layers.</td><td>Major incident</td><td>USD 50/hour, billed separately.</td></tr>
+    <tr><td>Database corruption or a serious data-store failure requires recovery coordination and restore validation.</td><td>Major incident</td><td>USD 50/hour, billed separately; data recovery scope may require a separate quotation.</td></tr>
+    <tr><td>ASG/EC2 capacity or launch configuration fails across the fleet and infrastructure-level recovery is required.</td><td>Major incident</td><td>USD 50/hour, billed separately.</td></tr>
+    <tr><td>A full infrastructure rebuild, major redesign, or migration is required.</td><td>Separate project</td><td>Assessed and quoted separately.</td></tr>
+  </tbody></table>
+  <h3>Billing Rules and Conditions</h3>
+  <ul>
+    <li>Routine support is deducted from the 20-hour monthly allowance. Unused hours expire at the end of each billing month and do not roll over.</li>
+    <li>Major Incident Recovery is billed separately at USD 50/hour, with a minimum charge of one hour per incident and 30-minute increments thereafter. For example, a 10-minute recovery is billed as one hour (USD 50); a 1-hour-20-minute recovery is billed as 1.5 hours (USD 75).</li>
+    <li>Major Incident Recovery applies when the impact and work required meet the major-incident criteria above; it is not automatically charged for every service interruption.</li>
+    <li>Emergency support outside agreed business hours is subject to availability and prior approval. It is not a guarantee of 24/7 coverage.</li>
+    <li>Additional charges require client approval before work begins, unless the parties have agreed in writing to a specific emergency authorization procedure.</li>
+    <li>Major infrastructure rebuilds, extensive data recovery, architecture changes, new features, and migrations may require a separate quotation.</li>
+    <li>Cloud infrastructure, AWS usage, third-party services, and software licensing charges are paid separately by the client.</li>
+    <li>Defects directly attributable to the delivered implementation and reported within the 7-day warranty period are handled under the warranty terms, not billed as paid incident recovery.</li>
+  </ul>
+  <div class="note"><strong>Important:</strong> The monthly retainer is a limited support allowance, not an unlimited support plan or a 24/7 on-call commitment. Response targets, support hours, escalation contacts, and any service-level agreement must be agreed separately in writing.</div>
+</section>
+
+<section class="paper">
   <div class="section-no">10 · NEXT STEPS</div><h2>Approval and Project Kickoff</h2>
   <ol><li>Review and approve the proposal, scope, assumptions, and acceptance criteria.</li><li>Confirm technical contacts, AWS/GitLab access, and implementation prerequisites.</li><li>Schedule the kickoff and begin the infrastructure assessment.</li><li>Review and approve the detailed architecture design before implementation.</li></ol>
   <div class="meta-grid">
