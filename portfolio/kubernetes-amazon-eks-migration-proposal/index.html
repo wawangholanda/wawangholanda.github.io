@@ -12,6 +12,32 @@ title: "Kubernetes & Amazon EKS Migration Proposal"
 
 <section class="paper"><div class="section">COMMERCIAL APPROACH</div><h2>Project Investment</h2><p><strong>Custom quotation following architecture assessment.</strong> A baseline implementation is estimated at 3–6 weeks, subject to service count, platform choice, environments, availability targets, application readiness, data requirements, and migration complexity.</p><div class="note"><strong>When to consider Kubernetes:</strong> The five-service threshold in the EC2/ASG proposal is a planning trigger for assessment, not a technical rule. Kubernetes becomes relevant when independent service deployment, workload orchestration, scaling, platform standardization, or operational requirements justify its additional complexity and cost.</div></section>
 
+<section class="paper"><div class="section">PROJECT SCOPE AND PRICING</div><h2>Project Scope and Pricing</h2>
+<p>The following starting prices provide an initial budget reference for a standard implementation. Final pricing is confirmed after architecture assessment and agreement on the exact scope, workload readiness, availability requirements, and migration complexity.</p>
+<table><thead><tr><th>Package</th><th>Starting price</th><th>Baseline scope</th></tr></thead><tbody>
+<tr><td><strong>Self-Managed Kubernetes</strong></td><td><strong>USD 1,800</strong></td><td>One Kubernetes cluster on virtual machines or cloud instances; one production environment; up to 3 application services; standard cluster networking, ingress, baseline security, deployment automation, monitoring, validation, and handover.</td></tr>
+<tr><td><strong>Amazon EKS Migration</strong></td><td><strong>USD 2,500</strong></td><td>One Amazon EKS cluster; one production environment; up to 3 application services; VPC/IAM baseline, managed node group, AWS Load Balancer Controller, workload autoscaling baseline, GitLab CI/CD integration, Argo CD GitOps, observability, migration validation, and handover.</td></tr>
+<tr><td><strong>Advanced / Enterprise</strong></td><td><strong>Custom quotation</strong></td><td>Multi-cluster or multi-region platforms, advanced high availability, complex networking/security, service mesh, disaster recovery, or other requirements beyond the baseline packages.</td></tr>
+</tbody></table>
+<h3>Additional Scope and Extensions</h3>
+<table><thead><tr><th>Additional scope</th><th>Starting fee</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Each additional application service</td><td>USD 200</td><td>Per service beyond the 3-service baseline, assuming comparable complexity and standard deployment requirements.</td></tr>
+<tr><td>Each additional environment</td><td>USD 500</td><td>For example, adding a separate staging environment with its own configuration and deployment workflow.</td></tr>
+<tr><td>Each additional cluster</td><td>From USD 1,000</td><td>Depends on cluster topology, networking, identity, add-ons, and operational requirements.</td></tr>
+<tr><td>Multi-region / advanced HA</td><td>Custom quotation</td><td>Requires a separate design based on recovery objectives, traffic patterns, and data architecture.</td></tr>
+<tr><td>Complex database migration or specialized monitoring integration</td><td>Custom quotation</td><td>Assessed according to data volume, downtime tolerance, integration scope, and validation requirements.</td></tr>
+</tbody></table>
+<div class="note"><strong>Pricing boundary:</strong> Baseline package pricing covers the stated cluster, production environment, and up to 3 application services. Additional services, environments, clusters, integrations, or requirements that materially increase complexity are quoted separately and require client approval before work begins.</div>
+<h3>Commercial Conditions</h3>
+<ul>
+<li>Indicative implementation duration is 3–6 weeks, subject to scope, access readiness, application compatibility, and client-side review/approval turnaround.</li>
+<li>Final fixed project fee and delivery schedule are confirmed after architecture assessment and written scope approval.</li>
+<li>A package price assumes the applications are buildable and reasonably container-ready. Major application refactoring, feature development, and complex data migration are excluded unless explicitly included.</li>
+<li>AWS infrastructure and usage charges—including EKS control plane, compute, storage, load balancers, networking/data transfer, and support plans—are paid separately by the client. Self-managed Kubernetes infrastructure and third-party service costs are also separate.</li>
+<li>The 7-calendar-day post-acceptance warranty and optional post-warranty support rates are defined in their respective sections of this proposal.</li>
+</ul>
+<p><strong>Next step:</strong> Confirm the preferred platform and service inventory. A discovery and architecture assessment will validate the baseline assumptions and produce the final statement of work, fixed project fee, and delivery schedule.</p></section>
+
 <section class="paper"><div class="section">01 · EXECUTIVE SUMMARY</div><h2>Project Overview</h2><p>This engagement assesses the existing application estate, designs a Kubernetes platform, provisions the agreed infrastructure, and migrates the agreed services. The platform may be self-managed Kubernetes or Amazon Elastic Kubernetes Service (EKS), selected according to operational ownership, availability, skills, and budget.</p><div class="grid"><div class="meta"><strong>Prepared for</strong><br>Prospective Client</div><div class="meta"><strong>Prepared by</strong><br>Wawang Holanda · DevOps &amp; Platform Engineering</div><div class="meta"><strong>Estimated duration</strong><br>3–6 weeks · subject to scope</div><div class="meta"><strong>Document type</strong><br>Technical proposal and statement of work</div></div><h3>Objectives</h3><ul><li>Build a repeatable Kubernetes platform managed through infrastructure and configuration as code.</li><li>Deploy services independently with resource requests/limits, health probes, and controlled rollout strategies.</li><li>Enable horizontal Pod autoscaling and, where justified, automatic node-capacity scaling.</li><li>Standardize image delivery, secrets/configuration, observability, and operational handover.</li><li>Reduce release risk through progressive delivery, health validation, and rollback procedures.</li></ul></section>
 
 <section class="paper"><div class="section">02 · TARGET ARCHITECTURE</div><h2>Reference Application Platform</h2><p>Logical reference architecture; the final topology and components are confirmed during discovery.</p><div class="arch">
@@ -41,31 +67,7 @@ title: "Kubernetes & Amazon EKS Migration Proposal"
 
 <section class="paper"><div class="section">09 · EXCLUSIONS AND CHANGE CONTROL</div><h2>Out of Scope Unless Agreed</h2><ul><li>Application feature development, major source-code refactoring, or application redesign.</li><li>Database engine migration, schema redesign, data cleansing, or complex replication/cutover.</li><li>GitLab, Harbor, or other shared-platform migration beyond explicitly agreed integration.</li><li>Multi-region disaster recovery, active-active global architecture, or regulatory certification.</li><li>24/7 managed operations, ongoing on-call support, and post-project SLAs.</li><li>Large-scale performance engineering, penetration testing, and third-party security audits.</li><li>Cloud usage charges, EKS control-plane fees, compute, storage, load balancers, data transfer, support plans, and paid licenses.</li></ul><div class="warn"><strong>Change control:</strong> Additional services, environments, clusters, regions, integrations, or requirements that materially increase complexity will be assessed and quoted before implementation. No out-of-scope production change will be performed without client approval.</div></section>
 
-<section class="paper"><div class="section">10 · COMMERCIAL MODEL</div><h2>Project Pricing</h2>
-<p>The following starting prices provide an initial budget reference for a standard implementation. Final pricing is confirmed after architecture assessment and agreement on the exact scope, workload readiness, availability requirements, and migration complexity.</p>
-<table><thead><tr><th>Package</th><th>Starting price</th><th>Baseline scope</th></tr></thead><tbody>
-<tr><td><strong>Self-Managed Kubernetes</strong></td><td><strong>USD 1,800</strong></td><td>One Kubernetes cluster on virtual machines or cloud instances; one production environment; up to 3 application services; standard cluster networking, ingress, baseline security, deployment automation, monitoring, validation, and handover.</td></tr>
-<tr><td><strong>Amazon EKS Migration</strong></td><td><strong>USD 2,500</strong></td><td>One Amazon EKS cluster; one production environment; up to 3 application services; VPC/IAM baseline, managed node group, AWS Load Balancer Controller, workload autoscaling baseline, GitLab CI/CD integration, Argo CD GitOps, observability, migration validation, and handover.</td></tr>
-<tr><td><strong>Advanced / Enterprise</strong></td><td><strong>Custom quotation</strong></td><td>Multi-cluster or multi-region platforms, advanced high availability, complex networking/security, service mesh, disaster recovery, or other requirements beyond the baseline packages.</td></tr>
-</tbody></table>
-<h3>Additional Scope and Extensions</h3>
-<table><thead><tr><th>Additional scope</th><th>Starting fee</th><th>Notes</th></tr></thead><tbody>
-<tr><td>Each additional application service</td><td>USD 200</td><td>Per service beyond the 3-service baseline, assuming comparable complexity and standard deployment requirements.</td></tr>
-<tr><td>Each additional environment</td><td>USD 500</td><td>For example, adding a separate staging environment with its own configuration and deployment workflow.</td></tr>
-<tr><td>Each additional cluster</td><td>From USD 1,000</td><td>Depends on cluster topology, networking, identity, add-ons, and operational requirements.</td></tr>
-<tr><td>Multi-region / advanced HA</td><td>Custom quotation</td><td>Requires a separate design based on recovery objectives, traffic patterns, and data architecture.</td></tr>
-<tr><td>Complex database migration or specialized monitoring integration</td><td>Custom quotation</td><td>Assessed according to data volume, downtime tolerance, integration scope, and validation requirements.</td></tr>
-</tbody></table>
-<div class="note"><strong>Pricing boundary:</strong> Baseline package pricing covers the stated cluster, production environment, and up to 3 application services. Additional services, environments, clusters, integrations, or requirements that materially increase complexity are quoted separately and require client approval before work begins.</div>
-<h3>Commercial Conditions</h3>
-<ul>
-<li>Indicative implementation duration is 3–6 weeks, subject to scope, access readiness, application compatibility, and client-side review/approval turnaround.</li>
-<li>Final fixed project fee and delivery schedule are confirmed after architecture assessment and written scope approval.</li>
-<li>A package price assumes the applications are buildable and reasonably container-ready. Major application refactoring, feature development, and complex data migration are excluded unless explicitly included.</li>
-<li>AWS infrastructure and usage charges—including EKS control plane, compute, storage, load balancers, networking/data transfer, and support plans—are paid separately by the client. Self-managed Kubernetes infrastructure and third-party service costs are also separate.</li>
-<li>The 7-calendar-day post-acceptance warranty and optional post-warranty support rates are defined in their respective sections of this proposal.</li>
-</ul>
-<p><strong>Next step:</strong> Confirm the preferred platform and service inventory. A discovery and architecture assessment will validate the baseline assumptions and produce the final statement of work, fixed project fee, and delivery schedule.</p></section>
+
 
 <section class="paper">
   <div class="section-no">OPTIONAL · POST-WARRANTY SUPPORT</div>
