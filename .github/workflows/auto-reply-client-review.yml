@@ -1,24 +1,148 @@
-name: Auto-reply to Client Reviews
+name: Client Reviews
 
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled, unlabeled]
 
 permissions:
   issues: write
+  contents: write
 
 jobs:
-  thank-reviewer:
+  manage-client-review:
     if: github.event.issue.title == 'Client Review'
     runs-on: ubuntu-latest
     steps:
-      - name: Post thank-you reply
+      - name: Categorize new review and thank the reviewer
+        if: github.event.action == 'opened'
         uses: actions/github-script@v7
         with:
           script: |
+            const issue = context.payload.issue;
+            const body = issue.body || "";
+            const projectMatch = body.match(/### Project category\s*\n+([^\n]+)/i);
+            const project = projectMatch ? projectMatch[1].trim() : "";
+            const categories = {
+              "AWS EC2 Auto Scaling Group": { label: "review:aws-asg", color: "1d76db" },
+              "Kubernetes & Amazon EKS": { label: "review:kubernetes-eks", color: "5319e7" },
+              "Other Projects": { label: "review:other", color: "0e8a16" }
+            };
+            if (!categories[project]) {
+              throw new Error("Missing or unrecognized project category in the issue form.");
+            }
+
+            const labels = [
+              { name: categories[project].label, color: categories[project].color, description: "Client review category" },
+              { name: "review:pending", color: "fbca04", description: "Client review awaiting manual approval" },
+              { name: "review:approved", color: "0e8a16", description: "Client review approved for portfolio publication" }
+            ];
+
+            for (const label of labels) {
+              try {
+                await github.rest.issues.createLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  ...label
+                });
+              } catch (error) {
+                if (error.status !== 422) throw error;
+              }
+            }
+
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              labels: [categories[project].label, "review:pending"]
+            });
+
             await github.rest.issues.createComment({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
-              body: "Thank you for your kind words and for trusting me with your project. It was a pleasure working with you!"
+              body: "Thank you for your kind words and for trusting me with your project. It was a pleasure working with you! Your review will be displayed on the relevant portfolio page only after manual approval."
             });
+
+      - name: Publish or unpublish approved review
+        if: github.event.action == 'labeled' || github.event.action == 'unlabeled'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const action = context.payload.action;
+            const changedLabel = context.payload.label?.name;
+            if (changedLabel !== "review:approved") return;
+
+            const labels = (issue.labels || []).map(label =>
+              typeof label === "string" ? label : label.name
+            );
+            const approved = action === "labeled";
+            const body = issue.body || "";
+            const projectMatch = body.match(/### Project category\s*\n+([^\n]+)/i);
+            const feedbackMatch = body.match(/### Your feedback\s*\n+([\s\S]*?)(?=\n### |$)/i);
+            const permissionGranted = /\[[xX]\]\s*I give permission for this feedback to be published on the portfolio\./i.test(body);
+            const project = projectMatch ? projectMatch[1].trim() : "";
+            const feedback = feedbackMatch ? feedbackMatch[1].trim() : "";
+            const categories = {
+              "AWS EC2 Auto Scaling Group": "aws-asg",
+              "Kubernetes & Amazon EKS": "kubernetes-eks",
+              "Other Projects": "other"
+            };
+            const category = categories[project];
+            if (!category) throw new Error("Cannot publish: project category is missing or invalid.");
+            if (approved && !permissionGranted) {
+              throw new Error("Cannot publish: reviewer has not granted publication permission.");
+            }
+            if (approved && !feedback) throw new Error("Cannot publish an empty review.");
+
+            const path = "data/client-reviews.json";
+            let data = { "aws-asg": [], "kubernetes-eks": [], "other": [] };
+            let sha;
+            try {
+              const current = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path
+              });
+              sha = current.data.sha;
+              data = JSON.parse(Buffer.from(current.data.content, "base64").toString("utf8"));
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+
+            for (const key of Object.keys(data)) {
+              data[key] = (data[key] || []).filter(review => review.issueNumber !== issue.number);
+            }
+
+            if (approved) {
+              data[category].push({
+                issueNumber: issue.number,
+                author: issue.user.login,
+                feedback,
+                url: issue.html_url,
+                publishedAt: new Date().toISOString()
+              });
+            }
+
+            const content = Buffer.from(JSON.stringify(data, null, 2) + "\n").toString("base64");
+            await github.rest.repos.createOrUpdateFileContents({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              path,
+              message: approved
+                ? "Publish approved client review #" + issue.number
+                : "Unpublish client review #" + issue.number,
+              content,
+              ...(sha ? { sha } : {})
+            });
+
+            if (approved) {
+              await github.rest.issues.removeLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                name: "review:pending"
+              }).catch(error => {
+                if (error.status !== 404) throw error;
+              });
+            }
