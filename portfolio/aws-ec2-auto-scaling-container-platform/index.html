@@ -136,6 +136,14 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 </style>
 
 <div class="proposal-page">
+<section class="paper" style="border:2px solid #1b4655">
+  <div class="section-no">PROJECT INVESTMENT</div>
+  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div><h2 style="border:0;margin:0;padding:0">Fixed Project Fee</h2><p class="muted" style="margin:5px 0 0">14 business days · Defined scope and deliverables</p></div>
+    <div style="font-size:30px;font-weight:800;color:#173b4c;white-space:nowrap">Rp15,000,000</div>
+  </div>
+</section>
+
 <header class="hero">
   <div class="eyebrow">TECHNICAL PROPOSAL · CLOUD INFRASTRUCTURE</div>
   <h1>AWS EC2 Migration to Auto Scaling Group with Zero-Downtime Blue/Green Deployment</h1>
@@ -186,7 +194,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
     <tbody>
       <tr><td><code>test</code></td><td>Run application tests</td><td>Defined by the application repository</td></tr>
       <tr><td><code>build</code></td><td>Build the image and push it to Harbor</td><td>Automatic based on branch/tag</td></tr>
-      <tr><td><code>database_migration</code></td><td>Optionally execute the image's `migrate up` command once through SSM when the service switch is true; skip when false</td><td>Conditional; failure blocks the corresponding environment deployment</td></tr>
+      <tr><td><code>migration_staging</code> / <code>migration_production</code></td><td>Read the per-service SSM switch; when enabled, acquire a lock and run <code>migrate up</code> once on one SSM-managed EC2 using the exact image digest</td><td>Conditional no-op when disabled; failure blocks the corresponding deployment</td></tr>
       <tr><td><code>staging</code></td><td>Deploy the candidate to a non-production slot and validate target health</td><td>Automatic after build</td></tr>
       <tr><td><code>production</code></td><td>Promote the same image after approval</td><td>Manual for tags <code>stable-v*</code></td></tr>
       <tr><td><code>create_ami_validate</code></td><td>Build a clean runtime AMI with Packer and validate compatibility</td><td>Required after production in the release workflow</td></tr>
