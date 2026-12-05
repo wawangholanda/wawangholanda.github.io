@@ -45,5 +45,59 @@ title: "Kubernetes & Amazon EKS Migration Proposal"
 
 <section class="paper"><div class="section">11 · DELIVERABLES</div><h2>Project Handover Package</h2><ul><li>Approved target architecture and migration plan.</li><li>Terraform source and environment configuration for agreed infrastructure.</li><li>Kubernetes platform configuration, Helm values/charts, and application manifests.</li><li>GitLab CI/CD pipeline, Argo CD GitOps configuration, application synchronization, and release/rollback operating procedure.</li><li>Autoscaling, ingress, secrets/configuration, Argo CD GitOps, and monitoring/observability configuration within scope.</li><li>Test results, cutover/rollback runbook, troubleshooting guide, and operational handover notes.</li><li>Known limitations, exclusions, and recommended next steps.</li></ul></section>
 
-<section class="paper"><div class="section">12 · CLIENT FEEDBACK</div><h2>Client Reviews &amp; Testimonials</h2><p>Have we worked together? Share your experience and feedback. It only takes a few sentences.</p><p><a href="https://github.com/wawangholanda/wawangholanda.github.io/issues/new?template=client-review.yml" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#1b4655;color:#fff;text-decoration:none;padding:11px 18px;border-radius:6px;font-weight:700">Submit a Review on GitHub</a></p><p class="small">Reviews are submitted through GitHub and publicly associated with the reviewer's GitHub account. Feedback is provided by the reviewer, not edited or written by the portfolio owner.</p></section>
+
+<section class="paper client-reviews">
+  <div class="section-no">CLIENT FEEDBACK</div>
+  <h2>Client Reviews &amp; Testimonials</h2>
+  <p>Feedback from clients who have worked on the Kubernetes and Amazon EKS project. Reviews are displayed only after the reviewer grants publication permission and the portfolio owner approves them.</p>
+  <div id="client-reviews-kubernetes-eks" class="client-review-list" aria-live="polite">
+    <p class="muted small">Loading approved reviews…</p>
+  </div>
+  <p><a href="https://github.com/wawangholanda/wawangholanda.github.io/issues/new?template=client-review.yml" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#1b4655;color:#fff;text-decoration:none;padding:11px 18px;border-radius:6px;font-weight:700">Submit a Review on GitHub</a></p>
+  <p class="muted small">Reviews are submitted through GitHub and publicly associated with the reviewer's GitHub account. Only approved reviews with publication permission appear here.</p>
+</section>
+<style>
+.client-review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.client-review-card{border:1px solid #dce6eb;border-radius:9px;padding:16px;background:#f8fbfc}
+.client-review-card blockquote{margin:0 0 12px;padding:0;border:0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.client-review-card .review-meta{font-size:12px;color:#657786}
+</style>
+<script>
+(async function(){
+  const target=document.getElementById("client-reviews-kubernetes-eks");
+  if(!target)return;
+  try{
+    const response=await fetch("{{ '/data/client-reviews.json' | relative_url }}",{cache:"no-store"});
+    if(!response.ok)throw new Error("Review data unavailable");
+    const data=await response.json();
+    const reviews=Array.isArray(data["kubernetes-eks"])?data["kubernetes-eks"]:[];
+    target.replaceChildren();
+    if(!reviews.length){
+      const empty=document.createElement("p");
+      empty.className="muted small";
+      empty.textContent="No approved reviews have been published yet.";
+      target.appendChild(empty);
+      return;
+    }
+    reviews.slice().reverse().forEach(review=>{
+      const card=document.createElement("article");
+      card.className="client-review-card";
+      const quote=document.createElement("blockquote");
+      quote.textContent=review.feedback;
+      const meta=document.createElement("div");
+      meta.className="review-meta";
+      const link=document.createElement("a");
+      link.href=review.url;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="@" + review.author + " · Verified GitHub submission";
+      meta.appendChild(link);
+      card.append(quote,meta);
+      target.appendChild(card);
+    });
+  }catch(error){
+    target.textContent="Approved reviews are temporarily unavailable.";
+  }
+})();
+</script>
 <div class="actions"><button onclick="window.print()">Print / Save as PDF</button></div></div>
