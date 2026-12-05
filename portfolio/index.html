@@ -282,6 +282,41 @@ title: "My Portfolio and Projects"
     </p>
   </div>
 
+
+  <section class="w3-container w3-padding-32" id="other-client-reviews">
+    <h2 class="w3-center">Client Reviews &amp; Testimonials · Other Projects</h2>
+    <p class="w3-center">Approved feedback for projects outside the AWS ASG and Kubernetes/EKS proposals.</p>
+    <div id="client-reviews-other" class="client-review-list" aria-live="polite"><p>Loading approved reviews…</p></div>
+    <p class="w3-center"><a href="https://github.com/wawangholanda/wawangholanda.github.io/issues/new?template=client-review.yml" target="_blank" rel="noopener noreferrer" class="w3-button w3-round portfolio-github-button">Submit a Review on GitHub</a></p>
+    <p class="w3-center w3-small">Only reviews with publication permission and manual approval are displayed.</p>
+  </section>
+  <style>
+    .client-review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px auto;max-width:1100px}
+    .client-review-card{border:1px solid #dce6eb;border-radius:9px;padding:16px;background:#fff;color:#202b37;text-align:left}
+    .client-review-card blockquote{margin:0 0 12px;padding:0;border:0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+    .client-review-card .review-meta{font-size:12px;color:#657786}
+  </style>
+  <script>
+  (async function(){
+    const target=document.getElementById("client-reviews-other");
+    try{
+      const response=await fetch("{{ '/data/client-reviews.json' | relative_url }}",{cache:"no-store"});
+      if(!response.ok)throw new Error("Review data unavailable");
+      const data=await response.json();
+      const reviews=Array.isArray(data.other)?data.other:[];
+      target.replaceChildren();
+      if(!reviews.length){const empty=document.createElement("p");empty.textContent="No approved reviews for other projects have been published yet.";target.appendChild(empty);return;}
+      reviews.slice().reverse().forEach(review=>{
+        const card=document.createElement("article");card.className="client-review-card";
+        const quote=document.createElement("blockquote");quote.textContent=review.feedback;
+        const meta=document.createElement("div");meta.className="review-meta";
+        const link=document.createElement("a");link.href=review.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="@"+review.author+" · Verified GitHub submission";
+        meta.appendChild(link);card.append(quote,meta);target.appendChild(card);
+      });
+    }catch(error){target.textContent="Approved reviews are temporarily unavailable.";}
+  })();
+  </script>
+
   <section class="w3-container w3-center portfolio-support">
     <h2 class="portfolio-support-title">Support the Project</h2>
 
