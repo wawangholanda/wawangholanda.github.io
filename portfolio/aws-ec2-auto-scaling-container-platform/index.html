@@ -139,9 +139,35 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 <section class="paper" style="border:2px solid #1b4655">
   <div class="section-no">PROJECT INVESTMENT</div>
   <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap">
-    <div><h2 style="border:0;margin:0;padding:0">Fixed Project Fee</h2><p class="muted" style="margin:5px 0 0">14 business days · Defined scope and deliverables</p></div>
-    <div style="font-size:30px;font-weight:800;color:#173b4c;white-space:nowrap">Rp15,000,000</div>
+    <div><h2 style="border:0;margin:0;padding:0">Fixed Project Fee</h2><p class="muted" style="margin:5px 0 0">14 business days · Defined scope and deliverables · Up to 1 application service</p></div>
+    <div style="font-size:30px;font-weight:800;color:#173b4c;white-space:nowrap">USD 815</div>
   </div>
+</section>
+
+<section class="paper">
+  <div class="section-no">PROJECT SCOPE AND ADDITIONAL SERVICE FEES</div>
+  <h2>Application Service Limits and Pricing</h2>
+  <p>The base project fee covers up to one application service, including its agreed staging and production deployment environments. Additional services may be added when their deployment requirements and complexity are comparable to the baseline service.</p>
+  <table>
+    <thead><tr><th>Application services</th><th>Project fee</th><th>Pricing</th></tr></thead>
+    <tbody>
+      <tr><td>1 service</td><td><strong>USD 815</strong></td><td>Base project fee</td></tr>
+      <tr><td>2 services</td><td><strong>USD 965</strong></td><td>USD 815 + USD 150 for the second service</td></tr>
+      <tr><td>3 services</td><td><strong>USD 1,115</strong></td><td>USD 815 + USD 150 for each additional service</td></tr>
+      <tr><td>4 services</td><td><strong>USD 1,265</strong></td><td>USD 815 + USD 150 for each additional service</td></tr>
+      <tr><td>5 or more services</td><td><strong>Separate proposal</strong></td><td>Architecture assessment for Kubernetes or Amazon EKS</td></tr>
+    </tbody>
+  </table>
+  <h3>Additional Service Conditions</h3>
+  <ul>
+    <li>The additional fee of USD 150 per service applies to the second, third, and fourth services when deployment complexity is comparable to the baseline service.</li>
+    <li>Services requiring specialized integrations, additional infrastructure, complex networking, or other substantial deployment work will be assessed and quoted separately.</li>
+    <li>Database/schema migration implementation and application source-code changes are not included unless explicitly agreed in writing.</li>
+    <li>Migration of supporting platforms such as Harbor Container Registry or GitLab itself is excluded and requires a separate assessment and quotation.</li>
+    <li>Projects involving five or more application services will undergo an architecture assessment to determine whether Kubernetes self-managed or Amazon EKS is appropriate. Kubernetes/EKS implementation is not included in this proposal and will be covered by a separate proposal.</li>
+    <li>Any work outside the agreed scope requires prior approval and may incur additional charges.</li>
+  </ul>
+  <div class="note"><strong>Architecture guidance:</strong> The five-service threshold is a proposal and assessment trigger, not a technical Kubernetes limit. The final platform recommendation depends on scaling requirements, high availability, independent deployments, operational maturity, and budget.</div>
 </section>
 
 <header class="hero">
