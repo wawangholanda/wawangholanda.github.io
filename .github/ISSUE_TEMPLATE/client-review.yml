@@ -5,7 +5,20 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking a moment to share your feedback. Your review will be public and associated with your GitHub account.
+        Thank you for taking a moment to share your feedback.
+        Your review is public and associated with your GitHub account.
+        It will only be displayed on the portfolio after manual approval.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project category
+      description: Select the project or service this review relates to.
+      options:
+        - AWS EC2 Auto Scaling Group
+        - Kubernetes & Amazon EKS
+        - Other Projects
+    validations:
+      required: true
   - type: textarea
     id: feedback
     attributes:
@@ -14,3 +27,11 @@ body:
       placeholder: What was it like working together?
     validations:
       required: true
+  - type: checkboxes
+    id: publication_permission
+    attributes:
+      label: Publication permission
+      description: Your review will be publicly displayed on the relevant portfolio page after approval.
+      options:
+        - label: I give permission for this feedback to be published on the portfolio.
+          required: true
