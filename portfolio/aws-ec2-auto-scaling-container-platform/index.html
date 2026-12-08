@@ -145,6 +145,10 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <div class="chips"><span>AWS EC2</span><span>Auto Scaling Group</span><span>ALB</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Harbor</span><span>SSM</span><span>Zero-Downtime Deployment</span></div>
 </header>
 
+<section class="paper">
+  <div class="warning"><strong>Pre-deployment validation status:</strong> infrastructure validation, Packer syntax, boot-reconciliation simulation, GitLab template syntax, and cross-repository deployment mocks have passed offline validation. No AWS resources have been created or changed. AWS deployment, AMI creation, and ASG operations remain disabled by default and require explicit client authorization and a controlled staging change window.</div>
+</section>
+
 <section class="paper" style="border:2px solid #1b4655">
   <div class="section-no">PROJECT INVESTMENT</div>
   <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap">
@@ -195,7 +199,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 
 <section class="paper">
   <div class="section-no">02 · CI/CD PIPELINE ARCHITECTURE</div><h2>GitLab CI/CD Workflow</h2>
-  <p>The pipeline follows the stages below. Database migration is controlled by a per-service SSM switch at `/ec2-container-platform/services/<service-name>/database-migration/enabled`, defaulting to `false`. Services without migrations (including frontend and admin) skip the migration jobs. When enabled, the pipeline acquires a Parameter Store lock and executes the same immutable image's `migrate up` command exactly once through SSM Run Command before each environment deployment; failures block that deployment. For production deployment, the new image runs in the inactive Blue/Green slot and is validated through health checks before ALB traffic is switched to it. The previous slot is retained temporarily for rollback and stopped only after active connections have drained. Once the production release succeeds, the pipeline creates a new AMI and updates the ASG configuration so replacement instances use the latest baseline.</p>
+  <p>The pipeline follows the stages below. AWS-facing jobs are protected by <code>ENABLE_AWS_DEPLOYMENT=false</code> by default and remain skipped until the client explicitly authorizes AWS use. Database migration is opt-in through the GitLab project variable <code>RUN_DATABASE_MIGRATIONS=false</code>. When enabled, the candidate application is first deployed and passes target health checks; the pipeline then runs the Compose <code>migrate</code> service exactly once on one selected SSM-managed instance before switching that environment's ALB listeners. GitLab <code>resource_group</code> serializes deployments for the same service/environment. A migration failure blocks listener promotion; database schema rollback is not automated. For production deployment, the new image runs in the inactive Blue/Green slot and is validated before traffic is switched. The old slot is explicitly deregistered from both application Target Groups and connection draining is awaited before its container and environment directory are removed. AMI creation and ASG refresh are conditional on AWS authorization and the separate bootstrap-readiness gate.</p>
 
   <div class="pipeline-flow">
     <div class="pipeline-track">
@@ -203,45 +207,45 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
       <div class="pipeline-arrow">→</div>
       <div class="pipeline-step"><b>02 · BUILD</b><span>Build the image once, tag the version, and push it to Harbor</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>03 · OPTIONAL MIGRATION</b><span>Read the SSM switch; run once when enabled, otherwise skip</span></div>
+      <div class="pipeline-step"><b>03 · STAGING</b><span>Deploy candidate, validate health, optionally migrate once, then promote staging</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>04 · STAGING</b><span>Deploy to the candidate slot and validate staging configuration</span></div>
+      <div class="pipeline-step"><b>04 · PRODUCTION</b><span>Deploy the same digest, validate health, optionally migrate once, then promote production</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>05 · PRODUCTION</b><span>Manual approval; promote the same IMAGE_REF without rebuilding</span></div>
+      <div class="pipeline-step"><b>05 · CREATE AMI</b><span>Only when AWS is enabled; build and validate the runtime AMI</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>06 · CREATE_AMI_VALIDATE</b><span>Packer builds and validates the Ubuntu runtime AMI</span></div>
+      <div class="pipeline-step"><b>06 · CONFIGURE ASG</b><span>Guarded health transition and Instance Refresh after Health TG readiness</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>07 · CONFIGURE_ASG</b><span>Create a new Launch Template version, update the ASG, then run Instance Refresh</span></div>
+      <div class="pipeline-step"><b>07 · CAPACITY</b><span>Optional manual instance-type and desired-capacity operations</span></div>
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>08 · CHANGE_I_TYPE</b><span>Select a resource profile and update the Launch Template</span></div>
+      
       <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>09 · CHANGE_DESIRED</b><span>Change ASG desired capacity through an optional manual job</span></div>
+      
     </div>
-    <div class="pipeline-caption">Read the sequence from left to right: TEST → BUILD → OPTIONAL MIGRATION → STAGING → PRODUCTION → CREATE_AMI_VALIDATE → CONFIGURE_ASG → CHANGE_I_TYPE → CHANGE_DESIRED. CHANGE_I_TYPE and CHANGE_DESIRED are optional manual jobs.</div>
+    <div class="pipeline-caption">Read the sequence from left to right: TEST → BUILD → STAGING (candidate + optional one-instance migration + promotion) → PRODUCTION (candidate + optional one-instance migration + promotion) → CREATE AMI → GUARDED ASG CONFIGURATION → OPTIONAL CAPACITY OPERATIONS. AWS stages remain skipped until explicitly enabled.</div>
   </div>
   <table>
     <thead><tr><th>Stage</th><th>Purpose</th><th>Execution</th></tr></thead>
     <tbody>
       <tr><td><code>test</code></td><td>Run application tests</td><td>Defined by the application repository</td></tr>
       <tr><td><code>build</code></td><td>Build the image and push it to Harbor</td><td>Automatic based on branch/tag</td></tr>
-      <tr><td><code>migration_staging</code> / <code>migration_production</code></td><td>Read the per-service SSM switch; when enabled, acquire a lock and run <code>migrate up</code> once on one SSM-managed EC2 using the exact image digest</td><td>Conditional no-op when disabled; failure blocks the corresponding deployment</td></tr>
-      <tr><td><code>staging</code></td><td>Deploy the candidate to a non-production slot and validate target health</td><td>Automatic after build</td></tr>
-      <tr><td><code>production</code></td><td>Promote the same image after approval</td><td>Manual for tags <code>stable-v*</code></td></tr>
-      <tr><td><code>create_ami_validate</code></td><td>Build a clean runtime AMI with Packer and validate compatibility</td><td>Required after production in the release workflow</td></tr>
-      <tr><td><code>configure_asg</code></td><td>Create a new Launch Template version, update the ASG, and perform a rolling Instance Refresh</td><td>Required after successful AMI creation</td></tr>
-      <tr><td><code>change_i_type</code></td><td>Change the instance type through a resource profile and new Launch Template version</td><td>Optional manual job</td></tr>
-      <tr><td><code>change_desired</code></td><td>Change the desired number of EC2 instances in the ASG</td><td>Optional manual job; scale-in safeguards must be completed</td></tr>
+      
+      <tr><td><code>staging</code></td><td>Deploy the candidate, validate both application Target Groups, optionally run one migration on one instance, then switch the staging ALB pair</td><td>Automatic only when <code>ENABLE_AWS_DEPLOYMENT=true</code></td></tr>
+      <tr><td><code>production</code></td><td>Deploy the same immutable digest, validate both candidate Target Groups, optionally run one migration on one instance, then switch both production ALB rules</td><td>Manual approval for tags <code>stable-v*</code>; requires AWS opt-in</td></tr>
+      <tr><td><code>create_ami_validate</code></td><td>Build a clean runtime AMI with Packer and validate compatibility</td><td>Only when AWS deployment is enabled</td></tr>
+      <tr><td><code>configure_asg</code></td><td>Create a new Launch Template version and run a guarded Instance Refresh. It verifies the ASG is attached only to the dedicated Health Target Group and every InService instance is healthy there before enabling ELB health checks.</td><td>Requires <code>ENABLE_AWS_DEPLOYMENT=true</code> and <code>ASG_BOOTSTRAP_RECONCILIATION_READY=true</code></td></tr>
+      <tr><td><code>change_i_type</code></td><td>Change the instance type through a resource profile and new Launch Template version</td><td>Optional manual job; AWS opt-in required</td></tr>
+      <tr><td><code>change_desired</code></td><td>Change the desired number of EC2 instances in the ASG</td><td>Optional manual job; AWS opt-in and scale-in safeguards required</td></tr>
     </tbody>
   </table>
   <div class="note"><strong>Separation of responsibilities:</strong> the application pipeline does not run Terraform. Terraform is executed through a separate infrastructure workflow in the application infrastructure configuration repository. Release operations such as AMI creation, Launch Template version adoption, Instance Refresh, and delegated capacity changes are performed using AWS CLI from GitLab CI/CD.</div>
   <h3>Zero-Downtime Blue/Green, Rollback, and AMI Workflow</h3>
   <ol>
-    <li>Run tests and build the image once, retaining its immutable image reference.</li><li>Before staging and production separately, read the service's SSM migration switch. If enabled, run the migration once under a Parameter Store lock; otherwise skip it. A migration failure blocks deployment.</li>
-    <li>Deploy the image to the candidate slot using staging configuration parameters from SSM Parameter Store.</li>
-    <li>After staging approval, promote the same image reference to the production candidate slot without rebuilding; the active slot continues serving traffic during validation.</li>
-    <li>Switch ALB traffic to the candidate slot only after health checks pass. Retain the previous slot for rollback, perform connection draining and graceful shutdown, then stop the old container when safe.</li>
-    <li>After the production deployment succeeds, create and validate a new runtime AMI.</li>
-    <li>Create a Launch Template version that references the new AMI, update the ASG, then run Instance Refresh with health checks and rollback.</li>
+    <li>Run application tests and build the image once, retaining its immutable sha256 digest.</li>
+    <li>Deploy the candidate to staging, validate both application Target Groups, and optionally run the Compose migration service once on one SSM-managed instance when <code>RUN_DATABASE_MIGRATIONS=true</code>; only then promote staging routing.</li>
+    <li>After production approval, deploy the same digest with production configuration, validate both candidate Target Groups, and optionally run the production migration once on one instance before switching production listeners.</li>
+    <li>Switch Public and Internal production listeners together only after readiness succeeds. Retain the old slot for rollback, explicitly deregister it from both old-slot Target Groups, wait for draining, then remove its container and environment directory.</li>
+    <li>After production succeeds, create and validate a runtime AMI only when AWS deployment is explicitly enabled.</li>
+    <li>Update the Launch Template and perform Instance Refresh only after the dedicated Health Target Group is healthy for every InService instance and the bootstrap-readiness gate is approved.</li>
   </ol>
   <div class="warning"><strong>Implementation note:</strong> The AMI is an optimization to accelerate instance launches, not the source of truth for the application version. Deployment to active EC2 instances does not wait for AMI creation. New instances must still be able to reconcile with the latest deployment state.</div>
   <div class="note"><strong>Zero-downtime objective:</strong> the slot transition is designed to avoid service interruption by keeping the active slot healthy until the candidate slot is ready and traffic has been switched successfully. Actual results depend on application readiness, database/API compatibility, user sessions, long-lived connections, temporary capacity, health checks, and ALB/draining configuration. Zero downtime is considered achieved only after validation through agreed load tests and release scenarios.</div>
@@ -259,21 +263,26 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
       <tr><td><code>runtime/health-check-path</code></td><td>Application readiness endpoint probed by the Health Agent</td><td><code>/healthz</code></td></tr>
       <tr><td><code>runtime/health-agent-port</code></td><td>Dedicated Health Agent listener port</td><td>9000</td></tr>
       <tr><td><code>runtime/health-agent-path</code></td><td>Health Target Group readiness endpoint</td><td><code>/health/ready</code></td></tr>
+      <tr><td><code>runtime/public-blue-target-group-arn</code> / <code>runtime/public-green-target-group-arn</code></td><td>Public Blue/Green application Target Group ARNs</td><td>Terraform output</td></tr>
+      <tr><td><code>runtime/internal-blue-target-group-arn</code> / <code>runtime/internal-green-target-group-arn</code></td><td>Internal Blue/Green application Target Group ARNs</td><td>Terraform output</td></tr>
+      <tr><td><code>runtime/health-target-group-arn</code></td><td>Dedicated Health Target Group attached to the ASG</td><td>Terraform output</td></tr>
+      <tr><td><code>runtime/registry-auth</code></td><td>Harbor robot username/password JSON; stored as SecureString and provisioned separately</td><td>SecureString</td></tr>
+      <tr><td><code>deployment/state</code></td><td>Atomic production state: schema version, active slot, immutable image digest, release version, and update time</td><td>Terraform initializes; CI/CD updates after paired production routing is verified</td></tr>
     </tbody>
   </table>
   <div class="architecture">
     <div class="arch-row">
       <div class="arch-node"><b>Terraform</b><span>Creates Target Groups, security-group rules, and runtime SSM parameters from the same inputs</span></div>
-      <div class="arch-node"><b>SSM Parameter Store</b><span>Stores service-specific ports and health paths as non-secret String parameters</span></div>
-      <div class="arch-node"><b>EC2 deployment</b><span>Reads SSM before starting the candidate container and renders the Health Agent environment</span></div>
+      <div class="arch-node"><b>SSM Parameter Store</b><span>Stores runtime ports and Target Group ARNs as String parameters; app env and Harbor robot credentials use SecureString, while deployment/state is one atomic JSON String</span></div>
+      <div class="arch-node"><b>EC2 deployment</b><span>Boot reconciler reads deployment/state and runtime SSM, starts the active production slot, and renders the Health Agent environment</span></div>
     </div>
     <div class="arch-arrow">↓</div>
     <div class="arch-row">
       <div class="arch-node"><b>Docker Compose</b><span>Maps the selected host port to the configured container port using environment interpolation</span></div>
-      <div class="arch-node"><b>Health Agent</b><span>Checks only the active Blue/Green slot using the same SSM configuration</span></div>
+      <div class="arch-node"><b>Health Agent</b><span>Checks only the active production slot using the same SSM configuration</span></div>
     </div>
   </div>
-  <div class="note"><strong>Ownership:</strong> Terraform is the source of truth for these runtime parameters. Update Terraform inputs and apply the Target Group/security-group changes before deploying with new port values. GitLab CI does not define application-specific ports; the EC2 instance profile reads the service's <code>runtime/*</code> parameters.</div>
+  <div class="note"><strong>Ownership:</strong> Terraform owns non-secret runtime values and Target Group ARNs; the operator provisions <code>runtime/registry-auth</code> as SecureString. Terraform initializes <code>deployment/state</code>, then CI/CD owns updates after both production ALB rules are verified. The EC2 instance profile reads <code>runtime/*</code> and <code>deployment/state</code>.</div>
 </section>
 
 <section class="paper">
@@ -332,7 +341,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
       </div>
     </div>
 
-    <div class="aws-shared-target-note"><b>ALL FIVE TARGET GROUPS ARE ATTACHED TO THE SAME EC2 FLEET</b><span>Each ASG instance is registered in four application Target Groups and one dedicated Health Target Group. User traffic flows only through the four application Target Groups; the fifth Target Group is reserved for ALB health monitoring of the active-slot Health Agent.</span></div>
+    <div class="aws-shared-target-note"><b>FIVE TARGET GROUPS COVER THE SAME EC2 FLEET WITH SEPARATE OWNERSHIP</b><span>The ASG attaches instances only to the dedicated Health Target Group. The boot reconciler and deployment agent register instances separately in the four application Target Groups. User traffic flows only through the four application Target Groups; the Health Target Group monitors the active-production Health Agent.</span></div>
 
     <div class="aws-traffic-title">B. COMPUTE LAYER · MANAGED BY A SINGLE ASG</div>
     <div class="aws-asg">
@@ -342,19 +351,19 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
         <div class="aws-ec2"><b>EC2 INSTANCE 2</b><span>Docker Engine</span><span class="aws-slot">Blue Container</span><span class="aws-slot">Green Container</span><span>SSM Agent · IAM Instance Profile</span></div>
         <div class="aws-ec2"><b>EC2 INSTANCE N</b><span>Additional EC2 instances during scale-out or instance replacement</span><span class="aws-slot">Blue Container</span><span class="aws-slot">Green Container</span></div>
       </div>
-      <div class="aws-asg-footnote">Target Group ↔ EC2 relationship: the ASG registers instances with all four application Target Groups plus the dedicated Health Target Group; the ALB forwards user requests only to healthy application targets in the selected application Target Group.</div>
+      <div class="aws-asg-footnote">Target Group ↔ EC2 relationship: the ASG manages membership in the dedicated Health Target Group only; boot/deployment agents register instances in the four application Target Groups. The ALBs forward user requests only to healthy application targets in the selected application Target Group.</div>
     </div>
 
     <div class="aws-traffic-title">C. SUPPORTING SERVICES · MANAGEMENT RELATIONSHIPS, NOT TRAFFIC PATHS</div>
     <div class="aws-support-grid">
       <div class="aws-support"><b>GitLab Runner</b><span><em>→ SSM Run Command</em><br/>Sends deployment commands to EC2; AWS CLI is used for ALB and ASG operations.</span></div>
-      <div class="aws-support"><b>SSM Parameter Store</b><span><em>→ read by EC2</em><br/>Provides staging and production configuration as SecureString parameters.</span></div>
+      <div class="aws-support"><b>SSM Parameter Store</b><span><em>→ read by EC2</em><br/>Provides runtime configuration and atomic deployment state as String parameters, plus staging/production environment and Harbor registry credentials as SecureString.</span></div>
       <div class="aws-support"><b>Harbor Registry</b><span><em>→ image pulled by EC2</em><br/>Stores container images used during deployment.</span></div>
       <div class="aws-support"><b>Launch Template + AMI</b><span><em>→ used by ASG</em><br/>Defines EC2 launch configuration and the runtime baseline.</span></div>
       <div class="aws-support"><b>Terraform</b><span><em>→ provisions AWS foundations</em><br/>VPC, subnets, security groups, IAM, ALBs, Target Groups, Launch Template, and ASG.</span></div>
       <div class="aws-support"><b>Amazon CloudWatch</b><span><em>→ metrics and alarms feed scaling policies</em><br/>Provides monitoring and scaling signals according to the configured policies.</span></div>
     </div>
-    <div class="aws-support-note">Relationship summary: Users → ALB → Target Group → EC2/container. The ASG manages EC2 instances and their Target Group registrations. Supporting services provide configuration, images, provisioning, and operational signals.</div>
+    <div class="aws-support-note">Relationship summary: Users → ALB → application Target Group → EC2/container. The ASG manages EC2 lifecycle and dedicated Health Target Group membership; boot/deployment agents manage the four application Target Group registrations. Supporting services provide configuration, images, provisioning, and operational signals.</div>
   </div>
   <h3>Blue/Green Slot Behavior for Zero-Downtime Deployment</h3>
   <ul>
@@ -362,7 +371,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
     <li>Slots are not permanently assigned to staging or production. One slot serves production while the other can act as the staging candidate.</li>
     <li>After approval, the same image is promoted to production by replacing the staging configuration with production configuration on the candidate slot.</li>
     <li>Health checks in each Target Group determine whether a slot is ready to receive traffic; ALB listeners/rules are switched only after all agreed readiness checks pass.</li>
-    <li>During the transition, the old slot remains running. The ALB performs deregistration and connection draining before the old container is stopped.</li>
+    <li>During the transition, the old slot remains running. The deployment pipeline explicitly deregisters the old slot from both application Target Groups and waits for ALB draining before removing the old container and its environment directory.</li>
     <li>If post-switch validation fails, the pipeline restores the listener/routing to the previous slot while it is still retained.</li>
     <li>Public and internal Target Groups are separate resources. The same EC2 instance can be registered in Target Groups associated with both ALBs.</li>
     <li>The previous production slot must be retained until the promotion is confirmed safe and rollback is no longer required.</li>
@@ -385,13 +394,13 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <h3>3. AMI and Launch Template Preparation</h3>
   <ul class="scope-list"><li>Prepare an Ubuntu-based runtime AMI compatible with the workload architecture.</li><li>Install Docker Engine, Docker Compose, AWS CLI, SSM Agent, and required bootstrap components.</li><li>Configure the IAM instance profile using the principle of least privilege.</li><li>Create and validate the Launch Template and its versioning process.</li><li>Ensure the AMI does not contain secrets, environment files, or running application containers.</li></ul>
   <h3>4. Auto Scaling Group Implementation</h3>
-  <ul class="scope-list"><li>Create or adapt the ASG using the Launch Template.</li><li>Set minimum, desired, and maximum capacity based on agreed requirements.</li><li>Attach the four application Target Groups and the dedicated Health Target Group to the ASG.</li><li>Configure health checks, grace periods, warm-up, and instance replacement behavior.</li><li>Test instance launch, scale-out, scale-in, and replacement of unhealthy EC2 instances.</li></ul>
+  <ul class="scope-list"><li>Create or adapt the ASG using the Launch Template.</li><li>Set minimum, desired, and maximum capacity based on agreed requirements.</li><li>Attach only the dedicated Health Target Group to the ASG; boot/deployment agents register EC2 instances in the four application Target Groups.</li><li>Configure health checks, grace periods, warm-up, and instance replacement behavior.</li><li>Test instance launch, scale-out, scale-in, and replacement of unhealthy EC2 instances.</li></ul>
   <h3>5. Load Balancer and Traffic Integration for Zero Downtime</h3>
   <ul class="scope-list"><li>Configure public listeners for staging and production.</li><li>Configure the internal ALB in private subnets for authorized VPC clients.</li><li>Validate Blue/Green routing and traffic weights according to agreed rules.</li><li>Validate ports, protocols, health check endpoints, and target health status.</li><li>Implement deregistration delay, connection draining, graceful shutdown, and old-slot retention based on application characteristics.</li><li>Test ALB listener/rule switching to the candidate slot and rollback to the previous slot.</li></ul>
   <h3>6. Auto Scaling Policy Configuration</h3>
   <ul class="scope-list"><li>Select CloudWatch metrics relevant to the application's workload pattern.</li><li>Configure the agreed scaling policy, such as target tracking.</li><li>Define target metrics, instance warm-up, cooldown, and scale-in protection.</li><li>Test capacity scale-out and scale-in using representative scenarios.</li><li>Document policy parameters and adjustment procedures.</li></ul>
   <h3>7. GitLab CI/CD Automation</h3>
-  <ul class="scope-list"><li>Integrate the reusable pipeline template from the platform repository.</li><li>Configure testing, one-time image build, tagging, and push to Harbor.</li><li>Implement staging deployment and production promotion using the same image reference.</li><li>Integrate AWS CLI and SSM Run Command for EC2 deployment.</li><li>Provide optional, per-service/per-environment database migration orchestration through SSM configuration, single execution, concurrency protection, and fail-closed deployment gating.</li><li>Securely retrieve environment configuration from SSM Parameter Store.</li><li>Keep database migration disabled by default; when enabled, execute once before the relevant environment deployment and block deployment on failure.</li><li>Automate AMI creation and validation using Packer.</li><li>Automate Launch Template versioning, ASG updates, and Instance Refresh.</li><li>Provide manual jobs for instance profile and desired capacity changes, subject to implementation constraints.</li></ul>
+  <ul class="scope-list"><li>Integrate the reusable pipeline template from the platform repository.</li><li>Configure testing, one-time image build, tagging, and push to Harbor.</li><li>Implement staging deployment and production promotion using the same image reference.</li><li>Integrate AWS CLI and SSM Run Command for EC2 deployment.</li><li>Provide opt-in database migration orchestration using <code>RUN_DATABASE_MIGRATIONS=false</code> by default; when enabled, run the Compose migration service once on one SSM-managed instance after candidate readiness and before listener promotion. GitLab resource groups serialize deployments for the same service/environment.</li><li>Securely retrieve environment configuration from SSM Parameter Store.</li><li>Keep database migration disabled by default; when enabled, execute once before the relevant environment listener promotion and block promotion on failure.</li><li>Automate AMI creation and validation using Packer.</li><li>Automate Launch Template versioning, ASG updates, and Instance Refresh.</li><li>Provide manual jobs for instance profile and desired capacity changes, subject to implementation constraints.</li></ul>
   <h3>8. Zero-Downtime Testing and Migration Validation</h3>
   <ul class="scope-list"><li>Complete internal testing before the joint client validation session.</li><li>Conduct deployment testing together with the client in the agreed staging or test environment; demonstrate the deployment workflow and allow the client to observe or execute the agreed steps using authorized access.</li><li>Test EC2 provisioning, bootstrap, SSM connectivity, and container readiness.</li><li>Test Target Group registration, health checks, routing, and slot switching.</li><li>Test Blue/Green deployment, pre-switch health checks, ALB traffic switching, connection draining, and rollback procedures.</li><li>Run continuous request tests during deployment to measure errors, connection failures, and service interruption.</li><li>Test Instance Refresh, instance replacement, and scaling behavior.</li><li>Review test evidence and results with the client, record findings, and resolve in-scope issues.</li></ul>
   <h3>9. Documentation and Handover</h3>
@@ -457,7 +466,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
   <h3>Client Prerequisites</h3>
   <ul><li>Provide AWS access with agreed permissions for assessment and implementation.</li><li>Provide access to GitLab, runners, Harbor/container registry, and related repositories.</li><li>Provide application deployment information, environment configuration, and technical contacts.</li><li>Provide a maintenance schedule and approval for production migration activities.</li><li>Identify data dependencies and persistent storage before migration.</li></ul>
   <h3>Out of Scope</h3>
-  <ul><li>AWS services, third-party licenses, and registry services are not included in this implementation engagement.</li><li>Application feature development, source-code refactoring, and unrelated application bug fixes.</li><li>Database schema design/redesign, data migration or transfer, and destructive schema changes remain excluded unless separately agreed. The platform only orchestrates the application's existing `migrate up` command when the per-service SSM switch is enabled; migration implementation, backups, schema verification, and backward-compatible Expand/Contract design remain the application team's responsibility.</li><li>Major network redesign, account restructuring, or cross-region disaster recovery.</li><li>Development of a new monitoring platform beyond the integrations already available.</li><li>Managed operations, ongoing on-call coverage, and 24×7 support after handover; these can be provided under a separate paid support agreement.</li></ul>
+  <ul><li>AWS services, third-party licenses, and registry services are not included in this implementation engagement.</li><li>Application feature development, source-code refactoring, and unrelated application bug fixes.</li><li>Database schema design/redesign, data migration or transfer, and destructive schema changes remain excluded unless separately agreed. The platform only orchestrates the application's existing Compose <code>migrate</code> service when the GitLab variable <code>RUN_DATABASE_MIGRATIONS=true</code>; migration implementation, backups, schema verification, idempotency, and backward-compatible Expand/Contract design remain the application team's responsibility. Migration execution is not automatically rolled back.</li><li>Major network redesign, account restructuring, or cross-region disaster recovery.</li><li>Development of a new monitoring platform beyond the integrations already available.</li><li>Managed operations, ongoing on-call coverage, and 24×7 support after handover; these can be provided under a separate paid support agreement.</li></ul>
   <h3>7-Day Post-Acceptance Warranty and Change Requests</h3>
   <p>A complimentary 7-calendar-day warranty begins after all agreed implementation and acceptance tests have been successfully completed, the joint client validation session has taken place, and the client has formally accepted the deliverables in writing. Deployment trials, testing iterations, failure simulations, rollback validation, and corrective work required to meet the agreed acceptance criteria are part of the implementation scope and do not consume the warranty period. During the warranty period, defects directly attributable to the delivered implementation will be corrected at no additional cost. New requirements, application changes, third-party service outages, and client-side infrastructure or configuration changes are excluded. The warranty period runs from formal acceptance whether or not the client performs a subsequent production deployment. After the 7-day period, further technical support, maintenance, managed operations, and 24×7 support are available under a separate paid agreement.</p>
 </section>
