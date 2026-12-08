@@ -216,10 +216,6 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
       <div class="pipeline-step"><b>06 · CONFIGURE ASG</b><span>Guarded health transition and Instance Refresh after Health TG readiness</span></div>
       <div class="pipeline-arrow">→</div>
       <div class="pipeline-step"><b>07 · CAPACITY</b><span>Optional manual instance-type and desired-capacity operations</span></div>
-      <div class="pipeline-arrow">→</div>
-      
-      <div class="pipeline-arrow">→</div>
-      
     </div>
     <div class="pipeline-caption">Read the sequence from left to right: TEST → BUILD → STAGING (candidate + optional one-instance migration + promotion) → PRODUCTION (candidate + optional one-instance migration + promotion) → CREATE AMI → GUARDED ASG CONFIGURATION → OPTIONAL CAPACITY OPERATIONS. AWS stages remain skipped until explicitly enabled.</div>
   </div>
