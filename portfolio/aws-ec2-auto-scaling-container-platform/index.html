@@ -40,6 +40,16 @@ title: "AWS Container Platform with Auto Scaling & Zero-Downtime Deployment"
 .proposal-page .arch-arrow{display:flex;align-items:center;justify-content:center;color:#6c8795;font-size:20px;font-weight:700}
 .proposal-page .arch-lane-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#249565;font-weight:800;margin:18px 0 7px}
 .proposal-page .arch-ops{border:1px dashed #9dbbc8;border-radius:9px;padding:11px;text-align:center;color:#405c69;font-size:12px;background:#f7fafb;margin-top:12px}
+.proposal-page .arch-bluegreen{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:stretch;gap:10px}
+.proposal-page .arch-bluegreen .arch-node{padding:18px 12px}
+.proposal-page .arch-bluegreen .arch-node small{display:block;margin-top:9px;color:#536b78;font-size:11px}
+.proposal-page .arch-blue{background:#eef4ff;border-color:#9bb6e8}
+.proposal-page .arch-blue strong{color:#244b83}
+.proposal-page .arch-green{background:#edf8f1;border-color:#9bcbaa}
+.proposal-page .arch-green strong{color:#23663b}
+.proposal-page .arch-switch{display:flex;align-items:center;justify-content:center;color:#39835a;font-size:27px;font-weight:800}
+@media(max-width:650px){.proposal-page .arch-bluegreen{grid-template-columns:1fr;gap:6px}.proposal-page .arch-switch{height:22px;transform:rotate(90deg)}}
+
 @media(max-width:650px){.proposal-page .arch-lane{grid-template-columns:1fr;gap:5px}.proposal-page .arch-arrow{transform:rotate(90deg);height:20px}.proposal-page .arch-diagram{padding:16px}}
 .proposal-page .k8s-proposal-link{display:inline-block;background:#caff35;color:#14202b!important;font-weight:800;text-decoration:none;padding:7px 11px;border-radius:6px;border:1px solid #a9d91f}
 .proposal-page .k8s-proposal-link:hover{background:#baff00}
@@ -128,26 +138,26 @@ title: "AWS Container Platform with Auto Scaling & Zero-Downtime Deployment"
   <div class="section-no">02 · SOLUTION OVERVIEW</div><h2>Proposed Solution</h2>
   <p>The solution combines four capability areas. The detailed design is finalized during the assessment phase and reviewed with the client before implementation.</p>
 
-  <div class="arch-diagram" role="img" aria-label="High-level architecture showing application users flowing through a load balancer to containerized workloads on an EC2 Auto Scaling platform; a CI/CD pipeline publishes images to a container registry and deploys releases; operations monitoring observes the platform.">
-    <div class="arch-title">High-Level Platform Architecture</div>
-    <p class="arch-subtitle">A simplified view of application traffic, container delivery, and platform operations.</p>
-    <div class="arch-lane-label">Application traffic</div>
+  <div class="arch-diagram" role="img" aria-label="Simplified AWS container platform architecture: users access applications through public or internal load balancers, which route traffic to the active Blue or Green container environment running on EC2 Auto Scaling. The inactive environment is prepared and health-validated before traffic is switched.">
+    <div class="arch-title">Simplified Container Platform Architecture</div>
+    <p class="arch-subtitle">Application traffic is routed to the active environment; the next release is prepared and validated separately before promotion.</p>
+
     <div class="arch-lane">
-      <div class="arch-node"><strong>Application Users</strong><span>Web and API requests</span></div>
+      <div class="arch-node"><strong>Application Users</strong><span>External and internal requests</span></div>
       <div class="arch-arrow" aria-hidden="true">→</div>
-      <div class="arch-node primary"><strong>Load Balancing</strong><span>Routes requests to healthy workloads</span></div>
+      <div class="arch-node primary"><strong>Load Balancers</strong><span>Public ALB and Internal ALB</span></div>
       <div class="arch-arrow" aria-hidden="true">→</div>
-      <div class="arch-node runtime"><strong>Container Platform</strong><span>Docker workloads on scalable EC2 capacity</span></div>
+      <div class="arch-node runtime"><strong>EC2 Auto Scaling</strong><span>Scalable capacity for container workloads</span></div>
     </div>
-    <div class="arch-lane-label">Application delivery</div>
-    <div class="arch-lane">
-      <div class="arch-node"><strong>Source &amp; CI/CD</strong><span>Build and release automation</span></div>
-      <div class="arch-arrow" aria-hidden="true">→</div>
-      <div class="arch-node primary"><strong>Container Registry</strong><span>Versioned application images</span></div>
-      <div class="arch-arrow" aria-hidden="true">→</div>
-      <div class="arch-node runtime"><strong>Controlled Deployment</strong><span>Validated application releases</span></div>
+
+    <div class="arch-lane-label">Blue / Green application environments</div>
+    <div class="arch-bluegreen">
+      <div class="arch-node arch-blue"><strong>Blue Environment</strong><span>Currently serving traffic</span><small>Containerized application</small></div>
+      <div class="arch-switch" aria-hidden="true">⇄</div>
+      <div class="arch-node arch-green"><strong>Green Environment</strong><span>New release prepared and health-validated</span><small>Containerized application</small></div>
     </div>
-    <div class="arch-ops"><strong>Platform Operations</strong> · Auto Scaling · Health Monitoring · Logging &amp; Observability</div>
+    <div class="arch-ops"><strong>Controlled traffic switch</strong> · Promote the validated environment · Roll back to the previous healthy environment when required</div>
+    <p class="arch-subtitle" style="margin:14px 0 0">Container images are built and published through the agreed delivery tooling. Detailed pipeline stages and implementation workflows are intentionally not shown in this proposal.</p>
   </div>
   <div class="grid2">
     <div class="tile"><h3>Application Delivery</h3><p>Standardized container packaging and a repeatable build-and-release process using the agreed source control and container registry services.</p></div>
