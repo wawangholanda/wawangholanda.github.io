@@ -18,14 +18,6 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 .proposal-page .meta-grid,.proposal-page .grid2,.proposal-page .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .proposal-page .meta,.proposal-page .tile,.proposal-page .step{border:1px solid #dce6eb;border-radius:9px;padding:15px;background:#f8fbfc}
 .proposal-page .meta small,.proposal-page .step small{display:block;color:#637786;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:5px}
-.proposal-page .architecture{background:#101c2b;border-radius:12px;padding:18px;color:#f2f7fa;overflow:hidden}
-.proposal-page .arch-row{display:flex;justify-content:center;align-items:stretch;gap:10px;flex-wrap:wrap}
-.proposal-page .arch-node{flex:1 1 145px;max-width:280px;border:1px solid #456173;border-radius:8px;padding:12px;text-align:center;background:#1a3042}
-.proposal-page .arch-node b{display:block;color:#a9f18a;margin-bottom:5px}
-.proposal-page .arch-node span{font-size:12px;line-height:1.5;color:#e0eaf0;display:block}
-.proposal-page .arch-arrow{text-align:center;color:#a9f18a;font-size:20px;line-height:1.5}
-.proposal-page .arch-band{border:1px dashed #5a7b8b;border-radius:10px;padding:13px;margin:8px 0}
-.proposal-page .arch-band>strong{display:block;text-align:center;color:#a9f18a;margin-bottom:10px}
 .proposal-page .note{border-left:4px solid #2e9b69;background:#eef8f2;padding:13px 16px;margin:15px 0}
 .proposal-page .warning{border-left:4px solid #e3a72e;background:#fff8e8;padding:13px 16px;margin:15px 0}
 .proposal-page table{width:100%;border-collapse:collapse;margin:13px 0}
@@ -35,9 +27,8 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 .proposal-page .actions{text-align:center;margin:24px 0}
 .proposal-page .print-btn{background:#caff35;color:#111;border:0;border-radius:7px;padding:12px 20px;font-weight:700;cursor:pointer}
 .proposal-page .small{font-size:12px}
-.proposal-page .scope-list li{margin:5px 0}
-.proposal-page .k8s-proposal-link{display:inline-block;background:#caff35;color:#14202b!important;font-weight:800;text-decoration:none;padding:7px 11px;border-radius:6px;border:1px solid #a9d91f;box-shadow:0 2px 0 rgba(0,0,0,.12);transition:transform .15s ease,box-shadow .15s ease}
-.proposal-page .k8s-proposal-link:hover{background:#baff00;transform:translateY(-1px);box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.proposal-page .k8s-proposal-link{display:inline-block;background:#caff35;color:#14202b!important;font-weight:800;text-decoration:none;padding:7px 11px;border-radius:6px;border:1px solid #a9d91f}
+.proposal-page .k8s-proposal-link:hover{background:#baff00}
 @media(max-width:700px){.proposal-page{margin:12px auto 35px}.proposal-page .hero{padding:28px 20px}.proposal-page h1{font-size:27px}.proposal-page .paper{padding:21px 17px}.proposal-page .meta-grid,.proposal-page .grid2,.proposal-page .timeline{grid-template-columns:1fr}}
 @media print{
  @page{size:A4;margin:13mm}
@@ -50,103 +41,26 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
  .proposal-page h1{font-size:24pt}
  .proposal-page .paper{box-shadow:none;border:1px solid #d8e0e5;border-radius:0;padding:16px 18px;margin:10px 0;break-inside:auto}
  .proposal-page h2,.proposal-page h3{break-after:avoid}
- .proposal-page .tile,.proposal-page .meta,.proposal-page .arch-node,.proposal-page .note,.proposal-page .warning{break-inside:avoid}
- .proposal-page .architecture{break-inside:avoid}
+ .proposal-page .tile,.proposal-page .meta,.proposal-page .note,.proposal-page .warning{break-inside:avoid}
  .proposal-page a{color:inherit;text-decoration:none}
  .proposal-page tr{break-inside:avoid}
- .proposal-page .page-break{break-before:page}
 }
-
-/* Linear pipeline: each stage is connected by a clearly visible arrow */
-.proposal-page .pipeline-flow{background:#101c2b;border-radius:12px;padding:18px;color:#f2f7fa;overflow-x:auto}
-.proposal-page .pipeline-track{display:flex;align-items:stretch;gap:7px;min-width:980px}
-.proposal-page .pipeline-step{flex:1 0 105px;min-width:0;background:#1a3042;border:1px solid #456173;border-radius:9px;padding:13px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.proposal-page .pipeline-step b{display:block;color:#a9f18a;font-size:12px;overflow-wrap:anywhere;margin-bottom:7px}
-.proposal-page .pipeline-step span{display:block;color:#e0eaf0;font-size:11px;line-height:1.45}
-.proposal-page .pipeline-arrow{flex:0 0 20px;display:flex;align-items:center;justify-content:center;color:#a9f18a;font-size:25px;font-weight:800}
-.proposal-page .pipeline-caption{color:#c5d5df;font-size:12px;text-align:center;margin-top:12px}
-/* Infrastructure diagram: access paths, ALBs, Target Groups, ASG, and supporting services */
-.proposal-page .aws-diagram{background:#101c2b;border-radius:12px;padding:20px;color:#f2f7fa;overflow:hidden}
-.proposal-page .aws-diagram-legend{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:18px;color:#d9e7f0;font-size:11px}
-.proposal-page .aws-diagram-legend span{display:flex;align-items:center;gap:7px}
-.proposal-page .legend-solid{display:inline-block;width:24px;border-top:3px solid #a9f18a}
-.proposal-page .legend-dashed{display:inline-block;width:24px;border-top:2px dashed #85bde0}
-.proposal-page .aws-traffic-title{text-align:center;color:#a9f18a;font-size:12px;font-weight:800;letter-spacing:.05em;margin:18px 0 12px}
-.proposal-page .aws-lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.proposal-page .aws-lane{border:1px solid #496276;border-radius:12px;padding:13px;min-width:0;background:#142638}
-.proposal-page .public-lane{border-top:3px solid #53b4dc}
-.proposal-page .private-lane{border-top:3px solid #b79be8}
-.proposal-page .aws-lane-heading{text-align:center;font-size:12px;font-weight:800;letter-spacing:.07em;margin-bottom:12px;color:#dce8ef}
-.proposal-page .aws-flow-node,.proposal-page .aws-tg-group{border-radius:9px;padding:12px;text-align:center;min-width:0}
-.proposal-page .aws-client{background:#1b3043;border:1px solid #526b80}
-.proposal-page .aws-flow-node b,.proposal-page .aws-flow-node span{display:block}
-.proposal-page .aws-flow-node span,.proposal-page .aws-tg span{font-size:11px;line-height:1.45;color:#e0eaf0}
-.proposal-page .aws-lb{border:2px solid #53b4dc;background:#173c51}
-.proposal-page .aws-lb.public b{color:#80d8ff}
-.proposal-page .aws-lb.private{border-color:#b79be8;background:#302747}
-.proposal-page .aws-lb.private b{color:#d7c2ff}
-.proposal-page .aws-connector{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;text-align:center;color:#a9f18a}
-.proposal-page .aws-connector b{font-size:25px;line-height:1.05}
-.proposal-page .aws-connector span{font-size:10px;line-height:1.35;color:#d8e5ed;max-width:280px}
-.proposal-page .aws-tg-group{border:1px solid #638094;background:#1b2d40}
-.proposal-page .aws-tg-group>strong{display:block;text-align:center;font-size:11px;margin-bottom:9px;color:#f2f7fa}
-.proposal-page .aws-tg-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.proposal-page .aws-tg{background:#263c50;border:1px solid #638094;border-radius:8px;padding:10px 6px}
-.proposal-page .aws-tg b{display:block;color:#a9f18a;font-size:11px;margin-bottom:5px}
-.proposal-page .connector-to-compute{min-height:62px}
-.proposal-page .aws-shared-target-note{max-width:780px;margin:16px auto 20px;padding:12px 16px;border:1px dashed #a9f18a;border-radius:9px;text-align:center;background:#1a302d}
-.proposal-page .aws-shared-target-note b,.proposal-page .aws-shared-target-note span{display:block}
-.proposal-page .aws-shared-target-note b{font-size:12px;color:#a9f18a;margin-bottom:5px}
-.proposal-page .aws-shared-target-note span{font-size:11px;line-height:1.5;color:#e0eaf0}
-.proposal-page .aws-asg{border:2px solid #a9f18a;background:#1b3a35;border-radius:12px;padding:15px}
-.proposal-page .aws-asg-heading{text-align:center;margin-bottom:12px}
-.proposal-page .aws-asg-heading b,.proposal-page .aws-asg-heading span{display:block}
-.proposal-page .aws-asg-heading b{color:#a9f18a;font-size:16px}
-.proposal-page .aws-asg-heading span{font-size:11px;color:#e0eaf0;margin-top:4px}
-.proposal-page .aws-ec2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.proposal-page .aws-ec2{border-radius:9px;padding:13px;text-align:center;min-width:0;background:#1b3043;border:1px solid #526b80}
-.proposal-page .aws-ec2 b{display:block;color:#a9f18a;margin-bottom:6px}
-.proposal-page .aws-ec2 span{display:block;font-size:11px;line-height:1.45;color:#e0eaf0}
-.proposal-page .aws-slot{display:inline-block!important;margin:5px 2px 0;padding:5px 8px;border-radius:5px;background:#29465b;color:#fff!important;font-size:10px!important}
-.proposal-page .aws-asg-footnote{text-align:center;border-top:1px solid #587465;padding-top:10px;margin-top:12px;color:#e0eaf0;font-size:11px;line-height:1.5}
-.proposal-page .aws-support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.proposal-page .aws-support{border-radius:9px;padding:13px;text-align:left;min-width:0;background:#202d3b;border:1px dashed #85bde0}
-.proposal-page .aws-support b{display:block;color:#d9e7f0;font-size:12px;margin-bottom:6px}
-.proposal-page .aws-support span{display:block;color:#e0eaf0;font-size:11px;line-height:1.5}
-.proposal-page .aws-support em{font-style:normal;color:#9ed7ff;font-weight:700}
-.proposal-page .aws-support-note{text-align:center;color:#c5d5df;font-size:11px;line-height:1.5;margin-top:12px}
-@media(max-width:760px){
- .proposal-page .pipeline-flow{padding:12px;overflow:visible}
- .proposal-page .pipeline-track{min-width:0;display:flex;flex-direction:column;gap:5px}
- .proposal-page .pipeline-step{flex:none;width:100%;box-sizing:border-box}
- .proposal-page .pipeline-arrow{flex:none;min-height:19px;transform:rotate(90deg)}
- .proposal-page .aws-lanes{grid-template-columns:1fr}
- .proposal-page .aws-ec2-grid,.proposal-page .aws-support-grid{grid-template-columns:1fr}
-}
-@media print{
- .proposal-page .pipeline-flow{break-inside:avoid}
- /* Preserve the desktop composition in PDF; do not collapse the diagram into one column. */
- .proposal-page .aws-diagram{break-inside:auto;overflow:visible}
- .proposal-page .aws-lanes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
- .proposal-page .aws-ec2-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
- .proposal-page .aws-support-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
- .proposal-page .aws-lane,
- .proposal-page .aws-asg,
- .proposal-page .aws-support{break-inside:avoid}
-}
-
+.client-review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
+.client-review-card{border:1px solid #dce6eb;border-radius:9px;padding:16px;background:#f8fbfc}
+.client-review-card blockquote{margin:0 0 12px;padding:0;border:0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.client-review-card .review-meta{font-size:12px;color:#657786}
 </style>
 
 <div class="proposal-page">
 <header class="hero">
   <div class="eyebrow">TECHNICAL PROPOSAL · CLOUD INFRASTRUCTURE</div>
   <h1>AWS EC2 Migration to Auto Scaling Group with Zero-Downtime Blue/Green Deployment</h1>
-  <p class="lead">A migration plan from individually managed EC2 instances to a standardized, scalable container deployment platform, using Zero-Downtime Blue/Green Deployment through ALB, health checks, graceful connection draining, and controlled rollback.</p>
-  <div class="chips"><span>AWS EC2</span><span>Auto Scaling Group</span><span>ALB</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Harbor</span><span>SSM</span><span>Zero-Downtime Deployment</span></div>
+  <p class="lead">A managed migration from individually operated EC2 instances to a standardized container platform designed for predictable scaling, safer releases, improved operational consistency, and reduced deployment disruption.</p>
+  <div class="chips"><span>AWS EC2</span><span>Auto Scaling</span><span>Application Load Balancing</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Container Registry</span><span>Zero-Downtime Deployment</span></div>
 </header>
 
 <section class="paper">
-  <div class="warning"><strong>Pre-deployment validation status:</strong> infrastructure validation, Packer syntax, boot-reconciliation simulation, GitLab template syntax, and cross-repository deployment mocks have passed offline validation. No AWS resources have been created or changed. AWS deployment, AMI creation, and ASG operations remain disabled by default and require explicit client authorization and a controlled staging change window.</div>
+  <div class="warning"><strong>Current validation status:</strong> preliminary implementation and offline validation have been completed. No AWS resources have been created or changed. Live AWS deployment will begin only after client authorization, access validation, and an agreed change window.</div>
 </section>
 
 <section class="paper" style="border:2px solid #1b4655">
@@ -160,7 +74,7 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
 <section class="paper">
   <div class="section-no">PROJECT SCOPE AND PRICING</div>
   <h2>Project Scope and Pricing</h2>
-  <p>The base project fee covers up to one application service, including its agreed staging and production deployment environments. Additional services may be added when their deployment requirements and complexity are comparable to the baseline service.</p>
+  <p>The base project fee covers up to one application service across its agreed staging and production environments. Additional services may be included when their deployment requirements and complexity are comparable to the baseline service.</p>
   <table>
     <thead><tr><th>Application services</th><th>Project fee</th><th>Pricing</th></tr></thead>
     <tbody>
@@ -169,365 +83,144 @@ title: "AWS EC2 Auto Scaling Group Migration Proposal with Zero-Downtime Blue/Gr
       <tr><td>3 services</td><td><strong>USD 1,115</strong></td><td>USD 815 + USD 150 for each additional service</td></tr>
       <tr><td>4 services</td><td><strong>USD 1,265</strong></td><td>USD 815 + USD 150 for each additional service</td></tr>
       <tr><td>5 or more services<br><span class="muted">Continue with EC2 / ASG</span></td><td><strong>USD 1,415+</strong></td><td>USD 815 + USD 150 for each additional service after the first. Example: 5 services = USD 1,415.</td></tr>
-      <tr><td>5 or more services<br><span class="muted">Kubernetes / Amazon EKS option</span></td><td><strong>Custom quotation</strong></td><td>Consider a Kubernetes-based platform instead. <a class="k8s-proposal-link" href="{{ '/portfolio/kubernetes-amazon-eks-migration-proposal/' | relative_url }}">Explore the Kubernetes &amp; Amazon EKS Proposal</a></td></tr>
+      <tr><td>5 or more services<br><span class="muted">Kubernetes / Amazon EKS option</span></td><td><strong>Custom quotation</strong></td><td>A Kubernetes-based platform can be assessed separately. <a class="k8s-proposal-link" href="{{ '/portfolio/kubernetes-amazon-eks-migration-proposal/' | relative_url }}">Explore the Kubernetes &amp; Amazon EKS Proposal</a></td></tr>
     </tbody>
   </table>
   <h3>Additional Service Conditions</h3>
   <ul>
-    <li>The additional fee of USD 150 per service applies to the second, third, and fourth services when deployment complexity is comparable to the baseline service.</li>
-    <li>Services requiring specialized integrations, additional infrastructure, complex networking, or other substantial deployment work will be assessed and quoted separately.</li>
-    <li>Database/schema migration implementation and application source-code changes are not included unless explicitly agreed in writing.</li>
-    <li>Migration of supporting platforms such as Harbor Container Registry or GitLab itself is excluded and requires a separate assessment and quotation.</li>
-    <li>For five or more services, the client may continue with the EC2/ASG architecture at an additional USD 150 per service after the first (for example, five services total USD 1,415), provided the services have comparable deployment complexity.</li>
-    <li>Alternatively, the client may consider migrating to self-managed Kubernetes or Amazon EKS. The Kubernetes platform option is assessed and quoted separately under the <a class="k8s-proposal-link" href="{{ '/portfolio/kubernetes-amazon-eks-migration-proposal/' | relative_url }}">Kubernetes &amp; Amazon EKS Migration Proposal</a>.</li>
+    <li>The additional fee of USD 150 per service applies to comparable services after the first service.</li>
+    <li>Services requiring specialized integrations, substantial networking changes, or additional infrastructure will be assessed and quoted separately.</li>
+    <li>Application feature development, source-code refactoring, and database/schema migration implementation are excluded unless explicitly agreed in writing.</li>
+    <li>Migration of supporting platforms such as Harbor Container Registry or GitLab itself requires a separate assessment and quotation.</li>
+    <li>For five or more services, the client may retain the EC2/ASG approach or request a separate Kubernetes/EKS assessment.</li>
     <li>Any work outside the agreed scope requires prior approval and may incur additional charges.</li>
   </ul>
-  <div class="note"><strong>Architecture guidance:</strong> Reaching five services does not force a Kubernetes migration. The client can retain EC2/ASG and use the per-service pricing above, or request an assessment for Kubernetes/EKS. The recommendation depends on scaling requirements, high availability, independent deployments, operational maturity, and budget.</div>
+  <div class="note"><strong>Architecture guidance:</strong> the appropriate platform depends on workload characteristics, availability requirements, deployment frequency, operational maturity, and budget. Reaching a particular service count does not automatically require Kubernetes.</div>
 </section>
 
 <section class="paper">
   <div class="section-no">01 · PROJECT OVERVIEW</div><h2>Project Overview</h2>
-  <p>This engagement covers an assessment of the existing AWS infrastructure, target architecture design, migration of EC2 compute capacity into an Auto Scaling Group (ASG), Application Load Balancer (ALB) integration, and automation of container-based application deployments using a Zero-Downtime Blue/Green Deployment strategy.</p>
+  <p>This engagement assesses the current AWS environment and delivers a managed migration to an EC2 Auto Scaling platform with container-based application delivery and a controlled Blue/Green release approach.</p>
   <div class="meta-grid">
     <div class="meta"><small>Prepared for</small><strong>Prospective Client</strong></div>
     <div class="meta"><small>Prepared by</small><strong>Wawang Holanda · DevOps &amp; Platform Engineering</strong></div>
     <div class="meta"><small>Estimated duration</small><strong>14 business days</strong></div>
     <div class="meta"><small>Document type</small><strong>Technical proposal and statement of work</strong></div>
   </div>
-  <div class="note"><strong>Objective:</strong> establish a consistent operating model and minimize release disruption. Terraform manages the infrastructure foundation, while GitLab CI/CD handles Blue/Green deployments, health validation, ALB traffic switching, rollback, and ASG operations explicitly delegated to the pipeline.</div>
+  <div class="note"><strong>Expected outcome:</strong> a consistent operating model for application releases and compute capacity, with health-based promotion, controlled rollback, and documented operational handover.</div>
 </section>
 
 <section class="paper">
-  <div class="section-no">02 · CI/CD PIPELINE ARCHITECTURE</div><h2>GitLab CI/CD Workflow</h2>
-  <p>The pipeline follows the stages below. AWS-facing jobs are protected by <code>ENABLE_AWS_DEPLOYMENT=false</code> by default and remain skipped until the client explicitly authorizes AWS use. Database migration is opt-in through the GitLab project variable <code>RUN_DATABASE_MIGRATIONS=false</code>. When enabled, the candidate application is first deployed and passes target health checks; the pipeline then runs the Compose <code>migrate</code> service exactly once on one selected SSM-managed instance before switching that environment's ALB listeners. GitLab <code>resource_group</code> serializes deployments for the same service/environment. A migration failure blocks listener promotion; database schema rollback is not automated. For production deployment, the new image runs in the inactive Blue/Green slot and is validated before traffic is switched. The old slot is explicitly deregistered from both application Target Groups and connection draining is awaited before its container and environment directory are removed. AMI creation and ASG refresh are conditional on AWS authorization and the separate bootstrap-readiness gate.</p>
-
-  <div class="pipeline-flow">
-    <div class="pipeline-track">
-      <div class="pipeline-step"><b>01 · TEST</b><span>Run application tests from the application repository</span></div>
-      <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>02 · BUILD</b><span>Build the image once, tag the version, and push it to Harbor</span></div>
-      <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>03 · STAGING</b><span>Deploy candidate, validate health, optionally migrate once, then promote staging</span></div>
-      <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>04 · PRODUCTION</b><span>Deploy the same digest, validate health, optionally migrate once, then promote production</span></div>
-      <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>05 · CREATE AMI</b><span>Only when AWS is enabled; build and validate the runtime AMI</span></div>
-      <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>06 · CONFIGURE ASG</b><span>Guarded health transition and Instance Refresh after Health TG readiness</span></div>
-      <div class="pipeline-arrow">→</div>
-      <div class="pipeline-step"><b>07 · CAPACITY</b><span>Optional manual instance-type and desired-capacity operations</span></div>
-    </div>
-    <div class="pipeline-caption">Read the sequence from left to right: TEST → BUILD → STAGING (candidate + optional one-instance migration + promotion) → PRODUCTION (candidate + optional one-instance migration + promotion) → CREATE AMI → GUARDED ASG CONFIGURATION → OPTIONAL CAPACITY OPERATIONS. AWS stages remain skipped until explicitly enabled.</div>
-  </div>
-  <table>
-    <thead><tr><th>Stage</th><th>Purpose</th><th>Execution</th></tr></thead>
-    <tbody>
-      <tr><td><code>test</code></td><td>Run application tests</td><td>Defined by the application repository</td></tr>
-      <tr><td><code>build</code></td><td>Build the image and push it to Harbor</td><td>Automatic based on branch/tag</td></tr>
-      
-      <tr><td><code>staging</code></td><td>Deploy the candidate, validate both application Target Groups, optionally run one migration on one instance, then switch the staging ALB pair</td><td>Automatic only when <code>ENABLE_AWS_DEPLOYMENT=true</code></td></tr>
-      <tr><td><code>production</code></td><td>Deploy the same immutable digest, validate both candidate Target Groups, optionally run one migration on one instance, then switch both production ALB rules</td><td>Manual approval for tags <code>stable-v*</code>; requires AWS opt-in</td></tr>
-      <tr><td><code>create_ami_validate</code></td><td>Build a clean runtime AMI with Packer and validate compatibility</td><td>Only when AWS deployment is enabled</td></tr>
-      <tr><td><code>configure_asg</code></td><td>Create a new Launch Template version and run a guarded Instance Refresh. It verifies the ASG is attached only to the dedicated Health Target Group and every InService instance is healthy there before enabling ELB health checks.</td><td>Requires <code>ENABLE_AWS_DEPLOYMENT=true</code> and <code>ASG_BOOTSTRAP_RECONCILIATION_READY=true</code></td></tr>
-      <tr><td><code>change_i_type</code></td><td>Change the instance type through a resource profile and new Launch Template version</td><td>Optional manual job; AWS opt-in required</td></tr>
-      <tr><td><code>change_desired</code></td><td>Change the desired number of EC2 instances in the ASG</td><td>Optional manual job; AWS opt-in and scale-in safeguards required</td></tr>
-    </tbody>
-  </table>
-  <div class="note"><strong>Separation of responsibilities:</strong> the application pipeline does not run Terraform. Terraform is executed through a separate infrastructure workflow in the application infrastructure configuration repository. Release operations such as AMI creation, Launch Template version adoption, Instance Refresh, and delegated capacity changes are performed using AWS CLI from GitLab CI/CD.</div>
-  <h3>Zero-Downtime Blue/Green, Rollback, and AMI Workflow</h3>
-  <ol>
-    <li>Run application tests and build the image once, retaining its immutable sha256 digest.</li>
-    <li>Deploy the candidate to staging, validate both application Target Groups, and optionally run the Compose migration service once on one SSM-managed instance when <code>RUN_DATABASE_MIGRATIONS=true</code>; only then promote staging routing.</li>
-    <li>After production approval, deploy the same digest with production configuration, validate both candidate Target Groups, and optionally run the production migration once on one instance before switching production listeners.</li>
-    <li>Switch Public and Internal production listeners together only after readiness succeeds. Retain the old slot for rollback, explicitly deregister it from both old-slot Target Groups, wait for draining, then remove its container and environment directory.</li>
-    <li>After production succeeds, create and validate a runtime AMI only when AWS deployment is explicitly enabled.</li>
-    <li>Update the Launch Template and perform Instance Refresh only after the dedicated Health Target Group is healthy for every InService instance and the bootstrap-readiness gate is approved.</li>
-  </ol>
-  <div class="warning"><strong>Implementation note:</strong> The AMI is an optimization to accelerate instance launches, not the source of truth for the application version. Deployment to active EC2 instances does not wait for AMI creation. New instances must still be able to reconcile with the latest deployment state.</div>
-  <div class="note"><strong>Zero-downtime objective:</strong> the slot transition is designed to avoid service interruption by keeping the active slot healthy until the candidate slot is ready and traffic has been switched successfully. Actual results depend on application readiness, database/API compatibility, user sessions, long-lived connections, temporary capacity, health checks, and ALB/draining configuration. Zero downtime is considered achieved only after validation through agreed load tests and release scenarios.</div>
-</section>
-
-<section class="paper">
-  <div class="section-no">02A · SHARED RUNTIME CONFIGURATION</div><h2>SSM Parameter Store as the Port Configuration Source of Truth</h2>
-  <p>Application ports are not hardcoded in the GitLab pipeline or Docker Compose definition. Terraform owns the non-secret runtime settings in SSM Parameter Store, and the same values are consumed by the four application Target Groups, the EC2 deployment script, Docker Compose, and the dedicated Health Agent.</p>
-  <table>
-    <thead><tr><th>SSM parameter suffix</th><th>Purpose</th><th>Example only</th></tr></thead>
-    <tbody>
-      <tr><td><code>runtime/blue-port</code></td><td>Blue host port used by Public Blue and Internal Blue Target Groups</td><td>6060</td></tr>
-      <tr><td><code>runtime/green-port</code></td><td>Green host port used by Public Green and Internal Green Target Groups</td><td>6061</td></tr>
-      <tr><td><code>runtime/container-port</code></td><td>Application listening port inside the container</td><td>6060</td></tr>
-      <tr><td><code>runtime/health-check-path</code></td><td>Application readiness endpoint probed by the Health Agent</td><td><code>/healthz</code></td></tr>
-      <tr><td><code>runtime/health-agent-port</code></td><td>Dedicated Health Agent listener port</td><td>9000</td></tr>
-      <tr><td><code>runtime/health-agent-path</code></td><td>Health Target Group readiness endpoint</td><td><code>/health/ready</code></td></tr>
-      <tr><td><code>runtime/public-blue-target-group-arn</code> / <code>runtime/public-green-target-group-arn</code></td><td>Public Blue/Green application Target Group ARNs</td><td>Terraform output</td></tr>
-      <tr><td><code>runtime/internal-blue-target-group-arn</code> / <code>runtime/internal-green-target-group-arn</code></td><td>Internal Blue/Green application Target Group ARNs</td><td>Terraform output</td></tr>
-      <tr><td><code>runtime/health-target-group-arn</code></td><td>Dedicated Health Target Group attached to the ASG</td><td>Terraform output</td></tr>
-      <tr><td><code>runtime/registry-auth</code></td><td>Harbor robot username/password JSON; stored as SecureString and provisioned separately</td><td>SecureString</td></tr>
-      <tr><td><code>deployment/state</code></td><td>Atomic production state: schema version, active slot, immutable image digest, release version, and update time</td><td>Terraform initializes; CI/CD updates after paired production routing is verified</td></tr>
-    </tbody>
-  </table>
-  <div class="architecture">
-    <div class="arch-row">
-      <div class="arch-node"><b>Terraform</b><span>Creates Target Groups, security-group rules, and runtime SSM parameters from the same inputs</span></div>
-      <div class="arch-node"><b>SSM Parameter Store</b><span>Stores runtime ports and Target Group ARNs as String parameters; app env and Harbor robot credentials use SecureString, while deployment/state is one atomic JSON String</span></div>
-      <div class="arch-node"><b>EC2 deployment</b><span>Boot reconciler reads deployment/state and runtime SSM, starts the active production slot, and renders the Health Agent environment</span></div>
-    </div>
-    <div class="arch-arrow">↓</div>
-    <div class="arch-row">
-      <div class="arch-node"><b>Docker Compose</b><span>Maps the selected host port to the configured container port using environment interpolation</span></div>
-      <div class="arch-node"><b>Health Agent</b><span>Checks only the active production slot using the same SSM configuration</span></div>
-    </div>
-  </div>
-  <div class="note"><strong>Ownership:</strong> Terraform owns non-secret runtime values and Target Group ARNs; the operator provisions <code>runtime/registry-auth</code> as SecureString. Terraform initializes <code>deployment/state</code>, then CI/CD owns updates after both production ALB rules are verified. The EC2 instance profile reads <code>runtime/*</code> and <code>deployment/state</code>.</div>
-</section>
-
-<section class="paper">
-  <div class="section-no">03 · AWS INFRASTRUCTURE ARCHITECTURE</div><h2>AWS Components and Resource Relationships</h2>
-  <p>The architecture below follows the model in the README <code>ec2-container-platform</code>: one ASG, two Blue/Green container slots on each EC2 instance, two ALBs separated by access path, four application Target Groups (Public Blue/Green and Internal Blue/Green), plus one dedicated Health Target Group for the active-slot Health Agent.</p>
-
-  <div class="aws-diagram">
-    <div class="aws-diagram-legend">
-      <span><i class="legend-solid"></i> Application traffic flow</span>
-      <span><i class="legend-dashed"></i> Infrastructure management relationship</span>
-    </div>
-
-    <div class="aws-traffic-title">A. USER TRAFFIC FLOW · READ FROM TOP TO BOTTOM</div>
-    <div class="aws-lanes">
-      <div class="aws-lane public-lane">
-        <div class="aws-lane-heading">PUBLIC ACCESS PATH</div>
-        <div class="aws-flow-node aws-client"><b>Internet Users</b><span>HTTPS from the internet</span></div>
-        <div class="aws-connector"><b>↓</b><span>HTTPS request</span></div>
-        <div class="aws-flow-node aws-lb public"><b>PUBLIC APPLICATION LOAD BALANCER</b><span>Internet-facing · public subnet</span></div>
-        <div class="aws-connector"><b>↓</b><span>Listener/rule selects the active slot</span></div>
-        <div class="aws-flow-node aws-tg-group">
-          <strong>PUBLIC TARGET GROUPS</strong>
-          <div class="aws-tg-pair">
-            <div class="aws-tg"><b>PUBLIC · BLUE</b><span>Port aplikasi Blue</span></div>
-            <div class="aws-tg"><b>PUBLIC · GREEN</b><span>Port aplikasi Green</span></div>
-          </div>
-        </div>
-        <div class="aws-connector connector-to-compute"><b>↓</b><span>Forward traffic to EC2 instances registered in the selected Target Group</span></div>
-      </div>
-
-      <div class="aws-lane private-lane">
-        <div class="aws-lane-heading">INTERNAL ACCESS PATH</div>
-        <div class="aws-flow-node aws-client"><b>Internal VPC Clients</b><span>Authorized private network</span></div>
-        <div class="aws-connector"><b>↓</b><span>Private request</span></div>
-        <div class="aws-flow-node aws-lb private"><b>PRIVATE / INTERNAL APPLICATION LOAD BALANCER</b><span>Internal · private subnet</span></div>
-        <div class="aws-connector"><b>↓</b><span>Listener/rule selects the active slot</span></div>
-        <div class="aws-flow-node aws-tg-group">
-          <strong>PRIVATE TARGET GROUPS</strong>
-          <div class="aws-tg-pair">
-            <div class="aws-tg"><b>PRIVATE · BLUE</b><span>Port aplikasi Blue</span></div>
-            <div class="aws-tg"><b>PRIVATE · GREEN</b><span>Port aplikasi Green</span></div>
-          </div>
-        </div>
-        <div class="aws-connector connector-to-compute"><b>↓</b><span>Forward traffic to EC2 instances registered in the selected Target Group</span></div>
-      </div>
-    </div>
-
-    <div class="aws-health-path">
-      <div class="aws-health-heading"><b>DEDICATED HEALTH-CHECK PATH · FIFTH TARGET GROUP</b><span>Not used for application/user traffic</span></div>
-      <div class="aws-health-flow">
-        <div class="aws-health-node"><b>INTERNAL ALB HEALTH CHECKER</b><span>Periodically probes target health</span></div>
-        <div class="aws-health-arrow">→</div>
-        <div class="aws-health-node"><b>HEALTH TARGET GROUP</b><span>Dedicated target port · example 9000</span></div>
-        <div class="aws-health-arrow">→</div>
-        <div class="aws-health-node"><b>EC2 HEALTH AGENT</b><span><code>/health/ready</code> checks only the active Blue/Green application slot</span></div>
-      </div>
-    </div>
-
-    <div class="aws-shared-target-note"><b>FIVE TARGET GROUPS COVER THE SAME EC2 FLEET WITH SEPARATE OWNERSHIP</b><span>The ASG attaches instances only to the dedicated Health Target Group. The boot reconciler and deployment agent register instances separately in the four application Target Groups. User traffic flows only through the four application Target Groups; the Health Target Group monitors the active-production Health Agent.</span></div>
-
-    <div class="aws-traffic-title">B. COMPUTE LAYER · MANAGED BY A SINGLE ASG</div>
-    <div class="aws-asg">
-      <div class="aws-asg-heading"><b>AUTO SCALING GROUP · SATU ASG</b><span>The ASG manages EC2 lifecycle and capacity; it is not a hop in the user traffic path.</span></div>
-      <div class="aws-ec2-grid">
-        <div class="aws-ec2"><b>EC2 INSTANCE 1</b><span>Docker Engine</span><span class="aws-slot">Blue Container</span><span class="aws-slot">Green Container</span><span>SSM Agent · IAM Instance Profile</span></div>
-        <div class="aws-ec2"><b>EC2 INSTANCE 2</b><span>Docker Engine</span><span class="aws-slot">Blue Container</span><span class="aws-slot">Green Container</span><span>SSM Agent · IAM Instance Profile</span></div>
-        <div class="aws-ec2"><b>EC2 INSTANCE N</b><span>Additional EC2 instances during scale-out or instance replacement</span><span class="aws-slot">Blue Container</span><span class="aws-slot">Green Container</span></div>
-      </div>
-      <div class="aws-asg-footnote">Target Group ↔ EC2 relationship: the ASG manages membership in the dedicated Health Target Group only; boot/deployment agents register instances in the four application Target Groups. The ALBs forward user requests only to healthy application targets in the selected application Target Group.</div>
-    </div>
-
-    <div class="aws-traffic-title">C. SUPPORTING SERVICES · MANAGEMENT RELATIONSHIPS, NOT TRAFFIC PATHS</div>
-    <div class="aws-support-grid">
-      <div class="aws-support"><b>GitLab Runner</b><span><em>→ SSM Run Command</em><br/>Sends deployment commands to EC2; AWS CLI is used for ALB and ASG operations.</span></div>
-      <div class="aws-support"><b>SSM Parameter Store</b><span><em>→ read by EC2</em><br/>Provides runtime configuration and atomic deployment state as String parameters, plus staging/production environment and Harbor registry credentials as SecureString.</span></div>
-      <div class="aws-support"><b>Harbor Registry</b><span><em>→ image pulled by EC2</em><br/>Stores container images used during deployment.</span></div>
-      <div class="aws-support"><b>Launch Template + AMI</b><span><em>→ used by ASG</em><br/>Defines EC2 launch configuration and the runtime baseline.</span></div>
-      <div class="aws-support"><b>Terraform</b><span><em>→ provisions AWS foundations</em><br/>VPC, subnets, security groups, IAM, ALBs, Target Groups, Launch Template, and ASG.</span></div>
-      <div class="aws-support"><b>Amazon CloudWatch</b><span><em>→ metrics and alarms feed scaling policies</em><br/>Provides monitoring and scaling signals according to the configured policies.</span></div>
-    </div>
-    <div class="aws-support-note">Relationship summary: Users → ALB → application Target Group → EC2/container. The ASG manages EC2 lifecycle and dedicated Health Target Group membership; boot/deployment agents manage the four application Target Group registrations. Supporting services provide configuration, images, provisioning, and operational signals.</div>
-  </div>
-  <h3>Blue/Green Slot Behavior for Zero-Downtime Deployment</h3>
-  <ul>
-    <li>Each EC2 instance runs two application slots concurrently: Blue and Green.</li>
-    <li>Slots are not permanently assigned to staging or production. One slot serves production while the other can act as the staging candidate.</li>
-    <li>After approval, the same image is promoted to production by replacing the staging configuration with production configuration on the candidate slot.</li>
-    <li>Health checks in each Target Group determine whether a slot is ready to receive traffic; ALB listeners/rules are switched only after all agreed readiness checks pass.</li>
-    <li>During the transition, the old slot remains running. The deployment pipeline explicitly deregisters the old slot from both application Target Groups and waits for ALB draining before removing the old container and its environment directory.</li>
-    <li>If post-switch validation fails, the pipeline restores the listener/routing to the previous slot while it is still retained.</li>
-    <li>Public and internal Target Groups are separate resources. The same EC2 instance can be registered in Target Groups associated with both ALBs.</li>
-    <li>The previous production slot must be retained until the promotion is confirmed safe and rollback is no longer required.</li>
-  </ul>
-  <h3>AWS Systems Manager Responsibilities</h3>
-  <ul>
-    <li><strong>SSM Run Command:</strong> GitLab Runner sends deployment instructions to EC2 instances registered and reachable through Systems Manager.</li>
-    <li><strong>SSM Parameter Store:</strong> EC2 retrieves the complete environment file value for each service and environment using its instance profile. Values are stored as SecureString and decrypted through KMS according to the granted permissions.</li>
-    <li>Environment files are not stored as GitLab CI/CD variables and are not baked into the AMI.</li>
-  </ul>
-  <div class="warning"><strong>Items to complete before production:</strong> The README notes that boot-time deployment reconciliation, an ASG lifecycle hook/readiness gate, and safe draining and cleanup of old containers still require implementation and testing. Therefore, a newly launched instance must not be assumed to automatically adopt the latest deployment state merely because it was launched by the ASG.</div>
-</section>
-
-<section class="paper">
-  <div class="section-no">04 · SCOPE OF WORK</div><h2>Detailed Scope of Work</h2>
-  <h3>1. Infrastructure Assessment and Inventory</h3>
-  <ul class="scope-list"><li>Inventory EC2 instances, operating systems, CPU architecture, vCPU, RAM, storage, and network bandwidth requirements.</li><li>Review VPCs, public/private subnets, Availability Zones, routing, security groups, IAM roles, and connectivity.</li><li>Review ALBs, listeners, certificates, Target Groups, health checks, and traffic flows.</li><li>Identify containers, application ports, environment configuration, persistent storage, and application dependencies.</li><li>Document the current state, migration risks, prerequisites, and recommendations.</li></ul>
-  <h3>2. Target Architecture and Migration Strategy</h3>
-  <ul class="scope-list"><li>Design a single ASG with two Blue/Green application slots per EC2 instance.</li><li>Design the Public ALB and Internal ALB with four separate application Target Groups plus one dedicated Health Target Group.</li><li>Define minimum, desired, and maximum capacity strategies and scaling policies.</li><li>Define application configuration delivery through SSM Parameter Store and IAM access.</li><li>Prepare migration phases, validation and rollback plans, and acceptance criteria.</li></ul>
-  <h3>3. AMI and Launch Template Preparation</h3>
-  <ul class="scope-list"><li>Prepare an Ubuntu-based runtime AMI compatible with the workload architecture.</li><li>Install Docker Engine, Docker Compose, AWS CLI, SSM Agent, and required bootstrap components.</li><li>Configure the IAM instance profile using the principle of least privilege.</li><li>Create and validate the Launch Template and its versioning process.</li><li>Ensure the AMI does not contain secrets, environment files, or running application containers.</li></ul>
-  <h3>4. Auto Scaling Group Implementation</h3>
-  <ul class="scope-list"><li>Create or adapt the ASG using the Launch Template.</li><li>Set minimum, desired, and maximum capacity based on agreed requirements.</li><li>Attach only the dedicated Health Target Group to the ASG; boot/deployment agents register EC2 instances in the four application Target Groups.</li><li>Configure health checks, grace periods, warm-up, and instance replacement behavior.</li><li>Test instance launch, scale-out, scale-in, and replacement of unhealthy EC2 instances.</li></ul>
-  <h3>5. Load Balancer and Traffic Integration for Zero Downtime</h3>
-  <ul class="scope-list"><li>Configure public listeners for staging and production.</li><li>Configure the internal ALB in private subnets for authorized VPC clients.</li><li>Validate Blue/Green routing and traffic weights according to agreed rules.</li><li>Validate ports, protocols, health check endpoints, and target health status.</li><li>Implement deregistration delay, connection draining, graceful shutdown, and old-slot retention based on application characteristics.</li><li>Test ALB listener/rule switching to the candidate slot and rollback to the previous slot.</li></ul>
-  <h3>6. Auto Scaling Policy Configuration</h3>
-  <ul class="scope-list"><li>Select CloudWatch metrics relevant to the application's workload pattern.</li><li>Configure the agreed scaling policy, such as target tracking.</li><li>Define target metrics, instance warm-up, cooldown, and scale-in protection.</li><li>Test capacity scale-out and scale-in using representative scenarios.</li><li>Document policy parameters and adjustment procedures.</li></ul>
-  <h3>7. GitLab CI/CD Automation</h3>
-  <ul class="scope-list"><li>Integrate the reusable pipeline template from the platform repository.</li><li>Configure testing, one-time image build, tagging, and push to Harbor.</li><li>Implement staging deployment and production promotion using the same image reference.</li><li>Integrate AWS CLI and SSM Run Command for EC2 deployment.</li><li>Provide opt-in database migration orchestration using <code>RUN_DATABASE_MIGRATIONS=false</code> by default; when enabled, run the Compose migration service once on one SSM-managed instance after candidate readiness and before listener promotion. GitLab resource groups serialize deployments for the same service/environment.</li><li>Securely retrieve environment configuration from SSM Parameter Store.</li><li>Keep database migration disabled by default; when enabled, execute once before the relevant environment listener promotion and block promotion on failure.</li><li>Automate AMI creation and validation using Packer.</li><li>Automate Launch Template versioning, ASG updates, and Instance Refresh.</li><li>Provide manual jobs for instance profile and desired capacity changes, subject to implementation constraints.</li></ul>
-  <h3>8. Zero-Downtime Testing and Migration Validation</h3>
-  <ul class="scope-list"><li>Complete internal testing before the joint client validation session.</li><li>Conduct deployment testing together with the client in the agreed staging or test environment; demonstrate the deployment workflow and allow the client to observe or execute the agreed steps using authorized access.</li><li>Test EC2 provisioning, bootstrap, SSM connectivity, and container readiness.</li><li>Test Target Group registration, health checks, routing, and slot switching.</li><li>Test Blue/Green deployment, pre-switch health checks, ALB traffic switching, connection draining, and rollback procedures.</li><li>Run continuous request tests during deployment to measure errors, connection failures, and service interruption.</li><li>Test Instance Refresh, instance replacement, and scaling behavior.</li><li>Review test evidence and results with the client, record findings, and resolve in-scope issues.</li></ul>
-  <h3>9. Documentation and Handover</h3>
-  <ul class="scope-list"><li>Deliver the final pipeline and infrastructure architecture diagrams.</li><li>Document the ASG, Launch Template, AMI, Target Groups, and scaling policies.</li><li>Document deployment, rollback, and capacity operations procedures.</li><li>Conduct a knowledge-transfer session for the client's technical team.</li></ul>
-</section>
-
-<section class="paper">
-  <div class="section-no">05 · REPOSITORY STRUCTURE AND RESPONSIBILITIES</div><h2>Component Ownership and Responsibilities</h2>
+  <div class="section-no">02 · SOLUTION OVERVIEW</div><h2>Proposed Solution</h2>
+  <p>The solution combines four capability areas. The detailed design is finalized during the assessment phase and reviewed with the client before implementation.</p>
   <div class="grid2">
-    <div class="tile"><h3>Platform Repository</h3><strong>ec2-container-platform</strong><p>Reusable GitLab CI/CD templates, Terraform modules, deployment scripts, generic Docker Compose definitions, and shared platform conventions.</p></div>
-    <div class="tile"><h3>Application Repository</h3><strong>Application repository / exapp</strong><p>Source code, Dockerfile, application tests, SERVICE_NAME, application-specific variables, and reusable pipeline template invocation.</p></div>
-    <div class="tile"><h3>Application Infrastructure Repository</h3><strong>Repository exinfra</strong><p>Terraform root module and environment/application-specific inputs. The provisioning workflow runs separately from the application deployment pipeline.</p></div>
-    <div class="tile"><h3>Shared Configuration</h3><strong>AWS SSM Parameter Store</strong><p>Environment configuration values and operational references securely shared with Terraform/CI/CD.</p></div>
+    <div class="tile"><h3>Application Delivery</h3><p>Standardized container packaging and a repeatable build-and-release process using the agreed source control and container registry services.</p></div>
+    <div class="tile"><h3>Scalable Compute</h3><p>EC2 capacity managed through Auto Scaling, with load balancing and health-aware instance lifecycle management.</p></div>
+    <div class="tile"><h3>Safe Releases</h3><p>Blue/Green deployment, candidate validation, controlled traffic promotion, and a rollback path for failed releases.</p></div>
+    <div class="tile"><h3>Operations</h3><p>Centralized configuration, monitoring integration, operational documentation, and knowledge transfer.</p></div>
   </div>
-  <table><thead><tr><th>Responsibility</th><th>Primary owner</th></tr></thead><tbody>
-    <tr><td>AWS foundation, networking, IAM, ALB, ASG baseline, and scaling policies</td><td>Terraform through the infrastructure workflow</td></tr>
-    <tr><td>Image build and publishing, application deployment, and release validation</td><td>GitLab CI/CD</td></tr>
-    <tr><td>Deployment commands to active EC2 instances</td><td>GitLab CI/CD through SSM Run Command</td></tr>
-    <tr><td>AMI creation and Launch Template version updates for releases</td><td>GitLab CI/CD through Packer and AWS CLI</td></tr>
-    <tr><td>Instance Refresh and capacity operations delegated to the pipeline</td><td>GitLab CI/CD through AWS CLI</td></tr>
-  </tbody></table>
-  <div class="note">Terraform and CI/CD ownership boundaries are defined to prevent configuration drift. Attributes explicitly managed by the pipeline should be excluded from Terraform reconciliation only when agreed.</div>
+  <div class="note"><strong>Technical disclosure:</strong> this proposal describes the intended capabilities and outcomes, not the internal implementation blueprint. Detailed component configuration, automation logic, deployment procedures, and validation assets are maintained separately as engineering documentation.</div>
 </section>
 
 <section class="paper">
-  <div class="section-no">06 · EC2 CAPACITY SELECTION</div><h2>Instance Selection Based on Resource Requirements</h2>
-  <p>Pipeline users select a compute category and resource requirements rather than a specific AWS instance type. The discovery mechanism finds instance types that meet the criteria and are available in the selected region and Availability Zones.</p>
-  <table><thead><tr><th>Category</th><th>Required parameters</th><th>Selection objective</th></tr></thead><tbody>
-    <tr><td>General Purpose</td><td>vCPU, RAM (GiB), minimum network bandwidth (Gbps)</td><td>Balanced compute</td></tr>
-    <tr><td>Compute Optimized</td><td>vCPU, RAM (GiB), minimum network bandwidth (Gbps)</td><td>CPU-intensive workloads</td></tr>
-    <tr><td>Memory Optimized</td><td>vCPU, RAM (GiB), minimum network bandwidth (Gbps)</td><td>Memory-intensive workloads</td></tr>
-    <tr><td>Storage Optimized</td><td>vCPU, RAM (GiB), minimum network bandwidth (Gbps)</td><td>Workloads with high storage I/O requirements</td></tr>
-    <tr><td>Accelerated Computing</td><td>Accelerator, vCPU, RAM, and network requirements</td><td>Workloads requiring accelerators and specialized compatibility</td></tr>
-  </tbody></table>
-  <p class="muted small">Instance type availability depends on the region, Availability Zone, AMI architecture, account quotas, and application compatibility.</p>
-</section>
-
-<section class="paper">
-  <div class="section-no">07 · IMPLEMENTATION PLAN</div><h2>Phases and Timeline</h2>
+  <div class="section-no">03 · DELIVERY APPROACH</div><h2>Implementation Plan</h2>
   <p>The estimated implementation duration is <strong>14 business days</strong> after access, prerequisites, and project kickoff are in place.</p>
   <div class="timeline">
-    <div class="step"><small>Days 1–2</small><strong>Assessment and Design</strong><p>Inventory the current state and dependencies, define the target architecture, and prepare the migration plan.</p></div>
-    <div class="step"><small>Days 3–4</small><strong>AMI and Launch Template</strong><p>Prepare the runtime image, bootstrap, instance profile, and initial validation.</p></div>
-    <div class="step"><small>Days 5–7</small><strong>ASG and ALB</strong><p>Implement the ASG, four application Target Groups, the dedicated Health Target Group, listeners, health checks, and traffic integration.</p></div>
-    <div class="step"><small>Days 8–9</small><strong>Scaling Policies</strong><p>Configure CloudWatch, scaling policies, warm-up, and capacity testing.</p></div>
-    <div class="step"><small>Days 10–11</small><strong>CI/CD Automation</strong><p>Build and publish images, deploy through SSM, create AMIs, update Launch Templates, and operate the ASG.</p></div>
-    <div class="step"><small>Days 12–13</small><strong>Testing and Validation</strong><p>Run end-to-end tests, validate traffic, test instance replacement, and resolve findings.</p></div>
-    <div class="step"><small>Day 14</small><strong>Documentation and Handover</strong><p>As-built documentation, runbooks, and knowledge transfer.</p></div>
+    <div class="step"><small>Phase 1</small><strong>Assessment and Design</strong><p>Review the current environment, application dependencies, constraints, and target operating requirements.</p></div>
+    <div class="step"><small>Phase 2</small><strong>Infrastructure Foundation</strong><p>Prepare the approved compute, networking, access, and runtime foundations for the migration.</p></div>
+    <div class="step"><small>Phase 3</small><strong>Application Delivery Automation</strong><p>Configure the agreed container build, deployment, release validation, and operational workflows.</p></div>
+    <div class="step"><small>Phase 4</small><strong>Testing and Handover</strong><p>Validate agreed scenarios, resolve implementation findings, document operations, and complete knowledge transfer.</p></div>
   </div>
   <div class="warning">The schedule is an estimate and may be adjusted if undocumented dependencies, application changes, access delays, or out-of-scope infrastructure issues are discovered.</div>
 </section>
 
 <section class="paper">
-  <div class="section-no">08 · DELIVERABLES AND ACCEPTANCE CRITERIA</div><h2>Deliverables and Acceptance Criteria</h2>
+  <div class="section-no">04 · DELIVERABLES AND ACCEPTANCE</div><h2>Deliverables and Acceptance Criteria</h2>
   <h3>Deliverables</h3>
-  <ul><li>Assessment document and current-state/target architecture diagrams.</li><li>AMI, Launch Template, and Auto Scaling Group configurations.</li><li>Public/Internal ALB integration, four application Target Groups, and one dedicated Health Target Group.</li><li>Agreed scaling policies and CloudWatch configuration.</li><li>GitLab CI/CD pipeline for build, publishing, deployment, AMI creation, and ASG operations.</li><li>Operations documentation, test results, and handover session.</li></ul>
+  <ul>
+    <li>Current-state assessment and approved target architecture overview.</li>
+    <li>Configured EC2 Auto Scaling and load-balancing foundation within the agreed scope.</li>
+    <li>Container build and deployment automation for the agreed application service.</li>
+    <li>Blue/Green release and rollback capability validated against agreed scenarios.</li>
+    <li>Monitoring integration, operational documentation, test summary, and handover session.</li>
+  </ul>
   <h3>Acceptance criteria</h3>
-  <ul><li>EC2 instances can be launched through the ASG using the approved Launch Template.</li><li>Instances can connect to SSM and retrieve runtime configuration according to their permissions.</li><li>Both Blue and Green containers can be started and pass health checks.</li><li>The ALB routes traffic to healthy Target Groups according to listener rules, and the candidate slot receives no production traffic before passing health checks.</li><li>Continuous deployment testing meets the agreed threshold for no measurable downtime or service disruption, including rollback validation.</li><li>Deployment testing, demonstration, and review of the agreed scenarios are completed together with the client.</li><li>The application release workflow, AMI creation, Launch Template update, and Instance Refresh are successfully tested within scope.</li><li>Agreed scaling tests and handover documentation are completed, and the client formally accepts the deliverables.</li></ul>
+  <ul>
+    <li>Application instances can be provisioned and replaced through the agreed scaling mechanism.</li>
+    <li>Application health is validated before a release receives production traffic.</li>
+    <li>The agreed deployment and rollback scenarios complete successfully.</li>
+    <li>Scaling and instance-replacement tests meet the agreed acceptance conditions.</li>
+    <li>Documentation and knowledge transfer are completed, followed by written client acceptance.</li>
+  </ul>
 </section>
 
 <section class="paper">
-  <div class="section-no">09 · ASSUMPTIONS, PREREQUISITES, AND EXCLUSIONS</div><h2>Execution Terms</h2>
+  <div class="section-no">05 · ASSUMPTIONS AND EXECUTION TERMS</div><h2>Client Prerequisites and Exclusions</h2>
   <h3>Client Prerequisites</h3>
-  <ul><li>Provide AWS access with agreed permissions for assessment and implementation.</li><li>Provide access to GitLab, runners, Harbor/container registry, and related repositories.</li><li>Provide application deployment information, environment configuration, and technical contacts.</li><li>Provide a maintenance schedule and approval for production migration activities.</li><li>Identify data dependencies and persistent storage before migration.</li></ul>
+  <ul>
+    <li>Provide AWS access with agreed permissions for assessment and implementation.</li>
+    <li>Provide access to the agreed source control, CI/CD, and container registry services.</li>
+    <li>Provide application deployment information, environment configuration, and technical contacts.</li>
+    <li>Provide a maintenance schedule and approval for production migration activities.</li>
+    <li>Identify data dependencies and persistent storage requirements before migration.</li>
+  </ul>
   <h3>Out of Scope</h3>
-  <ul><li>AWS services, third-party licenses, and registry services are not included in this implementation engagement.</li><li>Application feature development, source-code refactoring, and unrelated application bug fixes.</li><li>Database schema design/redesign, data migration or transfer, and destructive schema changes remain excluded unless separately agreed. The platform only orchestrates the application's existing Compose <code>migrate</code> service when the GitLab variable <code>RUN_DATABASE_MIGRATIONS=true</code>; migration implementation, backups, schema verification, idempotency, and backward-compatible Expand/Contract design remain the application team's responsibility. Migration execution is not automatically rolled back.</li><li>Major network redesign, account restructuring, or cross-region disaster recovery.</li><li>Development of a new monitoring platform beyond the integrations already available.</li><li>Managed operations, ongoing on-call coverage, and 24×7 support after handover; these can be provided under a separate paid support agreement.</li></ul>
+  <ul>
+    <li>AWS usage, third-party licenses, and registry services are not included in the implementation fee.</li>
+    <li>Application feature development, source-code refactoring, and unrelated application bug fixes.</li>
+    <li>Database schema redesign, data migration or transfer, and destructive schema changes unless separately agreed.</li>
+    <li>Major network redesign, account restructuring, or cross-region disaster recovery.</li>
+    <li>Building a new monitoring platform beyond agreed integrations.</li>
+    <li>Managed operations, ongoing on-call coverage, and 24×7 support after handover; these require a separate agreement.</li>
+  </ul>
   <h3>7-Day Post-Acceptance Warranty and Change Requests</h3>
-  <p>A complimentary 7-calendar-day warranty begins after all agreed implementation and acceptance tests have been successfully completed, the joint client validation session has taken place, and the client has formally accepted the deliverables in writing. Deployment trials, testing iterations, failure simulations, rollback validation, and corrective work required to meet the agreed acceptance criteria are part of the implementation scope and do not consume the warranty period. During the warranty period, defects directly attributable to the delivered implementation will be corrected at no additional cost. New requirements, application changes, third-party service outages, and client-side infrastructure or configuration changes are excluded. The warranty period runs from formal acceptance whether or not the client performs a subsequent production deployment. After the 7-day period, further technical support, maintenance, managed operations, and 24×7 support are available under a separate paid agreement.</p>
+  <p>A complimentary 7-calendar-day warranty begins after the agreed implementation and acceptance tests are completed, the joint client validation session takes place, and the client formally accepts the deliverables in writing. Defects directly attributable to the delivered implementation and reported during this period will be corrected at no additional cost. New requirements, application changes, third-party outages, and client-side infrastructure or configuration changes are excluded. Further support after the warranty period is available under a separate agreement.</p>
 </section>
 
 <section class="paper">
   <div class="section-no">OPTIONAL · POST-WARRANTY SUPPORT</div>
   <h2>Monthly Support &amp; Incident Response</h2>
-  <p>After the complimentary 7-day post-acceptance warranty expires, the client may engage an optional monthly support retainer. The retainer covers routine operational assistance within the included monthly hours. Major incident recovery and emergency work are classified and billed separately as described below.</p>
+  <p>After the complimentary 7-day post-acceptance warranty expires, the client may engage an optional monthly support retainer for routine operational assistance.</p>
   <table><thead><tr><th>Support service</th><th>Fee</th><th>Coverage</th></tr></thead><tbody>
     <tr><td><strong>Monthly Support Retainer</strong></td><td><strong>USD 300/month</strong></td><td>Up to 20 hours per month for routine support during agreed business hours.</td></tr>
-    <tr><td>Additional Routine Support</td><td>USD 35/hour</td><td>Routine work after the 20-hour allowance is used, such as an additional deployment assistance session, configuration review, or non-urgent troubleshooting, subject to prior approval.</td></tr>
-    <tr><td><strong>Major Incident Recovery</strong></td><td><strong>USD 50/hour</strong></td><td>Critical incident investigation and recovery, billed separately from the monthly retainer.</td></tr>
-    <tr><td>Emergency Support Outside Business Hours</td><td>USD 75/hour</td><td>Urgent work outside the agreed support window, such as investigating a production outage reported at night, on a weekend, or on a public holiday. Subject to availability and approval.</td></tr>
-    <tr><td>24/7 Managed Operations / On-Call</td><td>Custom quotation</td><td><strong>Not included</strong> in the USD 300/month retainer. Requires a separate agreement defining continuous coverage, response targets, escalation, and on-call arrangements.</td></tr>
-  </tbody></table>
-  <h3>Work Classification Examples</h3>
-  <p>The severity and actual recovery effort determine the billing category. A service outage does not automatically qualify as a major incident; a brief, routine fix remains covered by the monthly retainer.</p>
-  <table><thead><tr><th>Example situation</th><th>Classification</th><th>Billing</th></tr></thead><tbody>
-    <tr><td>A single container restarts after a transient error and only needs a routine check.</td><td>Routine support</td><td>Included in the monthly retainer; time counts toward the 20-hour allowance.</td></tr>
-    <tr><td>One application deployment fails and can be restored with a straightforward rollback.</td><td>Routine support</td><td>Included in the monthly retainer; time counts toward the allowance.</td></tr>
-    <tr><td>All application services become unavailable and require coordinated investigation across the load balancer, compute, network, and application layers.</td><td>Major incident</td><td>USD 50/hour, billed separately.</td></tr>
-    <tr><td>Database corruption or a serious data-store failure requires recovery coordination and restore validation.</td><td>Major incident</td><td>USD 50/hour, billed separately; data recovery scope may require a separate quotation.</td></tr>
-    <tr><td>ASG/EC2 capacity or launch configuration fails across the fleet and infrastructure-level recovery is required.</td><td>Major incident</td><td>USD 50/hour, billed separately.</td></tr>
-    <tr><td>A full infrastructure rebuild, major redesign, or migration is required.</td><td>Separate project</td><td>Assessed and quoted separately.</td></tr>
+    <tr><td>Additional Routine Support</td><td>USD 35/hour</td><td>Routine work beyond the monthly allowance, subject to prior approval.</td></tr>
+    <tr><td><strong>Major Incident Recovery</strong></td><td><strong>USD 50/hour</strong></td><td>Critical incident investigation and recovery, billed separately.</td></tr>
+    <tr><td>Emergency Support Outside Business Hours</td><td>USD 75/hour</td><td>Urgent out-of-hours work, subject to availability and approval.</td></tr>
+    <tr><td>24/7 Managed Operations / On-Call</td><td>Custom quotation</td><td>Not included in the monthly retainer; requires a separate agreement.</td></tr>
   </tbody></table>
   <h3>Billing Rules and Conditions</h3>
   <ul>
     <li>Routine support is deducted from the 20-hour monthly allowance. Unused hours expire at the end of each billing month and do not roll over.</li>
-    <li>Major Incident Recovery is billed separately at USD 50/hour, with a minimum charge of one hour per incident and 30-minute increments thereafter. For example, a 10-minute recovery is billed as one hour (USD 50); a 1-hour-20-minute recovery is billed as 1.5 hours (USD 75).</li>
-    <li>Major Incident Recovery applies when the impact and work required meet the major-incident criteria above; it is not automatically charged for every service interruption.</li>
+    <li>Major Incident Recovery is billed separately at USD 50/hour, with a minimum charge of one hour per incident and 30-minute increments thereafter.</li>
     <li>Emergency support outside agreed business hours is subject to availability and prior approval. It is not a guarantee of 24/7 coverage.</li>
-    <li>Additional charges require client approval before work begins, unless the parties have agreed in writing to a specific emergency authorization procedure.</li>
+    <li>Additional charges require client approval before work begins, unless a written emergency authorization procedure has been agreed.</li>
     <li>Major infrastructure rebuilds, extensive data recovery, architecture changes, new features, and migrations may require a separate quotation.</li>
     <li>Cloud infrastructure, AWS usage, third-party services, and software licensing charges are paid separately by the client.</li>
-    <li>Defects directly attributable to the delivered implementation and reported within the 7-day warranty period are handled under the warranty terms, not billed as paid incident recovery.</li>
+    <li>Defects covered by the 7-day warranty are handled under the warranty terms, not billed as paid incident recovery.</li>
   </ul>
-  <div class="note"><strong>Important:</strong> The USD 300/month retainer covers up to 20 hours of routine support during the agreed business-hours window only. It does not include night, weekend, or public-holiday standby, guaranteed emergency response, or 24/7 managed operations. Emergency work is charged at the applicable separate rate and is subject to availability. Continuous 24/7 coverage requires a separate contract. Response targets, support hours, escalation contacts, and any service-level agreement must be agreed separately in writing.</div>
+  <div class="note"><strong>Important:</strong> the USD 300/month retainer covers routine support during the agreed business-hours window only. It does not include guaranteed emergency response or 24/7 standby. Response targets, support hours, escalation contacts, and any service-level agreement must be agreed separately in writing.</div>
 </section>
 
 <section class="paper">
-  <div class="section-no">10 · NEXT STEPS</div><h2>Approval and Project Kickoff</h2>
-  <ol><li>Review and approve the proposal, scope, assumptions, and acceptance criteria.</li><li>Confirm technical contacts, AWS/GitLab access, and implementation prerequisites.</li><li>Schedule the kickoff and begin the infrastructure assessment.</li><li>Review and approve the detailed architecture design before implementation.</li></ol>
+  <div class="section-no">06 · NEXT STEPS</div><h2>Approval and Project Kickoff</h2>
+  <ol><li>Review and approve the proposal, scope, assumptions, and acceptance criteria.</li><li>Confirm technical contacts, access, and implementation prerequisites.</li><li>Schedule the kickoff and begin the infrastructure assessment.</li><li>Review and approve the detailed architecture design before implementation.</li></ol>
   <div class="meta-grid">
     <div class="meta"><small>Prepared by</small><strong>Wawang Holanda</strong><p class="small muted">DevOps &amp; Platform Engineering</p></div>
     <div class="meta"><small>Client Approval</small><strong>Name / Signature / Date</strong><p class="small muted">To be completed upon approval</p></div>
   </div>
 </section>
 
-
 <section class="paper client-reviews">
   <div class="section-no">CLIENT FEEDBACK</div>
   <h2>Client Reviews &amp; Testimonials</h2>
-  <p>Feedback from clients who have worked on the AWS EC2 Auto Scaling Group project. Reviews are displayed only after the reviewer grants publication permission and the portfolio owner approves them.</p>
+  <p>Feedback is displayed only after the reviewer grants publication permission and the portfolio owner approves it.</p>
   <div id="client-reviews-aws-asg" class="client-review-list" aria-live="polite">
     <p class="muted small">Loading approved reviews…</p>
   </div>
   <p><a href="https://github.com/wawangholanda/wawangholanda.github.io/issues/new?template=client-review.yml" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#1b4655;color:#fff;text-decoration:none;padding:11px 18px;border-radius:6px;font-weight:700">Submit a Review on GitHub</a></p>
   <p class="muted small">Reviews are submitted through GitHub and publicly associated with the reviewer's GitHub account. Only approved reviews with publication permission appear here.</p>
 </section>
-<style>
-.client-review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
-.client-review-card{border:1px solid #dce6eb;border-radius:9px;padding:16px;background:#f8fbfc}
-.client-review-card blockquote{margin:0 0 12px;padding:0;border:0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.client-review-card .review-meta{font-size:12px;color:#657786}
-</style>
+
 <script>
 (async function(){
   const target=document.getElementById("client-reviews-aws-asg");
