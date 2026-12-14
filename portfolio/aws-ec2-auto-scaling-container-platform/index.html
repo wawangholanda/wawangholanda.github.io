@@ -59,10 +59,11 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page .arch-ec2-fleet{border:2px solid #9dbbc8;border-radius:11px;background:#f2f7f9;padding:15px;margin:12px 0}
 .proposal-page .arch-ec2-title{font-size:13px;font-weight:800;color:#193d4c;text-align:center;margin:0 0 4px}
 .proposal-page .arch-ec2-subtitle{font-size:11px;color:#657786;text-align:center;margin:0 0 12px}
-.proposal-page .arch-route-row{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;gap:8px;margin:8px 0}
-.proposal-page .arch-route-arrow{display:flex;align-items:center;justify-content:center;color:#6c8795;font-size:22px;font-weight:800}
-.proposal-page .arch-route-row .arch-node{padding:11px 9px}
-@media(max-width:650px){.proposal-page .arch-route-row{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:5px}.proposal-page .arch-route-row .arch-node{padding:9px 6px}}
+.proposal-page .arch-route-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.proposal-page .arch-route-column{display:flex;flex-direction:column;gap:5px;min-width:0}
+.proposal-page .arch-route-arrow{display:flex;align-items:center;justify-content:center;color:#6c8795;font-size:22px;font-weight:800;height:22px}
+.proposal-page .arch-route-column .arch-node{padding:11px 9px}
+@media(max-width:650px){.proposal-page .arch-route-columns{gap:7px}.proposal-page .arch-route-column .arch-node{padding:9px 6px}.proposal-page .arch-route-column .arch-node strong{font-size:12px}.proposal-page .arch-route-column .arch-node span,.proposal-page .arch-route-column .arch-node small{font-size:10px}}
 @media(max-width:650px){.proposal-page .arch-bluegreen{grid-template-columns:1fr;gap:6px}.proposal-page .arch-switch{height:22px;transform:rotate(90deg)}}
 
 @media(max-width:650px){.proposal-page .arch-lane{gap:5px}.proposal-page .arch-arrow{height:20px}.proposal-page .arch-diagram{padding:16px}}
@@ -232,15 +233,17 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
     <div class="arch-ec2-fleet">
       <div class="arch-ec2-title">EC2 Auto Scaling Fleet</div>
       <p class="arch-ec2-subtitle">Both application revisions run as separate containers within the EC2 fleet; each target-group path reaches its matching revision.</p>
-      <div class="arch-route-row">
-        <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current application revision</span><small>Remains available during deployment</small></div>
-        <div class="arch-route-arrow" aria-hidden="true">←</div>
-        <div class="arch-node arch-blue"><strong>Blue Target Group</strong><span>Traffic routed to Blue</span></div>
-      </div>
-      <div class="arch-route-row">
-        <div class="arch-node arch-green"><strong>Green Container</strong><span>New application revision</span><small>Started alongside Blue when capacity permits</small></div>
-        <div class="arch-route-arrow" aria-hidden="true">←</div>
-        <div class="arch-node arch-green"><strong>Green Target Group</strong><span>Traffic routed to Green</span></div>
+      <div class="arch-route-columns">
+        <div class="arch-route-column">
+          <div class="arch-node arch-blue"><strong>Blue Target Group</strong><span>Traffic routed to Blue</span></div>
+          <div class="arch-route-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current application revision</span><small>Remains available during deployment</small></div>
+        </div>
+        <div class="arch-route-column">
+          <div class="arch-node arch-green"><strong>Green Target Group</strong><span>Traffic routed to Green</span></div>
+          <div class="arch-route-arrow" aria-hidden="true">↓</div>
+          <div class="arch-node arch-green"><strong>Green Container</strong><span>New application revision</span><small>Started alongside Blue when capacity permits</small></div>
+        </div>
       </div>
     </div>
 
