@@ -170,32 +170,45 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime (
   <div class="section-no">04 · SOLUTION OVERVIEW</div><h2>Proposed Solution</h2>
   <p>The solution combines four capability areas. The detailed design is finalized during the assessment phase and reviewed with the client before implementation.</p>
 
-  <div class="arch-diagram" role="img" aria-label="AWS container platform with Blue/Green traffic routing at the ALB listener-rule level. Public and internal ALBs direct traffic through separate Blue or Green target groups to matching Blue or Green application containers running side by side within the EC2 Auto Scaling fleet.">
+  <div class="arch-diagram" role="img" aria-label="AWS container platform with separate application Target Groups for each load balancer. Public ALB uses Public Blue and Public Green Target Groups; Internal ALB uses Internal Blue and Internal Green Target Groups. All application Target Groups route to matching Blue or Green containers on the EC2 Auto Scaling fleet. A separate dedicated Health Target Group is attached to the Auto Scaling Group.">
     <div class="arch-title">Blue/Green Traffic Routing</div>
-    <p class="arch-subtitle">Blue and Green application revisions run side by side on EC2 capacity. ALB listener rules determine which target group—and therefore which container revision—receives traffic.</p>
+    <p class="arch-subtitle">Each Application Load Balancer has its own Blue and Green application Target Groups. CI/CD coordinates both ALBs so production traffic uses the same application revision.</p>
 
     <div class="arch-lane">
       <div class="arch-node"><strong>Application Users</strong><span>External and internal requests</span></div>
       <div class="arch-arrow" aria-hidden="true">↓</div>
-      <div class="arch-node primary"><strong>Public ALB + Internal ALB</strong><span>Listener rules select the active Blue or Green route</span></div>
-    </div>
-
-    <div class="arch-arrow-pair" aria-hidden="true"><span>↓</span><span>↓</span></div>
-
-    <div class="arch-listener-rules">
-      <div class="arch-listener-rules-title">ALB Listener Rules</div>
-      <div class="arch-bluegreen">
-        <div class="arch-node arch-blue"><strong>Blue Target Groups</strong></div>
-        <div class="arch-switch-control"><div class="arch-switch" aria-hidden="true">⇄</div><small>Controlled by CI/CD</small></div>
-        <div class="arch-node arch-green"><strong>Green Target Groups</strong></div>
+      <div class="arch-route-columns">
+        <div class="arch-node primary"><strong>Public ALB</strong><span>External traffic</span></div>
+        <div class="arch-node primary"><strong>Internal ALB</strong><span>Private traffic</span></div>
       </div>
-      <p class="arch-listener-rules-note">Public and Internal ALB listener rules switch between the same Blue and Green Target Groups.</p>
     </div>
+
     <div class="arch-arrow-pair" aria-hidden="true"><span>↓</span><span>↓</span></div>
+
+    <div class="arch-route-columns">
+      <div class="arch-listener-rules">
+        <div class="arch-listener-rules-title">Public ALB Listener Rules</div>
+        <div class="arch-bluegreen">
+          <div class="arch-node arch-blue"><strong>Public Blue TG</strong></div>
+          <div class="arch-switch-control"><div class="arch-switch" aria-hidden="true">⇄</div><small>CI/CD</small></div>
+          <div class="arch-node arch-green"><strong>Public Green TG</strong></div>
+        </div>
+      </div>
+      <div class="arch-listener-rules">
+        <div class="arch-listener-rules-title">Internal ALB Listener Rules</div>
+        <div class="arch-bluegreen">
+          <div class="arch-node arch-blue"><strong>Internal Blue TG</strong></div>
+          <div class="arch-switch-control"><div class="arch-switch" aria-hidden="true">⇄</div><small>CI/CD</small></div>
+          <div class="arch-node arch-green"><strong>Internal Green TG</strong></div>
+        </div>
+      </div>
+    </div>
+    <p class="arch-listener-rules-note">The four application Target Groups are separate. Public and Internal ALBs do not share a Target Group. CI/CD coordinates their listener-rule updates to promote the same Blue or Green revision.</p>
+    <div class="arch-arrow" aria-hidden="true">↓</div>
 
     <div class="arch-ec2-fleet">
       <div class="arch-ec2-title">EC2 Auto Scaling Fleet</div>
-      <p class="arch-ec2-subtitle">The EC2 fleet provides capacity for both application revisions, each running in its own container.</p>
+      <p class="arch-ec2-subtitle">All four application Target Groups register the corresponding application targets on the EC2 fleet.</p>
       <div class="arch-ec2-instance">
         <div class="arch-instance-title">One EC2 Instance</div>
         <p class="arch-instance-subtitle">During deployment, both application revisions run side by side on the same EC2 host.</p>
@@ -206,9 +219,10 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime (
         </div>
         <p class="arch-instance-subtitle" style="margin:10px 0 0"><strong>Deployment flow:</strong> During deployment, the older version continues serving Production while the new version is validated in Staging. After a successful deployment, traffic is switched to the new version in Production and the old container is stopped. Only the latest version remains active in Production.</p>
       </div>
+      <div class="arch-node" style="margin-top:12px"><strong>Dedicated ASG Health Target Group</strong><span>Separate from the four application Target Groups · Attached to the Auto Scaling Group for ELB health checks</span></div>
     </div>
 
-    <div class="arch-ops"><strong>Controlled promotion and rollback</strong> · Prepare the new container revision · Validate the candidate through the deployment workflow · Switch ALB listener rules · Keep the previous revision available for rollback</div>
+    <div class="arch-ops"><strong>Controlled promotion and rollback</strong> · Prepare the new container revision · Validate the candidate through the deployment workflow · Update Public and Internal ALB listener rules together · Keep the previous revision available for rollback</div>
     <p class="arch-subtitle" style="margin:14px 0 0">An image-only release can use existing EC2 hosts without creating a new AMI or launching additional instances, provided sufficient spare capacity is available.</p>
   </div>
   <div class="grid2">
