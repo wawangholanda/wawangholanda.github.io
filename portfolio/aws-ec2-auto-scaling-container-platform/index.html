@@ -46,6 +46,9 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page .arch-node strong{display:block;color:#193d4c;font-size:13px;margin-bottom:4px}
 .proposal-page .arch-node span{display:block;color:#657786;font-size:11px;line-height:1.45}
 .proposal-page .arch-arrow{display:flex;align-items:center;justify-content:center;color:#6c8795;font-size:24px;line-height:1;height:22px;font-weight:700}
+.proposal-page .arch-arrow-pair{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:10px;height:22px;color:#6c8795;font-size:24px;line-height:1;font-weight:700;text-align:center}
+.proposal-page .arch-arrow-pair span:first-child{grid-column:1}
+.proposal-page .arch-arrow-pair span:last-child{grid-column:3}
 .proposal-page .arch-lane-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#249565;font-weight:800;margin:18px 0 7px}
 .proposal-page .arch-ops{border:1px dashed #9dbbc8;border-radius:9px;padding:11px;text-align:center;color:#405c69;font-size:12px;background:#f7fafb;margin-top:12px}
 .proposal-page .arch-bluegreen{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:stretch;gap:10px}
@@ -177,7 +180,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
       <div class="arch-node primary"><strong>Public ALB + Internal ALB</strong><span>Listener rules select the active Blue or Green route</span></div>
     </div>
 
-    <div class="arch-arrow" aria-hidden="true">↓&nbsp;↓</div>
+    <div class="arch-arrow-pair" aria-hidden="true"><span>↓</span><span>↓</span></div>
 
     <div class="arch-listener-rules">
       <div class="arch-listener-rules-title">ALB Listener Rules</div>
@@ -188,7 +191,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
       </div>
       <p class="arch-listener-rules-note">Public and Internal ALB listener rules switch between the same Blue and Green Target Groups.</p>
     </div>
-    <div class="arch-arrow" aria-hidden="true">↓&nbsp;↓</div>
+    <div class="arch-arrow-pair" aria-hidden="true"><span>↓</span><span>↓</span></div>
 
     <div class="arch-ec2-fleet">
       <div class="arch-ec2-title">EC2 Auto Scaling Fleet</div>
