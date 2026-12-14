@@ -63,7 +63,10 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page .arch-route-column{display:flex;flex-direction:column;gap:5px;min-width:0}
 .proposal-page .arch-route-arrow{display:flex;align-items:center;justify-content:center;color:#6c8795;font-size:22px;font-weight:800;height:22px}
 .proposal-page .arch-route-column .arch-node{padding:11px 9px}
-@media(max-width:650px){.proposal-page .arch-route-columns{gap:7px}.proposal-page .arch-route-column .arch-node{padding:9px 6px}.proposal-page .arch-route-column .arch-node strong{font-size:12px}.proposal-page .arch-route-column .arch-node span,.proposal-page .arch-route-column .arch-node small{font-size:10px}}
+.proposal-page .arch-ec2-instance{border:1.5px solid #8da5b2;border-radius:9px;background:#fff;padding:12px;margin-top:2px}
+.proposal-page .arch-instance-title{font-size:12px;font-weight:800;color:#193d4c;text-align:center}
+.proposal-page .arch-instance-subtitle{font-size:10px;color:#657786;text-align:center;margin:3px 0 10px}
+@media(max-width:650px){.proposal-page .arch-route-columns{gap:7px}.proposal-page .arch-route-column .arch-node{padding:9px 6px}.proposal-page .arch-route-column .arch-node strong{font-size:12px}.proposal-page .arch-route-column .arch-node span,.proposal-page .arch-route-column .arch-node small{font-size:10px}.proposal-page .arch-ec2-instance{padding:8px}}
 @media(max-width:650px){.proposal-page .arch-bluegreen{grid-template-columns:1fr;gap:6px}.proposal-page .arch-switch{height:22px;transform:rotate(90deg)}}
 
 @media(max-width:650px){.proposal-page .arch-lane{gap:5px}.proposal-page .arch-arrow{height:20px}.proposal-page .arch-diagram{padding:16px}}
@@ -233,15 +236,21 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
     <div class="arch-ec2-fleet">
       <div class="arch-ec2-title">EC2 Auto Scaling Fleet</div>
       <p class="arch-ec2-subtitle">Both application revisions run as separate containers within the EC2 fleet; each target-group path reaches its matching revision.</p>
-      <div class="arch-route-columns">
+      <div class="arch-route-columns arch-target-groups">
         <div class="arch-route-column">
           <div class="arch-node arch-blue"><strong>Blue Target Group</strong><span>Traffic routed to Blue</span></div>
           <div class="arch-route-arrow" aria-hidden="true">↓</div>
-          <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current application revision</span><small>Remains available during deployment</small></div>
         </div>
         <div class="arch-route-column">
           <div class="arch-node arch-green"><strong>Green Target Group</strong><span>Traffic routed to Green</span></div>
           <div class="arch-route-arrow" aria-hidden="true">↓</div>
+        </div>
+      </div>
+      <div class="arch-ec2-instance">
+        <div class="arch-instance-title">One EC2 Instance</div>
+        <p class="arch-instance-subtitle">Both application revisions coexist on the same EC2 host</p>
+        <div class="arch-route-columns">
+          <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current application revision</span><small>Remains available during deployment</small></div>
           <div class="arch-node arch-green"><strong>Green Container</strong><span>New application revision</span><small>Started alongside Blue when capacity permits</small></div>
         </div>
       </div>
