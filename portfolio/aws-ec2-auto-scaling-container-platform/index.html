@@ -49,6 +49,10 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page .arch-lane-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#249565;font-weight:800;margin:18px 0 7px}
 .proposal-page .arch-ops{border:1px dashed #9dbbc8;border-radius:9px;padding:11px;text-align:center;color:#405c69;font-size:12px;background:#f7fafb;margin-top:12px}
 .proposal-page .arch-bluegreen{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:stretch;gap:10px}
+.proposal-page .arch-listener-rules{border:1.5px solid #9dbbc8;border-radius:10px;background:#f5f9fb;padding:13px;margin:8px 0 10px}
+.proposal-page .arch-listener-rules-title{font-size:12px;font-weight:800;color:#193d4c;text-align:center;margin:0 0 9px}
+.proposal-page .arch-listener-rules-note{font-size:10px;color:#657786;text-align:center;margin:9px 0 0;line-height:1.45}
+@media(max-width:650px){.proposal-page .arch-listener-rules{padding:9px 7px}.proposal-page .arch-listener-rules .arch-bluegreen{gap:5px}.proposal-page .arch-listener-rules .arch-bluegreen .arch-node{padding:10px 5px}.proposal-page .arch-listener-rules .arch-bluegreen .arch-node strong{font-size:11px}.proposal-page .arch-listener-rules .arch-bluegreen .arch-node small{font-size:9px}}
 .proposal-page .arch-bluegreen .arch-node{padding:18px 12px}
 .proposal-page .arch-bluegreen .arch-node small{display:block;margin-top:9px;color:#536b78;font-size:11px}
 .proposal-page .arch-blue{background:#eef4ff;border-color:#9bb6e8}
@@ -174,10 +178,14 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
     </div>
 
     <div class="arch-lane-label">Layer 1 · ALB listener-rule Blue / Green</div>
-    <div class="arch-bluegreen">
-      <div class="arch-node arch-blue"><strong>Blue Target Groups</strong><span>Route to the existing application revision</span><small>Public + Internal ALB</small></div>
-      <div class="arch-switch-control"><div class="arch-switch" aria-hidden="true">⇄</div><small>Controlled by CI/CD</small></div>
-      <div class="arch-node arch-green"><strong>Green Target Groups</strong><span>Route to the candidate application revision</span><small>Public + Internal ALB</small></div>
+    <div class="arch-listener-rules">
+      <div class="arch-listener-rules-title">ALB Listener Rules</div>
+      <div class="arch-bluegreen">
+        <div class="arch-node arch-blue"><strong>Blue Target Groups</strong><small>Public + Internal ALB</small></div>
+        <div class="arch-switch-control"><div class="arch-switch" aria-hidden="true">⇄</div><small>Controlled by CI/CD</small></div>
+        <div class="arch-node arch-green"><strong>Green Target Groups</strong><small>Public + Internal ALB</small></div>
+      </div>
+      <p class="arch-listener-rules-note">Public and Internal ALB listener rules switch between the same Blue and Green Target Groups.</p>
     </div>
     <div class="arch-arrow" aria-hidden="true">↓</div>
 
