@@ -146,7 +146,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
   </tbody></table>
   <p class="small muted">Blue-green overlap assumes both application revisions remain available until the new revision is validated and traffic is promoted. Actual EC2 count depends on CPU/memory demand, placement, and host sharing.</p>
   <h3>Platform comparison — Startup workload</h3>
-  <p>This summary evaluates how well each option fits a startup with a small number of services, low baseline demand, and occasional event-driven traffic spikes. The marks indicate workload fit—not whether a platform is technically capable of a feature. Actual idle cost depends on minimum capacity, scaling policies, and workload configuration.</p>
+  <p>This summary evaluates how well each option fits a startup with a small number of services, low baseline demand, and occasional event-driven traffic spikes. The marks indicate workload fit—not whether a platform is technically capable of a feature. The orchestration-fee row compares separate platform/control-plane charges; the baseline-cost row considers the broader standing infrastructure cost. Actual idle cost depends on minimum capacity, scaling policies, and workload configuration.</p>
   <table class="platform-fit">
     <thead><tr><th>Evaluation criteria</th><th class="fit-primary">EC2 + ASG</th><th class="fit-secondary">ECS on EC2</th><th>Fargate</th><th>EKS</th></tr></thead>
     <tbody>
@@ -157,10 +157,12 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
       <tr><td>Simple vertical scaling</td><td class="fit-primary"><strong>✓</strong></td><td>~</td><td><strong>✓</strong></td><td>~</td></tr>
       <tr><td>Simple EC2 capacity control</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td>–</td><td>~</td></tr>
       <tr><td>Low baseline infrastructure cost</td><td class="fit-primary"><strong>✓</strong></td><td>~</td><td>~</td><td>–</td></tr>
+      <tr><td>No separate orchestration / control-plane fee</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td>–</td></tr>
       <tr><td>No additional orchestration layer</td><td class="fit-primary"><strong>✓</strong></td><td>–</td><td>–</td><td>–</td></tr>
     </tbody>
   </table>
   <p class="small muted"><strong>Legend:</strong> ✓ = strong fit for this workload; ~ = workable with trade-offs or additional configuration; – = generally less aligned with this workload profile. <sup>1</sup> EC2 + ASG can keep idle compute low when its minimum capacity is appropriately sized; instances retained at the minimum still incur cost. Fargate avoids idle EC2 hosts, although running tasks and deployment overlap remain billable.</p>
+  <p class="small muted"><strong>Orchestration-fee note:</strong> EC2 + ASG has no separate orchestration service fee. ECS using the standard EC2 launch type also has no additional ECS orchestration charge; this comparison does not refer to ECS Managed Instances, which have a separate management fee. Fargate has no separate ECS control-plane fee, but task vCPU/memory runtime is billed. EKS has a separate per-cluster control-plane fee in addition to worker compute. See <a href="https://aws.amazon.com/ecs/pricing/" target="_blank" rel="noopener noreferrer">Amazon ECS pricing</a> and <a href="https://aws.amazon.com/eks/pricing/" target="_blank" rel="noopener noreferrer">Amazon EKS pricing</a>.</p>
 
   
   <h3>Deployment speed: what actually determines it?</h3>
