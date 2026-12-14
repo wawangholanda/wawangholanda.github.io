@@ -196,11 +196,11 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
         <div class="arch-instance-title">One EC2 Instance</div>
         <p class="arch-instance-subtitle">Both application revisions coexist on the same EC2 host</p>
         <div class="arch-route-columns arch-container-pair">
-          <div class="arch-node arch-blue"><strong>Blue Slot</strong><span>Example: Current Production</span><small>Previous version · retained for rollback, then terminated</small></div>
+          <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Example: Current Production</span><small>Previous version · retained for rollback, then terminated</small></div>
           <div class="arch-container-switch"><div aria-hidden="true">→</div><small>CI/CD promotion</small><strong>STAGING → PROD</strong><small>Switch after validation</small></div>
-          <div class="arch-node arch-green"><strong>Green Slot</strong><span>Example: New Version · STAGING</span><small>Validated candidate · becomes Production after promotion</small></div>
+          <div class="arch-node arch-green"><strong>Green Container</strong><span>Example: New Version · STAGING</span><small>Validated candidate · becomes Production after promotion</small></div>
         </div>
-        <p class="arch-instance-subtitle" style="margin:10px 0 0"><strong>Important:</strong> Blue and Green are deployment slot names, not fixed environments. Either slot can be Production or Staging in a later release. After promotion, the previous Production container is retained for the rollback window, then terminated.</p>
+        <p class="arch-instance-subtitle" style="margin:10px 0 0"><strong>Important:</strong> Blue and Green are container revision names, not fixed environments. Either slot can be Production or Staging in a later release. After promotion, the previous Production container is retained for the rollback window, then terminated.</p>
       </div>
     </div>
 
