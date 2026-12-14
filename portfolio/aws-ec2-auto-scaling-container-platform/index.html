@@ -58,7 +58,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page .arch-switch{display:flex;align-items:center;justify-content:center;color:#39835a;font-size:27px;font-weight:800}
 .proposal-page .arch-switch-control{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;min-width:0}
 .proposal-page .arch-switch-control small,.proposal-page .arch-container-switch small{display:block;color:#536b78;font-size:9px;line-height:1.25;font-weight:700}
-.proposal-page .arch-container-pair{grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:center}
+.proposal-page .arch-container-pair{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:center;width:100%}.proposal-page .arch-container-pair>.arch-node{min-width:0}
 .proposal-page .arch-container-switch{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#39835a;min-width:0}
 .proposal-page .arch-container-switch>div{font-size:25px;line-height:1;font-weight:800}
 .proposal-page .arch-container-switch strong{font-size:10px;letter-spacing:.6px;color:#23663b;background:#edf8f1;border:1px solid #9bcbaa;border-radius:4px;padding:3px 6px}
@@ -196,10 +196,11 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
         <div class="arch-instance-title">One EC2 Instance</div>
         <p class="arch-instance-subtitle">Both application revisions coexist on the same EC2 host</p>
         <div class="arch-route-columns arch-container-pair">
-          <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current application revision</span><small>Remains available during deployment</small></div>
-          <div class="arch-container-switch"><div aria-hidden="true">⇄</div><small>Controlled by CI/CD</small><strong>STAGING</strong><small>Both containers live for validation</small></div>
-          <div class="arch-node arch-green"><strong>Green Container</strong><span>New application revision</span><small>Started alongside Blue when capacity permits</small></div>
+          <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current Production</span><small>Old version · kept for rollback, then terminated</small></div>
+          <div class="arch-container-switch"><div aria-hidden="true">→</div><small>CI/CD promotion</small><strong>STAGING → PROD</strong><small>Switch after validation</small></div>
+          <div class="arch-node arch-green"><strong>Green Container</strong><span>New Version · STAGING</span><small>Validated candidate · becomes Production after promotion</small></div>
         </div>
+        <p class="arch-instance-subtitle" style="margin:10px 0 0"><strong>After successful promotion:</strong> Green serves production traffic; the previous Blue container is terminated after the rollback window.</p>
       </div>
     </div>
 
