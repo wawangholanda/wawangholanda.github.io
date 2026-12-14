@@ -192,17 +192,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 
     <div class="arch-ec2-fleet">
       <div class="arch-ec2-title">EC2 Auto Scaling Fleet</div>
-      <p class="arch-ec2-subtitle">Both application revisions run as separate containers within the EC2 fleet; each target-group path reaches its matching revision.</p>
-      <div class="arch-route-columns arch-target-groups">
-        <div class="arch-route-column">
-          <div class="arch-node arch-blue"><strong>Blue Target Group</strong><span>Traffic routed to Blue</span></div>
-          <div class="arch-route-arrow" aria-hidden="true">↓</div>
-        </div>
-        <div class="arch-route-column">
-          <div class="arch-node arch-green"><strong>Green Target Group</strong><span>Traffic routed to Green</span></div>
-          <div class="arch-route-arrow" aria-hidden="true">↓</div>
-        </div>
-      </div>
+      <p class="arch-ec2-subtitle">The EC2 fleet provides capacity for both application revisions, each running in its own container.</p>
       <div class="arch-ec2-instance">
         <div class="arch-instance-title">One EC2 Instance</div>
         <p class="arch-instance-subtitle">During deployment, both application revisions run side by side on the same EC2 host.</p>
