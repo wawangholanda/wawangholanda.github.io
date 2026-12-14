@@ -24,6 +24,14 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page th,.proposal-page td{border:1px solid #dce5e9;padding:9px;text-align:left;vertical-align:top;font-size:13px}
 .proposal-page th{background:#edf3f6}
 .proposal-page .proposal-baseline{border:1px solid #9bcbaa;border-left:5px solid #249565;background:#eef8f2;border-radius:8px;padding:13px 15px;margin:12px 0 16px}
+.proposal-page .platform-fit th,.proposal-page .platform-fit td{text-align:center;vertical-align:middle}
+.proposal-page .platform-fit th:first-child,.proposal-page .platform-fit td:first-child{text-align:left;width:34%}
+.proposal-page .platform-fit th.fit-primary{background:#173b4c;color:#fff;box-shadow:inset 0 3px 0 #caff35}
+.proposal-page .platform-fit td.fit-primary{background:#eef8f2;border-left:2px solid #9bcbaa;border-right:2px solid #9bcbaa;color:#173b4c}
+.proposal-page .platform-fit th.fit-secondary{background:#e5eef2;color:#244653}
+.proposal-page .platform-fit td strong{color:#238451;font-size:16px}
+.proposal-page .platform-fit td{font-size:15px}
+@media(max-width:650px){.proposal-page .platform-fit{font-size:11px}.proposal-page .platform-fit th,.proposal-page .platform-fit td{padding:7px 5px}.proposal-page .platform-fit th:first-child,.proposal-page .platform-fit td:first-child{width:38%;font-size:11px}}
 .proposal-page .platform-comparison th.proposed-col{background:#173b4c;color:#fff;border-color:#173b4c;box-shadow:inset 0 3px 0 #caff35}
 .proposal-page .platform-comparison td.proposed-col{background:#eef8f2;border-left:2px solid #9bcbaa;border-right:2px solid #9bcbaa}
 .proposal-page .platform-comparison tbody tr:last-child td.proposed-col{border-bottom:2px solid #9bcbaa}
@@ -144,6 +152,22 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
   <p class="small muted">Blue-green overlap assumes both application revisions remain available until the new revision is validated and traffic is promoted. Actual EC2 count depends on CPU/memory demand, placement, and host sharing.</p>
   <h3>Platform comparison</h3>
   <p class="proposal-baseline"><strong>Proposal baseline: EC2 + ASG.</strong> The implementation scope and architecture in this proposal use the custom EC2 Auto Scaling container platform. ECS on EC2, ECS Fargate, and EKS are included as alternatives for architectural evaluation only; they are not substituted into the quoted delivery scope.</p>
+  <h3>Fit for a Lean Startup Workload</h3>
+  <p>This summary evaluates how well each option fits a startup with a small number of services, low baseline demand, and occasional event-driven traffic spikes. The marks indicate workload fit—not whether a platform is technically capable of a feature. Actual idle cost depends on minimum capacity, scaling policies, and workload configuration.</p>
+  <table class="platform-fit">
+    <thead><tr><th>Evaluation criteria</th><th class="fit-primary">EC2 + ASG</th><th class="fit-secondary">ECS on EC2</th><th>Fargate</th><th>EKS</th></tr></thead>
+    <tbody>
+      <tr><td>Event-driven horizontal scaling</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+      <tr><td>Blue/Green deployment</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+      <tr><td>Small service footprint</td><td class="fit-primary"><strong>✓</strong></td><td>~</td><td><strong>✓</strong></td><td>–</td></tr>
+      <tr><td>Low idle compute overhead</td><td class="fit-primary"><strong>✓</strong><sup>1</sup></td><td>~</td><td><strong>✓</strong></td><td>–</td></tr>
+      <tr><td>Simple vertical scaling</td><td class="fit-primary"><strong>✓</strong></td><td>~</td><td><strong>✓</strong></td><td>~</td></tr>
+      <tr><td>Simple EC2 capacity control</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td>–</td><td>~</td></tr>
+      <tr><td>Low baseline infrastructure cost</td><td class="fit-primary"><strong>✓</strong></td><td>~</td><td>~</td><td>–</td></tr>
+      <tr><td>No additional orchestration layer</td><td class="fit-primary"><strong>✓</strong></td><td>–</td><td>–</td><td>–</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted"><strong>Legend:</strong> ✓ = strong fit for this workload; ~ = workable with trade-offs or additional configuration; – = generally less aligned with this workload profile. <sup>1</sup> EC2 + ASG can keep idle compute low when its minimum capacity is appropriately sized; instances retained at the minimum still incur cost. Fargate avoids idle EC2 hosts, although running tasks and deployment overlap remain billable.</p>
   <table class="platform-comparison"><thead><tr><th>Area</th><th class="proposed-col">EC2 + ASG (custom container platform)<span class="proposal-choice">PROPOSAL BASELINE</span></th><th>ECS on EC2 + ASG</th><th>ECS Fargate</th><th>Amazon EKS</th></tr></thead><tbody>
     <tr><td>Container scheduling</td><td class="proposed-col">Deployment automation and host scripts manage placement and lifecycle.</td><td>ECS scheduler places tasks and maintains service desired count.</td><td>ECS scheduler places tasks; AWS manages underlying compute.</td><td>Kubernetes scheduler places Pods through Deployments and other controllers.</td></tr>
     <tr><td>Compute control</td><td class="proposed-col">Full control of EC2, AMI, Launch Template, ASG, and Docker runtime.</td><td>Full control of EC2/AMI/ASG, with ECS agent and cluster capacity integration.</td><td>No customer-managed EC2 instance type; size tasks using vCPU and memory.</td><td>Control worker node groups / node pools and Kubernetes workload resource requests.</td></tr>
