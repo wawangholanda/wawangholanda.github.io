@@ -56,6 +56,13 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page .arch-green{background:#edf8f1;border-color:#9bcbaa}
 .proposal-page .arch-green strong{color:#23663b}
 .proposal-page .arch-switch{display:flex;align-items:center;justify-content:center;color:#39835a;font-size:27px;font-weight:800}
+.proposal-page .arch-switch-control{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;min-width:0}
+.proposal-page .arch-switch-control small,.proposal-page .arch-container-switch small{display:block;color:#536b78;font-size:9px;line-height:1.25;font-weight:700}
+.proposal-page .arch-container-pair{grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:center}
+.proposal-page .arch-container-switch{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#39835a;min-width:0}
+.proposal-page .arch-container-switch>div{font-size:25px;line-height:1;font-weight:800}
+.proposal-page .arch-container-switch strong{font-size:10px;letter-spacing:.6px;color:#23663b;background:#edf8f1;border:1px solid #9bcbaa;border-radius:4px;padding:3px 6px}
+
 .proposal-page .arch-ec2-fleet{border:2px solid #9dbbc8;border-radius:11px;background:#f2f7f9;padding:15px;margin:12px 0}
 .proposal-page .arch-ec2-title{font-size:13px;font-weight:800;color:#193d4c;text-align:center;margin:0 0 4px}
 .proposal-page .arch-ec2-subtitle{font-size:11px;color:#657786;text-align:center;margin:0 0 12px}
@@ -67,7 +74,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page .arch-instance-title{font-size:12px;font-weight:800;color:#193d4c;text-align:center}
 .proposal-page .arch-instance-subtitle{font-size:10px;color:#657786;text-align:center;margin:3px 0 10px}
 @media(max-width:650px){.proposal-page .arch-route-columns{gap:7px}.proposal-page .arch-route-column .arch-node{padding:9px 6px}.proposal-page .arch-route-column .arch-node strong{font-size:12px}.proposal-page .arch-route-column .arch-node span,.proposal-page .arch-route-column .arch-node small{font-size:10px}.proposal-page .arch-ec2-instance{padding:8px}}
-@media(max-width:650px){.proposal-page .arch-bluegreen{grid-template-columns:1fr;gap:6px}.proposal-page .arch-switch{height:22px;transform:rotate(90deg)}}
+@media(max-width:650px){.proposal-page .arch-bluegreen{grid-template-columns:1fr;gap:6px}.proposal-page .arch-switch{height:22px;transform:rotate(90deg)}.proposal-page .arch-switch-control{padding:2px 0}.proposal-page .arch-container-pair{grid-template-columns:minmax(0,1fr) 76px minmax(0,1fr);gap:6px}.proposal-page .arch-container-switch>div{font-size:21px}.proposal-page .arch-container-switch small{font-size:8px}.proposal-page .arch-container-switch strong{font-size:9px;padding:2px 4px}}
 
 @media(max-width:650px){.proposal-page .arch-lane{gap:5px}.proposal-page .arch-arrow{height:20px}.proposal-page .arch-diagram{padding:16px}}
 .proposal-page .k8s-proposal-link{display:inline-block;background:#caff35;color:#14202b!important;font-weight:800;text-decoration:none;padding:7px 11px;border-radius:6px;border:1px solid #a9d91f}
@@ -167,7 +174,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
     <div class="arch-lane-label">Layer 1 · ALB listener-rule Blue / Green</div>
     <div class="arch-bluegreen">
       <div class="arch-node arch-blue"><strong>Blue Target Groups</strong><span>Route to the existing application revision</span><small>Public + Internal ALB</small></div>
-      <div class="arch-switch" aria-hidden="true">⇄</div>
+      <div class="arch-switch-control"><div class="arch-switch" aria-hidden="true">⇄</div><small>Controlled by CI/CD</small></div>
       <div class="arch-node arch-green"><strong>Green Target Groups</strong><span>Route to the candidate application revision</span><small>Public + Internal ALB</small></div>
     </div>
     <div class="arch-arrow" aria-hidden="true">↓</div>
@@ -188,8 +195,9 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
       <div class="arch-ec2-instance">
         <div class="arch-instance-title">One EC2 Instance</div>
         <p class="arch-instance-subtitle">Both application revisions coexist on the same EC2 host</p>
-        <div class="arch-route-columns">
+        <div class="arch-route-columns arch-container-pair">
           <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current application revision</span><small>Remains available during deployment</small></div>
+          <div class="arch-container-switch"><div aria-hidden="true">⇄</div><small>Controlled by CI/CD</small><strong>STAGING</strong><small>Both containers live for validation</small></div>
           <div class="arch-node arch-green"><strong>Green Container</strong><span>New application revision</span><small>Started alongside Blue when capacity permits</small></div>
         </div>
       </div>
