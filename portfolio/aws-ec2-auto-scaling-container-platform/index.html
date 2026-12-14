@@ -204,26 +204,35 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
   <div class="section-no">02 · SOLUTION OVERVIEW</div><h2>Proposed Solution</h2>
   <p>The solution combines four capability areas. The detailed design is finalized during the assessment phase and reviewed with the client before implementation.</p>
 
-  <div class="arch-diagram" role="img" aria-label="Simplified AWS container platform architecture: users access applications through public or internal load balancers, which route traffic to the active Blue or Green container environment running on EC2 Auto Scaling. The inactive environment is prepared and health-validated before traffic is switched.">
-    <div class="arch-title">Simplified Container Platform Architecture</div>
-    <p class="arch-subtitle">Application traffic is routed to the active environment; the next release is prepared and validated separately before promotion.</p>
+  <div class="arch-diagram" role="img" aria-label="AWS container platform with two coordinated Blue/Green layers: public and internal ALB listener rules switch traffic between Blue and Green target groups, while a separate container-level Blue/Green deployment runs distinct application revisions on EC2 Auto Scaling capacity. The green revision is health-validated before promotion, and the previous blue revision remains available for rollback.">
+    <div class="arch-title">Two-Layer Blue/Green Container Platform</div>
+    <p class="arch-subtitle">A distinctive deployment model: traffic routing is controlled at the ALB rule layer, while application revisions are switched independently at the container layer.</p>
 
     <div class="arch-lane">
       <div class="arch-node"><strong>Application Users</strong><span>External and internal requests</span></div>
       <div class="arch-arrow" aria-hidden="true">↓</div>
-      <div class="arch-node primary"><strong>Load Balancers</strong><span>Public ALB and Internal ALB</span></div>
-      <div class="arch-arrow" aria-hidden="true">→</div>
-      <div class="arch-node runtime"><strong>EC2 Auto Scaling</strong><span>Scalable capacity for container workloads</span></div>
+      <div class="arch-node primary"><strong>Public ALB + Internal ALB</strong><span>Separate listener rules provide controlled entry points</span></div>
+      <div class="arch-arrow" aria-hidden="true">↓</div>
+      <div class="arch-node runtime"><strong>EC2 Auto Scaling</strong><span>Shared scalable host capacity for application containers</span></div>
     </div>
 
-    <div class="arch-lane-label">Blue / Green application environments</div>
+    <div class="arch-lane-label">Layer 1 · ALB rule-level Blue / Green</div>
+    <p class="arch-subtitle">Listener rules direct requests to the selected target group. Public and internal ALB routing can be promoted together.</p>
     <div class="arch-bluegreen">
-      <div class="arch-node arch-blue"><strong>Blue Environment</strong><span>Currently serving traffic</span><small>Containerized application</small></div>
+      <div class="arch-node arch-blue"><strong>Blue Target Groups</strong><span>Current production route</span><small>Public + Internal ALB rules</small></div>
       <div class="arch-switch" aria-hidden="true">⇄</div>
-      <div class="arch-node arch-green"><strong>Green Environment</strong><span>New release prepared and health-validated</span><small>Containerized application</small></div>
+      <div class="arch-node arch-green"><strong>Green Target Groups</strong><span>Candidate route, health-checked before promotion</span><small>Public + Internal ALB rules</small></div>
     </div>
-    <div class="arch-ops"><strong>Controlled traffic switch</strong> · Promote the validated environment · Roll back to the previous healthy environment when required</div>
-    <p class="arch-subtitle" style="margin:14px 0 0">Container images are built and published through the agreed delivery tooling. Detailed pipeline stages and implementation workflows are intentionally not shown in this proposal.</p>
+
+    <div class="arch-lane-label">Layer 2 · Container-level Blue / Green</div>
+    <p class="arch-subtitle">On the EC2 fleet, the image-puller retrieves the immutable release image and starts a distinct green container revision beside the running blue revision, subject to available host capacity.</p>
+    <div class="arch-bluegreen">
+      <div class="arch-node arch-blue"><strong>Blue Containers</strong><span>Existing revision remains running</span><small>Available for continued service and rollback</small></div>
+      <div class="arch-switch" aria-hidden="true">⇄</div>
+      <div class="arch-node arch-green"><strong>Green Containers</strong><span>New revision starts and passes readiness checks</span><small>Can run on existing hosts when spare capacity permits</small></div>
+    </div>
+    <div class="arch-ops"><strong>Coordinated promotion and rollback</strong> · Validate green containers and target-group health · Switch ALB listener rules · Retain the previous blue revision for rollback</div>
+    <p class="arch-subtitle" style="margin:14px 0 0">This separates application revision replacement from traffic routing. An image-only release does not inherently require a new AMI or EC2 instance when existing hosts have sufficient spare capacity.</p>
   </div>
   <div class="grid2">
     <div class="tile"><h3>Application Delivery</h3><p>Standardized container packaging and a repeatable build-and-release process using the agreed source control and container registry services.</p></div>
