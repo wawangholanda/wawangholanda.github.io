@@ -209,8 +209,24 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 
 <section class="paper">
   <div class="section-no">05 · PLATFORM COMPARISON</div>
-  <h2>Container Platform Options: EC2 + ASG, ECS on EC2, Fargate, and EKS</h2>
-  <p>EC2 Auto Scaling with a custom container deployment workflow is not the only way to operate containers on AWS. Amazon ECS can provide task scheduling and deployment orchestration, while EKS provides Kubernetes APIs and ecosystem capabilities. The correct choice depends on required control, operational effort, availability, deployment behavior, and total cost—not service count alone.</p>
+  <h2>Infrastructure and Container Platform Options</h2>
+  <p>Startups can choose between traditional hosting, virtual machines with autoscaling, and managed container platforms. This comparison separates the infrastructure decision (where and how compute capacity is provided) from the container-platform decision (how application containers are deployed and operated). Ratings indicate relative fit for the reference startup workload, not universal product rankings.</p>
+  <h3>A. Infrastructure platform comparison</h3>
+  <p>This comparison covers traditional hosting and the VM autoscaling services available across major cloud providers. Cloud VM services provide comparable building blocks, but their pricing, scaling policies, networking, and operational tooling differ.</p>
+  <table class="platform-fit">
+    <thead><tr><th>Evaluation criteria</th><th>Shared hosting</th><th>VPS / Dedicated</th><th class="fit-primary">AWS EC2 + ASG</th><th>Google Cloud MIG</th><th>Azure VMSS</th><th>OCI Instance Pools</th></tr></thead>
+    <tbody>
+      <tr><td>Full OS / runtime control</td><td>–</td><td><strong>✓</strong></td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+      <tr><td>Managed VM autoscaling</td><td>–</td><td>~</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+      <tr><td>Load balancer integration</td><td>~</td><td>~</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+      <tr><td>Container workload support</td><td>Limited</td><td><strong>✓</strong></td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+      <tr><td>Blue/Green deployment capability</td><td>Limited</td><td>~</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+      <tr><td>Infrastructure as Code support</td><td>Limited</td><td>~</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
+      <tr><td>Simple baseline cost planning</td><td><strong>✓</strong></td><td><strong>✓</strong></td><td class="fit-primary">~</td><td>~</td><td>~</td><td>~</td></tr>
+      <tr><td>Scaling without host management</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted"><strong>Legend:</strong> ✓ = strong fit or native capability; ~ = possible with limitations, extra tooling, or manual configuration; – = generally unavailable as a managed capability. Shared hosting and VPS offerings vary by provider and plan. AWS EC2 Auto Scaling, Google Cloud Managed Instance Groups (MIG), Azure Virtual Machine Scale Sets (VMSS), and OCI Instance Pools all support VM capacity management; this table does not claim their feature sets or prices are identical.</p>
   <div class="note" style="border-left-color:#173b4c;background:#edf6f8">
     <strong>Why EC2 + ASG remains competitive: the internal image-puller.</strong>
     <p style="margin:7px 0 0">This platform already has an internal image-puller that can retrieve a new immutable application image on existing, healthy EC2 hosts. The deployment workflow can then start a <strong>separate green container revision</strong> beside the blue revision, validate green, and promote it through the ALB—without building a new AMI or launching new EC2 instances solely for an image-only application release, provided the host has sufficient spare capacity.</p>
@@ -225,8 +241,8 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
     <tr><td>Blue-green overlap at peak demand</td><td>8</td><td>8</td><td>2</td><td><strong>18</strong></td></tr>
   </tbody></table>
   <p class="small muted">Blue-green overlap assumes both application revisions remain available until the new revision is validated and traffic is promoted. Actual EC2 count depends on CPU/memory demand, placement, and host sharing.</p>
-  <h3>Platform comparison — Startup workload</h3>
-  <p>This summary evaluates how well each option fits a startup with a small number of services, low baseline demand, and occasional event-driven traffic spikes. The marks indicate workload fit—not whether a platform is technically capable of a feature. The orchestration-fee row compares separate platform/control-plane charges; the baseline-cost row considers the broader standing infrastructure cost. Actual idle cost depends on minimum capacity, scaling policies, and workload configuration.</p>
+  <h3>B. Container platform comparison — Startup workload</h3>
+  <p>This table compares AWS container operating models for a startup with a small number of services, low baseline demand, and occasional event-driven traffic spikes. The marks indicate workload fit—not whether a platform is technically capable of a feature. The orchestration-fee row compares separate platform/control-plane charges; the baseline-cost row considers the broader standing infrastructure cost. Actual idle cost depends on minimum capacity, scaling policies, and workload configuration.</p>
   <table class="platform-fit">
     <thead><tr><th>Evaluation criteria</th><th class="fit-primary">EC2 + ASG</th><th class="fit-secondary">ECS on EC2</th><th>Fargate</th><th>EKS</th></tr></thead>
     <tbody>
