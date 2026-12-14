@@ -127,6 +127,11 @@ title: "AWS Container Platform with Auto Scaling & Zero-Downtime Deployment"
   <div class="section-no">ARCHITECTURE DECISION · PLATFORM COMPARISON</div>
   <h2>Container Platform Options: EC2 + ASG, ECS, and EKS</h2>
   <p>EC2 Auto Scaling with a custom container deployment workflow is not the only way to operate containers on AWS. Amazon ECS can provide task scheduling and deployment orchestration, while EKS provides Kubernetes APIs and ecosystem capabilities. The correct choice depends on required control, operational effort, availability, deployment behavior, and total cost—not service count alone.</p>
+  <div class="note" style="border-left-color:#173b4c;background:#edf6f8">
+    <strong>Why EC2 + ASG remains competitive: the internal image-puller.</strong>
+    <p style="margin:7px 0 0">This platform already has an internal image-puller that can retrieve a new immutable application image on existing, healthy EC2 hosts. The deployment workflow can then start a <strong>separate green container revision</strong> beside the blue revision, validate green, and promote it through the ALB—without building a new AMI or launching new EC2 instances solely for an image-only application release, provided the host has sufficient spare capacity.</p>
+    <p style="margin:7px 0 0">ECS on EC2 can achieve a similar warm-capacity outcome by scheduling green tasks onto spare cluster capacity. The distinction is that EC2 + ASG already has this pull-and-run mechanism, so it can deliver this release pattern without adding the ECS orchestration layer. This is an operational simplicity and reuse advantage—not a claim that EC2 + ASG is inherently faster than ECS.</p>
+  </div>
   <h3>Reference workload</h3>
   <p>For a three-service application (Frontend, Backend, and Admin), use the following illustrative workload when comparing platform behavior and capacity. These are workload assumptions, not a commitment that every service requires a separate EC2 instance.</p>
   <table><thead><tr><th>Scenario</th><th>Frontend</th><th>Backend</th><th>Admin</th><th>Total</th></tr></thead><tbody>
