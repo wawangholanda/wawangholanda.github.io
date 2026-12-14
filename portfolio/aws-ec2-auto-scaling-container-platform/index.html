@@ -102,6 +102,18 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
   <div class="chips"><span>AWS EC2</span><span>Auto Scaling</span><span>Application Load Balancing</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Container Registry</span><span>Zero-Downtime Deployment</span></div>
 </header>
 
+<section class="paper">
+  <div class="section-no">01 · PROJECT OVERVIEW</div><h2>Project Overview</h2>
+  <p>This engagement assesses the current AWS environment and delivers a managed migration to an EC2 Auto Scaling platform with container-based application delivery and a controlled Blue/Green release approach.</p>
+  <div class="meta-grid">
+    <div class="meta"><small>Prepared for</small><strong>Prospective Client</strong></div>
+    <div class="meta"><small>Prepared by</small><strong>Wawang Holanda · DevOps &amp; Platform Engineering</strong></div>
+    <div class="meta"><small>Estimated duration</small><strong>14 business days</strong></div>
+    <div class="meta"><small>Document type</small><strong>Technical proposal and statement of work</strong></div>
+  </div>
+  <div class="note"><strong>Expected outcome:</strong> a consistent operating model for application releases and compute capacity, with health-based promotion, controlled rollback, and documented operational handover.</div>
+</section>
+
 <section class="paper" style="border:2px solid #1b4655">
   <div class="section-no">PROJECT INVESTMENT</div>
   <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap">
@@ -109,6 +121,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
     <div style="font-size:30px;font-weight:800;color:#173b4c;white-space:nowrap">USD 815</div>
   </div>
 </section>
+
 
 <section class="paper">
   <div class="section-no">PROJECT SCOPE AND PRICING</div>
@@ -137,6 +150,62 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
   <div class="note"><strong>Architecture guidance:</strong> the appropriate platform depends on workload characteristics, availability requirements, deployment frequency, operational maturity, and budget. Reaching a particular service count does not automatically require Kubernetes.</div>
 </section>
 
+<section class="paper">
+  <div class="section-no">02 · SOLUTION OVERVIEW</div><h2>Proposed Solution</h2>
+  <p>The solution combines four capability areas. The detailed design is finalized during the assessment phase and reviewed with the client before implementation.</p>
+
+  <div class="arch-diagram" role="img" aria-label="AWS container platform with Blue/Green traffic routing at the ALB listener-rule level. Public and internal ALBs direct traffic through separate Blue or Green target groups to matching Blue or Green application containers running side by side within the EC2 Auto Scaling fleet.">
+    <div class="arch-title">ALB-Level Blue/Green Traffic Routing</div>
+    <p class="arch-subtitle">Blue and Green application revisions run side by side on EC2 capacity. ALB listener rules determine which target group—and therefore which container revision—receives traffic.</p>
+
+    <div class="arch-lane">
+      <div class="arch-node"><strong>Application Users</strong><span>External and internal requests</span></div>
+      <div class="arch-arrow" aria-hidden="true">↓</div>
+      <div class="arch-node primary"><strong>Public ALB + Internal ALB</strong><span>Listener rules select the active Blue or Green route</span></div>
+    </div>
+
+    <div class="arch-lane-label">Layer 1 · ALB listener-rule Blue / Green</div>
+    <div class="arch-bluegreen">
+      <div class="arch-node arch-blue"><strong>Blue Target Groups</strong><span>Route to the existing application revision</span><small>Public + Internal ALB</small></div>
+      <div class="arch-switch" aria-hidden="true">⇄</div>
+      <div class="arch-node arch-green"><strong>Green Target Groups</strong><span>Route to the candidate application revision</span><small>Public + Internal ALB</small></div>
+    </div>
+    <div class="arch-arrow" aria-hidden="true">↓</div>
+
+    <div class="arch-ec2-fleet">
+      <div class="arch-ec2-title">EC2 Auto Scaling Fleet</div>
+      <p class="arch-ec2-subtitle">Both application revisions run as separate containers within the EC2 fleet; each target-group path reaches its matching revision.</p>
+      <div class="arch-route-columns arch-target-groups">
+        <div class="arch-route-column">
+          <div class="arch-node arch-blue"><strong>Blue Target Group</strong><span>Traffic routed to Blue</span></div>
+          <div class="arch-route-arrow" aria-hidden="true">↓</div>
+        </div>
+        <div class="arch-route-column">
+          <div class="arch-node arch-green"><strong>Green Target Group</strong><span>Traffic routed to Green</span></div>
+          <div class="arch-route-arrow" aria-hidden="true">↓</div>
+        </div>
+      </div>
+      <div class="arch-ec2-instance">
+        <div class="arch-instance-title">One EC2 Instance</div>
+        <p class="arch-instance-subtitle">Both application revisions coexist on the same EC2 host</p>
+        <div class="arch-route-columns">
+          <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current application revision</span><small>Remains available during deployment</small></div>
+          <div class="arch-node arch-green"><strong>Green Container</strong><span>New application revision</span><small>Started alongside Blue when capacity permits</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-ops"><strong>Controlled promotion and rollback</strong> · Prepare the new container revision · Validate the candidate through the deployment workflow · Switch ALB listener rules · Keep the previous revision available for rollback</div>
+    <p class="arch-subtitle" style="margin:14px 0 0">An image-only release can use existing EC2 hosts without creating a new AMI or launching additional instances, provided sufficient spare capacity is available.</p>
+  </div>
+  <div class="grid2">
+    <div class="tile"><h3>Application Delivery</h3><p>Standardized container packaging and a repeatable build-and-release process using the agreed source control and container registry services.</p></div>
+    <div class="tile"><h3>Scalable Compute</h3><p>EC2 capacity managed through Auto Scaling, with load balancing and health-aware instance lifecycle management.</p></div>
+    <div class="tile"><h3>Safe Releases</h3><p>Blue/Green deployment, candidate validation, controlled traffic promotion, and a rollback path for failed releases.</p></div>
+    <div class="tile"><h3>Operations</h3><p>Centralized configuration, monitoring integration, operational documentation, and knowledge transfer.</p></div>
+  </div>
+  <div class="note"><strong>Technical disclosure:</strong> this proposal describes the intended capabilities and outcomes, not the internal implementation blueprint. Detailed component configuration, automation logic, deployment procedures, and validation assets are maintained separately as engineering documentation.</div>
+</section>
 
 <section class="paper">
   <div class="section-no">ARCHITECTURE DECISION · PLATFORM COMPARISON</div>
@@ -197,75 +266,6 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
   <h3>Recommended evaluation</h3>
   <p>Benchmark EC2 + ASG with the existing internal image-puller against ECS on EC2 using the same Harbor images, instance family/architecture, application resource profile, ALB health criteria, and 3-task / 9-task demand. Measure warm- and cold-capacity blue-green releases, rollback time, failure recovery, vertical instance replacement, and monthly cost including deployment overlap. Evaluate Fargate and EKS against the same CPU/memory and availability assumptions. Do not declare a platform faster or cheaper without this measured comparison.</p>
   <div class="warning"><strong>Decision guidance:</strong> retain EC2 + ASG as the current baseline because its implementation already exists and includes an internal image-puller. ECS on EC2 is the strongest alternative to validate for reducing container-orchestration effort. Fargate and EKS should be selected when their operational or workload benefits justify their different cost and complexity. Service count is an assessment trigger, not a technical rule that mandates Kubernetes.</div>
-</section>
-
-<section class="paper">
-  <div class="section-no">01 · PROJECT OVERVIEW</div><h2>Project Overview</h2>
-  <p>This engagement assesses the current AWS environment and delivers a managed migration to an EC2 Auto Scaling platform with container-based application delivery and a controlled Blue/Green release approach.</p>
-  <div class="meta-grid">
-    <div class="meta"><small>Prepared for</small><strong>Prospective Client</strong></div>
-    <div class="meta"><small>Prepared by</small><strong>Wawang Holanda · DevOps &amp; Platform Engineering</strong></div>
-    <div class="meta"><small>Estimated duration</small><strong>14 business days</strong></div>
-    <div class="meta"><small>Document type</small><strong>Technical proposal and statement of work</strong></div>
-  </div>
-  <div class="note"><strong>Expected outcome:</strong> a consistent operating model for application releases and compute capacity, with health-based promotion, controlled rollback, and documented operational handover.</div>
-</section>
-
-<section class="paper">
-  <div class="section-no">02 · SOLUTION OVERVIEW</div><h2>Proposed Solution</h2>
-  <p>The solution combines four capability areas. The detailed design is finalized during the assessment phase and reviewed with the client before implementation.</p>
-
-  <div class="arch-diagram" role="img" aria-label="AWS container platform with Blue/Green traffic routing at the ALB listener-rule level. Public and internal ALBs direct traffic through separate Blue or Green target groups to matching Blue or Green application containers running side by side within the EC2 Auto Scaling fleet.">
-    <div class="arch-title">ALB-Level Blue/Green Traffic Routing</div>
-    <p class="arch-subtitle">Blue and Green application revisions run side by side on EC2 capacity. ALB listener rules determine which target group—and therefore which container revision—receives traffic.</p>
-
-    <div class="arch-lane">
-      <div class="arch-node"><strong>Application Users</strong><span>External and internal requests</span></div>
-      <div class="arch-arrow" aria-hidden="true">↓</div>
-      <div class="arch-node primary"><strong>Public ALB + Internal ALB</strong><span>Listener rules select the active Blue or Green route</span></div>
-    </div>
-
-    <div class="arch-lane-label">Layer 1 · ALB listener-rule Blue / Green</div>
-    <div class="arch-bluegreen">
-      <div class="arch-node arch-blue"><strong>Blue Target Groups</strong><span>Route to the existing application revision</span><small>Public + Internal ALB</small></div>
-      <div class="arch-switch" aria-hidden="true">⇄</div>
-      <div class="arch-node arch-green"><strong>Green Target Groups</strong><span>Route to the candidate application revision</span><small>Public + Internal ALB</small></div>
-    </div>
-    <div class="arch-arrow" aria-hidden="true">↓</div>
-
-    <div class="arch-ec2-fleet">
-      <div class="arch-ec2-title">EC2 Auto Scaling Fleet</div>
-      <p class="arch-ec2-subtitle">Both application revisions run as separate containers within the EC2 fleet; each target-group path reaches its matching revision.</p>
-      <div class="arch-route-columns arch-target-groups">
-        <div class="arch-route-column">
-          <div class="arch-node arch-blue"><strong>Blue Target Group</strong><span>Traffic routed to Blue</span></div>
-          <div class="arch-route-arrow" aria-hidden="true">↓</div>
-        </div>
-        <div class="arch-route-column">
-          <div class="arch-node arch-green"><strong>Green Target Group</strong><span>Traffic routed to Green</span></div>
-          <div class="arch-route-arrow" aria-hidden="true">↓</div>
-        </div>
-      </div>
-      <div class="arch-ec2-instance">
-        <div class="arch-instance-title">One EC2 Instance</div>
-        <p class="arch-instance-subtitle">Both application revisions coexist on the same EC2 host</p>
-        <div class="arch-route-columns">
-          <div class="arch-node arch-blue"><strong>Blue Container</strong><span>Current application revision</span><small>Remains available during deployment</small></div>
-          <div class="arch-node arch-green"><strong>Green Container</strong><span>New application revision</span><small>Started alongside Blue when capacity permits</small></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="arch-ops"><strong>Controlled promotion and rollback</strong> · Prepare the new container revision · Validate the candidate through the deployment workflow · Switch ALB listener rules · Keep the previous revision available for rollback</div>
-    <p class="arch-subtitle" style="margin:14px 0 0">An image-only release can use existing EC2 hosts without creating a new AMI or launching additional instances, provided sufficient spare capacity is available.</p>
-  </div>
-  <div class="grid2">
-    <div class="tile"><h3>Application Delivery</h3><p>Standardized container packaging and a repeatable build-and-release process using the agreed source control and container registry services.</p></div>
-    <div class="tile"><h3>Scalable Compute</h3><p>EC2 capacity managed through Auto Scaling, with load balancing and health-aware instance lifecycle management.</p></div>
-    <div class="tile"><h3>Safe Releases</h3><p>Blue/Green deployment, candidate validation, controlled traffic promotion, and a rollback path for failed releases.</p></div>
-    <div class="tile"><h3>Operations</h3><p>Centralized configuration, monitoring integration, operational documentation, and knowledge transfer.</p></div>
-  </div>
-  <div class="note"><strong>Technical disclosure:</strong> this proposal describes the intended capabilities and outcomes, not the internal implementation blueprint. Detailed component configuration, automation logic, deployment procedures, and validation assets are maintained separately as engineering documentation.</div>
 </section>
 
 <section class="paper">
