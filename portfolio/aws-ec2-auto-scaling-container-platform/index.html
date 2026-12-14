@@ -23,7 +23,6 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page table{width:100%;border-collapse:collapse;margin:13px 0}
 .proposal-page th,.proposal-page td{border:1px solid #dce5e9;padding:9px;text-align:left;vertical-align:top;font-size:13px}
 .proposal-page th{background:#edf3f6}
-.proposal-page .proposal-baseline{border:1px solid #9bcbaa;border-left:5px solid #249565;background:#eef8f2;border-radius:8px;padding:13px 15px;margin:12px 0 16px}
 .proposal-page .platform-fit th,.proposal-page .platform-fit td{text-align:center;vertical-align:middle}
 .proposal-page .platform-fit th:first-child,.proposal-page .platform-fit td:first-child{text-align:left;width:34%}
 .proposal-page .platform-fit th.fit-primary{background:#173b4c;color:#fff;box-shadow:inset 0 3px 0 #caff35}
@@ -32,10 +31,6 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
 .proposal-page .platform-fit td strong{color:#238451;font-size:16px}
 .proposal-page .platform-fit td{font-size:15px}
 @media(max-width:650px){.proposal-page .platform-fit{font-size:11px}.proposal-page .platform-fit th,.proposal-page .platform-fit td{padding:7px 5px}.proposal-page .platform-fit th:first-child,.proposal-page .platform-fit td:first-child{width:38%;font-size:11px}}
-.proposal-page .platform-comparison th.proposed-col{background:#173b4c;color:#fff;border-color:#173b4c;box-shadow:inset 0 3px 0 #caff35}
-.proposal-page .platform-comparison td.proposed-col{background:#eef8f2;border-left:2px solid #9bcbaa;border-right:2px solid #9bcbaa}
-.proposal-page .platform-comparison tbody tr:last-child td.proposed-col{border-bottom:2px solid #9bcbaa}
-.proposal-page .proposal-choice{display:block;margin-top:7px;color:#caff35;font-size:10px;font-weight:800;letter-spacing:1px}
 .proposal-page .section-no{color:#249565;font-weight:800;font-size:12px;letter-spacing:1px}
 .proposal-page .actions{text-align:center;margin:24px 0}
 .proposal-page .print-btn{background:#caff35;color:#111;border:0;border-radius:7px;padding:12px 20px;font-weight:700;cursor:pointer}
@@ -166,173 +161,7 @@ title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
     </tbody>
   </table>
   <p class="small muted"><strong>Legend:</strong> ✓ = strong fit for this workload; ~ = workable with trade-offs or additional configuration; – = generally less aligned with this workload profile. <sup>1</sup> EC2 + ASG can keep idle compute low when its minimum capacity is appropriately sized; instances retained at the minimum still incur cost. Fargate avoids idle EC2 hosts, although running tasks and deployment overlap remain billable.</p>
-t: portfolio-layout
-title: "AWS Container Platform for Startups — Lean, Scalable & Zero-Downtime"
----
 
-<style>
-.proposal-page{max-width:1120px;margin:24px auto 60px;color:#202b37}
-.proposal-page .hero{background:linear-gradient(135deg,#101b2c,#183b4d);color:#fff;border-radius:14px;padding:42px;margin-bottom:22px}
-.proposal-page .eyebrow{color:#9df28b;font-size:12px;font-weight:700;letter-spacing:2px}
-.proposal-page h1{font-size:34px;line-height:1.2;margin:12px 0;color:#fff}
-.proposal-page .lead{font-size:16px;line-height:1.7;max-width:900px;color:#e3edf4}
-.proposal-page .chips span{display:inline-block;background:#263c50;color:#e7f5ed;border:1px solid #486276;border-radius:20px;padding:6px 11px;margin:4px;font-size:12px}
-.proposal-page .paper{background:#fff;border-radius:12px;padding:28px 32px;margin:18px 0;box-shadow:0 5px 22px rgba(0,0,0,.12)}
-.proposal-page h2{font-size:24px;color:#152c3c;border-bottom:2px solid #e5edf1;padding-bottom:11px;margin:0 0 17px}
-.proposal-page h3{font-size:17px;color:#1b4655;margin:19px 0 8px}
-.proposal-page p,.proposal-page li{line-height:1.7}
-.proposal-page .muted{color:#657786}
-.proposal-page .meta-grid,.proposal-page .grid2,.proposal-page .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.proposal-page .meta,.proposal-page .tile,.proposal-page .step{border:1px solid #dce6eb;border-radius:9px;padding:15px;background:#f8fbfc}
-.proposal-page .meta small,.proposal-page .step small{display:block;color:#637786;text-transform:uppercase;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:5px}
-.proposal-page .note{border-left:4px solid #2e9b69;background:#eef8f2;padding:13px 16px;margin:15px 0}
-.proposal-page .warning{border-left:4px solid #e3a72e;background:#fff8e8;padding:13px 16px;margin:15px 0}
-.proposal-page table{width:100%;border-collapse:collapse;margin:13px 0}
-.proposal-page th,.proposal-page td{border:1px solid #dce5e9;padding:9px;text-align:left;vertical-align:top;font-size:13px}
-.proposal-page th{background:#edf3f6}
-.proposal-page .proposal-baseline{border:1px solid #9bcbaa;border-left:5px solid #249565;background:#eef8f2;border-radius:8px;padding:13px 15px;margin:12px 0 16px}
-.proposal-page .platform-fit th,.proposal-page .platform-fit td{text-align:center;vertical-align:middle}
-.proposal-page .platform-fit th:first-child,.proposal-page .platform-fit td:first-child{text-align:left;width:34%}
-.proposal-page .platform-fit th.fit-primary{background:#173b4c;color:#fff;box-shadow:inset 0 3px 0 #caff35}
-.proposal-page .platform-fit td.fit-primary{background:#eef8f2;border-left:2px solid #9bcbaa;border-right:2px solid #9bcbaa;color:#173b4c}
-.proposal-page .platform-fit th.fit-secondary{background:#e5eef2;color:#244653}
-.proposal-page .platform-fit td strong{color:#238451;font-size:16px}
-.proposal-page .platform-fit td{font-size:15px}
-@media(max-width:650px){.proposal-page .platform-fit{font-size:11px}.proposal-page .platform-fit th,.proposal-page .platform-fit td{padding:7px 5px}.proposal-page .platform-fit th:first-child,.proposal-page .platform-fit td:first-child{width:38%;font-size:11px}}
-.proposal-page .platform-comparison th.proposed-col{background:#173b4c;color:#fff;border-color:#173b4c;box-shadow:inset 0 3px 0 #caff35}
-.proposal-page .platform-comparison td.proposed-col{background:#eef8f2;border-left:2px solid #9bcbaa;border-right:2px solid #9bcbaa}
-.proposal-page .platform-comparison tbody tr:last-child td.proposed-col{border-bottom:2px solid #9bcbaa}
-.proposal-page .proposal-choice{display:block;margin-top:7px;color:#caff35;font-size:10px;font-weight:800;letter-spacing:1px}
-.proposal-page .section-no{color:#249565;font-weight:800;font-size:12px;letter-spacing:1px}
-.proposal-page .actions{text-align:center;margin:24px 0}
-.proposal-page .print-btn{background:#caff35;color:#111;border:0;border-radius:7px;padding:12px 20px;font-weight:700;cursor:pointer}
-.proposal-page .small{font-size:12px}
-
-.proposal-page .arch-diagram{border:1px solid #dce6eb;border-radius:12px;background:linear-gradient(180deg,#f8fbfc,#fff);padding:22px;margin:18px 0}
-.proposal-page .arch-title{font-size:16px;font-weight:800;color:#173b4c;margin:0 0 5px}
-.proposal-page .arch-subtitle{font-size:12px;color:#657786;margin:0 0 18px}
-.proposal-page .arch-lane{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:10px 0}
-.proposal-page .arch-node{border:1px solid #cbd9e1;border-radius:9px;background:#fff;padding:13px 10px;text-align:center;min-width:0}
-.proposal-page .arch-node.primary{background:#edf6f8;border-color:#9dbbc8}
-.proposal-page .arch-node.runtime{background:#edf8f1;border-color:#a9d4b8}
-.proposal-page .arch-node strong{display:block;color:#193d4c;font-size:13px;margin-bottom:4px}
-.proposal-page .arch-node span{display:block;color:#657786;font-size:11px;line-height:1.45}
-.proposal-page .arch-arrow{display:flex;align-items:center;justify-content:center;color:#6c8795;font-size:24px;line-height:1;height:22px;font-weight:700}
-.proposal-page .arch-lane-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#249565;font-weight:800;margin:18px 0 7px}
-.proposal-page .arch-ops{border:1px dashed #9dbbc8;border-radius:9px;padding:11px;text-align:center;color:#405c69;font-size:12px;background:#f7fafb;margin-top:12px}
-.proposal-page .arch-bluegreen{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:stretch;gap:10px}
-.proposal-page .arch-bluegreen .arch-node{padding:18px 12px}
-.proposal-page .arch-bluegreen .arch-node small{display:block;margin-top:9px;color:#536b78;font-size:11px}
-.proposal-page .arch-blue{background:#eef4ff;border-color:#9bb6e8}
-.proposal-page .arch-blue strong{color:#244b83}
-.proposal-page .arch-green{background:#edf8f1;border-color:#9bcbaa}
-.proposal-page .arch-green strong{color:#23663b}
-.proposal-page .arch-switch{display:flex;align-items:center;justify-content:center;color:#39835a;font-size:27px;font-weight:800}
-@media(max-width:650px){.proposal-page .arch-bluegreen{grid-template-columns:1fr;gap:6px}.proposal-page .arch-switch{height:22px;transform:rotate(90deg)}}
-
-@media(max-width:650px){.proposal-page .arch-lane{gap:5px}.proposal-page .arch-arrow{height:20px}.proposal-page .arch-diagram{padding:16px}}
-.proposal-page .k8s-proposal-link{display:inline-block;background:#caff35;color:#14202b!important;font-weight:800;text-decoration:none;padding:7px 11px;border-radius:6px;border:1px solid #a9d91f}
-.proposal-page .k8s-proposal-link:hover{background:#baff00}
-@media(max-width:700px){.proposal-page{margin:12px auto 35px}.proposal-page .hero{padding:28px 20px}.proposal-page h1{font-size:27px}.proposal-page .paper{padding:21px 17px}.proposal-page .meta-grid,.proposal-page .grid2,.proposal-page .timeline{grid-template-columns:1fr}}
-@media print{
- @page{size:A4;margin:13mm}
- html,body{background:#fff!important}
- body{color:#17232c!important;font-size:9.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .bg-photo-local{background:#fff!important;min-height:0!important}
- .btn-home-responsive,.btn-top-responsive,.actions,.w3-footer,.site-footer,footer{display:none!important}
- .proposal-page{max-width:none;margin:0;color:#17232c}
- .proposal-page .hero{border-radius:0;padding:22px 24px;margin:0 0 10px;break-inside:avoid}
- .proposal-page h1{font-size:24pt}
- .proposal-page .paper{box-shadow:none;border:1px solid #d8e0e5;border-radius:0;padding:16px 18px;margin:10px 0;break-inside:auto}
- .proposal-page h2,.proposal-page h3{break-after:avoid}
- .proposal-page .tile,.proposal-page .meta,.proposal-page .note,.proposal-page .warning{break-inside:avoid}
- .proposal-page a{color:inherit;text-decoration:none}
- .proposal-page tr{break-inside:avoid}
-}
-.client-review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:16px 0}
-.client-review-card{border:1px solid #dce6eb;border-radius:9px;padding:16px;background:#f8fbfc}
-.client-review-card blockquote{margin:0 0 12px;padding:0;border:0;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.client-review-card .review-meta{font-size:12px;color:#657786}
-</style>
-
-<div class="proposal-page">
-<header class="hero">
-  <div class="eyebrow">SPECIALIZED SOLUTION · LEAN STARTUPS</div>
-  <h1>AWS Container Platform for Startups — Lean, Scalable &amp; Zero-Downtime</h1>
-  <p class="lead">A lean, cost-conscious EC2 Auto Scaling platform for startups running a small number of application services—with scalable compute capacity and Blue/Green zero-downtime deployments, without the operational overhead of a full container orchestration platform.</p>
-  <div class="chips"><span>AWS EC2</span><span>Auto Scaling</span><span>Application Load Balancing</span><span>Terraform</span><span>GitLab CI/CD</span><span>Docker</span><span>Container Registry</span><span>Zero-Downtime Deployment</span></div>
-</header>
-
-<section class="paper" style="border:2px solid #1b4655">
-  <div class="section-no">PROJECT INVESTMENT</div>
-  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap">
-    <div><h2 style="border:0;margin:0;padding:0">Fixed Project Fee</h2><p class="muted" style="margin:5px 0 0">14 business days · Defined scope and deliverables · Up to 1 application service</p></div>
-    <div style="font-size:30px;font-weight:800;color:#173b4c;white-space:nowrap">USD 815</div>
-  </div>
-</section>
-
-<section class="paper">
-  <div class="section-no">PROJECT SCOPE AND PRICING</div>
-  <h2>Project Scope and Pricing</h2>
-  <p>The base project fee covers up to one application service across its agreed staging and production environments. Additional services may be included when their deployment requirements and complexity are comparable to the baseline service.</p>
-  <table>
-    <thead><tr><th>Application services</th><th>Project fee</th><th>Pricing</th></tr></thead>
-    <tbody>
-      <tr><td>1 service</td><td><strong>USD 815</strong></td><td>Base project fee</td></tr>
-      <tr><td>2 services</td><td><strong>USD 965</strong></td><td>USD 815 + USD 150 for the second service</td></tr>
-      <tr><td>3 services</td><td><strong>USD 1,115</strong></td><td>USD 815 + USD 150 for each additional service</td></tr>
-      <tr><td>4 services</td><td><strong>USD 1,265</strong></td><td>USD 815 + USD 150 for each additional service</td></tr>
-      <tr><td>5 or more services<br><span class="muted">Continue with EC2 / ASG</span></td><td><strong>USD 1,415+</strong></td><td>USD 815 + USD 150 for each additional service after the first. Example: 5 services = USD 1,415.</td></tr>
-      <tr><td>5 or more services<br><span class="muted">Kubernetes / Amazon EKS option</span></td><td><strong>Custom quotation</strong></td><td>A Kubernetes-based platform can be assessed separately. <a class="k8s-proposal-link" href="{{ '/portfolio/kubernetes-amazon-eks-migration-proposal/' | relative_url }}">Explore the Kubernetes &amp; Amazon EKS Proposal</a></td></tr>
-    </tbody>
-  </table>
-  <h3>Additional Service Conditions</h3>
-  <ul>
-    <li>The additional fee of USD 150 per service applies to comparable services after the first service.</li>
-    <li>Services requiring specialized integrations, substantial networking changes, or additional infrastructure will be assessed and quoted separately.</li>
-    <li>Application feature development, source-code refactoring, and database/schema migration implementation are excluded unless explicitly agreed in writing.</li>
-    <li>Migration of supporting platforms such as Harbor Container Registry or GitLab itself requires a separate assessment and quotation.</li>
-    <li>For five or more services, the client may retain the EC2/ASG approach or request a separate Kubernetes/EKS assessment.</li>
-    <li>Any work outside the agreed scope requires prior approval and may incur additional charges.</li>
-  </ul>
-  <div class="note"><strong>Architecture guidance:</strong> the appropriate platform depends on workload characteristics, availability requirements, deployment frequency, operational maturity, and budget. Reaching a particular service count does not automatically require Kubernetes.</div>
-</section>
-
-
-<section class="paper">
-  <div class="section-no">ARCHITECTURE DECISION · PLATFORM COMPARISON</div>
-  <h2>Container Platform Options: EC2 + ASG, ECS, and EKS</h2>
-  <p>EC2 Auto Scaling with a custom container deployment workflow is not the only way to operate containers on AWS. Amazon ECS can provide task scheduling and deployment orchestration, while EKS provides Kubernetes APIs and ecosystem capabilities. The correct choice depends on required control, operational effort, availability, deployment behavior, and total cost—not service count alone.</p>
-  <div class="note" style="border-left-color:#173b4c;background:#edf6f8">
-    <strong>Why EC2 + ASG remains competitive: the internal image-puller.</strong>
-    <p style="margin:7px 0 0">This platform already has an internal image-puller that can retrieve a new immutable application image on existing, healthy EC2 hosts. The deployment workflow can then start a <strong>separate green container revision</strong> beside the blue revision, validate green, and promote it through the ALB—without building a new AMI or launching new EC2 instances solely for an image-only application release, provided the host has sufficient spare capacity.</p>
-    <p style="margin:7px 0 0">ECS on EC2 can achieve a similar warm-capacity outcome by scheduling green tasks onto spare cluster capacity. The distinction is that EC2 + ASG already has this pull-and-run mechanism, so it can deliver this release pattern without adding the ECS orchestration layer. This is an operational simplicity and reuse advantage—not a claim that EC2 + ASG is inherently faster than ECS.</p>
-  </div>
-  <h3>Reference workload</h3>
-  <p>For a three-service application (Frontend, Backend, and Admin), use the following illustrative workload when comparing platform behavior and capacity. These are workload assumptions, not a commitment that every service requires a separate EC2 instance.</p>
-  <table><thead><tr><th>Scenario</th><th>Frontend</th><th>Backend</th><th>Admin</th><th>Total</th></tr></thead><tbody>
-    <tr><td>Normal operation</td><td>1</td><td>1</td><td>1</td><td><strong>3 containers / tasks / pods</strong></td></tr>
-    <tr><td>Peak / event operation</td><td>4</td><td>4</td><td>1</td><td><strong>9 containers / tasks / pods</strong></td></tr>
-    <tr><td>Blue-green overlap at normal demand</td><td>2 blue + 2 green</td><td>2 blue + 2 green</td><td>1 blue + 1 green</td><td><strong>6</strong></td></tr>
-    <tr><td>Blue-green overlap at peak demand</td><td>8</td><td>8</td><td>2</td><td><strong>18</strong></td></tr>
-  </tbody></table>
-  <p class="small muted">Blue-green overlap assumes both application revisions remain available until the new revision is validated and traffic is promoted. Actual EC2 count depends on CPU/memory demand, placement, and host sharing.</p>
-  <h3>Platform comparison — Stadartup Workload</h3>
-  <p>This summary evaluates how well each option fits a startup with a small number of services, low baseline demand, and occasional event-driven traffic spikes. The marks indicate workload fit—not whether a platform is technically capable of a feature. Actual idle cost depends on minimum capacity, scaling policies, and workload configuration.</p>
-  <table class="platform-fit">
-    <thead><tr><th>Evaluation criteria</th><th class="fit-primary">EC2 + ASG</th><th class="fit-secondary">ECS on EC2</th><th>Fargate</th><th>EKS</th></tr></thead>
-    <tbody>
-      <tr><td>Event-driven horizontal scaling</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
-      <tr><td>Blue/Green deployment</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td><td><strong>✓</strong></td></tr>
-      <tr><td>Small service footprint</td><td class="fit-primary"><strong>✓</strong></td><td>~</td><td><strong>✓</strong></td><td>–</td></tr>
-      <tr><td>Low idle compute overhead</td><td class="fit-primary"><strong>✓</strong><sup>1</sup></td><td>~</td><td><strong>✓</strong></td><td>–</td></tr>
-      <tr><td>Simple vertical scaling</td><td class="fit-primary"><strong>✓</strong></td><td>~</td><td><strong>✓</strong></td><td>~</td></tr>
-      <tr><td>Simple EC2 capacity control</td><td class="fit-primary"><strong>✓</strong></td><td><strong>✓</strong></td><td>–</td><td>~</td></tr>
-      <tr><td>Low baseline infrastructure cost</td><td class="fit-primary"><strong>✓</strong></td><td>~</td><td>~</td><td>–</td></tr>
-      <tr><td>No additional orchestration layer</td><td class="fit-primary"><strong>✓</strong></td><td>–</td><td>–</td><td>–</td></tr>
-    </tbody>
-  </table>
-  <p class="small muted"><strong>Legend:</strong> ✓ = strong fit for this workload; ~ = workable with trade-offs or additional configuration; – = generally less aligned with this workload profile. <sup>1</sup> EC2 + ASG can keep idle compute low when its minimum capacity is appropriately sized; instances retained at the minimum still incur cost. Fargate avoids idle EC2 hosts, although running tasks and deployment overlap remain billable.</p>
   
   <h3>Deployment speed: what actually determines it?</h3>
   <ul>
